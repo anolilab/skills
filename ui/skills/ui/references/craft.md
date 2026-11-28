@@ -374,6 +374,21 @@ For drag, swipe, sheets, and sliders:
 - Fixed-size leading and trailing parts (avatars, icons, row actions) get
   `flex-shrink: 0`. Rows whose text can wrap align to the top. A missing optional line
   is left out, not shown as a dash. An image has a fallback for a broken source.
+- A table with more than about four columns never scrolls sideways on a phone and is
+  never cut off on a desktop. On a phone show rows as a list (the primary value, the
+  status, one secondary line) that opens a detail view, with a way back. On a desktop,
+  when the columns do not fit at 1440 either, wrap, abbreviate, or move columns into the
+  detail panel; a scrollbar is not the fix.
+- Badges and pills size to their content (`width: fit-content`, or `justify-self: start`
+  in a grid or flex column); a pill never stretches across a row. Status is a shape or
+  a word as well as a colour, and colour is kept for the few states that need attention.
+- A row of tabs that does not fit a phone either scrolls with its end visible (a fade at
+  the edge, snap to a tab) or becomes a select. No tab is cut off mid-word, and the last
+  one, often the danger zone, is reachable.
+- A section the brief names is never an empty shell: a list of keys, members, or
+  notifications has realistic rows, and a list that can be empty has its empty state.
+  Mark invented data once per page, in one small note, not on each element and not as
+  visible "placeholder" text inside the content.
 
 ## Accessibility
 

@@ -15,7 +15,7 @@ or, in Claude Code:
 
 ## With and without the skill
 
-Same model, same one-paragraph brief, nothing else changed. The left page was built with no skill loaded, the right page with `ui`. Each is sample 1 for that arm and brief, fixed before any page was scored. The other samples are in the table below.
+Same model, same one-paragraph brief, nothing else changed. The left page was built with no skill loaded, the right page with `ui`. Each is sample 1 for that arm and brief, the convention used throughout, not a pick after scoring. The other samples are in the table below.
 
 ### Operations dashboard
 
@@ -43,7 +43,7 @@ Without it, the status is a coloured pill and nothing else, the four headline nu
 | --- | --- |
 | ![Landing page built without the skill](docs/before-after/landing-without.jpg) | ![Landing page built with the skill](docs/before-after/landing-with.jpg) |
 
-The dashboard is listed first because its gap was the easiest to see, not because of its score.
+The dashboard is listed first because its gap was the easiest to see, not because of its score. The pages are shown as generated, bugs included.
 
 ## How it was measured
 
@@ -54,23 +54,23 @@ Every page was then scored two ways, using a rubric written before any page exis
 - **19 scripted checks** in headless Chromium: no horizontal overflow at 320, 375 and 1440 wide, text contrast, a visible keyboard focus ring, labelled controls, `prefers-reduced-motion`, a dark colour scheme, tap-target size, input font size, heading order, and the banned patterns (gradient text, purple-to-blue gradients, thick coloured side borders, `transition: all`, `100vh`, emoji as icons).
 - **A blind judge**: a separate model saw only screenshots (desktop first screen, full desktop page, full phone page, dark mode) under shuffled labels, with no arm names. It scored hierarchy, typography, colour, spacing and layout, how un-generated the page looks, polish, and phone fit, from 1 to 5.
 
-Final round, same judge session for both arms, three briefs. The no-skill arm has two pages per brief and `ui` has two on the dashboard and settings briefs and four on the landing brief.
+Pages were generated in matched batches: for each brief and sample number, one page per arm, judged together in one blind session. The no-skill and `ui` arms had two pages per brief.
 
 | | Without the skill | With `ui` |
 | --- | --- | --- |
-| Scripted checks passed, of 19 (mean of the three briefs) | 14.8 | 17.9 |
-| Blind judge, 1 to 5 (mean of the three briefs) | 2.7 | 3.9 |
-| Landing page, judge | 3.1, 3.3 | 4.1, 4.4, 4.4, 4.4 |
-| Dashboard, judge | 2.4, 2.5 | 3.4, 3.5 |
-| Settings, judge | 2.4, 2.6 | 3.9, 3.9 |
+| Scripted checks passed, of 19 (mean over all pages) | 14.8 | 17.5 |
+| Blind judge, 1 to 5 (mean of the three briefs) | 2.9 | 3.8 |
+| Landing page, judge | 3.1, 3.5 | 4.4, 3.3 |
+| Dashboard, judge | 2.5, 2.6 | 3.4, 4.1 |
+| Settings, judge | 2.8, 2.7 | 3.8, 3.6 |
 
-On every brief, every page built with the skill scored above every page built without it. The judge scores each round on its own scale, so compare the columns within the table, not with earlier rounds.
+The page built with the skill scored higher in five of the six matched pairs. The exception is the second landing page, where the skill's page had a pricing list that wrapped one word per line and a phone layout with crushed steps, and the judge ranked it sixth of seven.
 
-The skill does not guarantee a good page. In earlier rounds, one settings page built with the version of the skill before these changes left the key list, notification list, and member list empty, and was ranked last of six in three rounds.
+The same setup was run on five widely installed third-party design skills, three briefs and two samples each. Their mean judge scores were 2.9 to 3.5, against 3.8 for `ui`, and they passed at most 15.7 of 19 scripted checks against 17.5. The gap to the two closest is about 0.3 judge points, which is inside the noise. Two of the five fired on only two of their six runs and one on four, so what they add depends on whether they are picked up at all; `ui` fired in all six.
 
-Sample sizes are small: two to four pages per cell. Gaps under about 0.4 judge points are noise, since two settings pages built by the same arm once differed by 1.6 points between themselves. Read the numbers as a direction, not a rate.
+Two to four pages per cell is a small sample. Gaps under about 0.4 judge points are noise: two pages built by the same arm have differed by 1.6 points. Read the numbers as a direction, not a rate. Earlier versions of the skill were measured the same way, and the judge never separated them from each other beyond that noise.
 
-What the measurement did not show: the changes made after the first measured version of the skill (more rules on forms, dark mode, motion, and data states) raised the scripted score by about 0.4 checks, and the blind judge could not tell the two versions apart (3.86 against 3.86 on four fresh landing pages each).
+Nothing here verifies the pages in a real browser except by screenshot, and the dashboard shown above has its own bugs, such as milestone offsets that read "+-4 days". When the agent was also given a shell and could screenshot its own page, it did so in all six runs and the judge's mean rose from 3.7 to 3.9, which is again inside the noise.
 
 ## What it covers
 
