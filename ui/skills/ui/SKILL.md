@@ -25,6 +25,10 @@ and nothing next to the change should have moved.
 | A new page or visual system, with no product style to follow | [Build](#build) |
 | "What's wrong with this screen?", a review or audit with no change asked for | [Review](#review) |
 
+Before writing or changing any markup or styles, read [references/craft.md](references/craft.md)
+(for a Fix, the sections the change touches). It holds the rules the output is checked
+against, and nothing in this file replaces it.
+
 Whatever the path, the change is not done until it has been seen rendered. See
 [Check it rendered](#check-it-rendered). Add and Build also get a
 [Second look](#second-look).
@@ -95,12 +99,13 @@ history, and other products by the same team, before asking the user anything:
 
 Ask at most one round of questions, with your best guess stated for each, and only
 where the answer would change the result. Then state the direction in one line before
-the first component. For taste calls (an icon, an accent, a weight, a motion feel), offer
+the first component. Write down the plan it follows (named colours, type roles, and
+the layout of each section), and ask whether a different company with the same kind of
+brief would get this same plan; if so, change the part that is only a default. For taste calls (an icon, an accent, a weight, a motion feel), offer
 two or three labelled options rather than one guess.
 
 The craft rules, bans, and type and colour defaults are in
-[references/craft.md](references/craft.md). Read it for Add and Build, and for any Fix
-that touches type, colour, motion, forms, or overflow.
+[references/craft.md](references/craft.md). Read it before the first component.
 
 ## Review
 
@@ -121,7 +126,8 @@ Read-only. Report problems, change nothing until the user picks.
   purple-to-blue palette, rows of identical rounded shadow cards, or modals used to
   escape ordinary overflow.
 - No `transition: all`, and no animating `width`, `height`, `top`, or `left`; animate
-  `transform` and `opacity`. Do not add animation the user did not ask for.
+  `transform` and `opacity` (the motion rules in craft.md list the few exceptions). Do
+  not add animation the user did not ask for.
 - Use the product's accessible primitives (Radix, Base UI, React Aria, or the design
   system) for anything with focus or keyboard behaviour. Never rebuild that behaviour by
   hand, and never mix two primitive systems in one surface.
@@ -163,7 +169,8 @@ pass still shows a problem, stop and report it in the hand-off rather than start
 another round.
 
 The check covers the bounds from step 2: the changed state, at 320px, a phone, a desktop
-width, and 1920px for a layout change, in light and dark when the app has both, plus the
+width, and 1920px for a layout change (and 768px for a new page, where sections
+break), in light and dark when the app has both, plus the
 siblings from step 5. On the web, run the layout probe at each width and compare the
 inventory with the one taken before. A change to something interactive also gets a
 keyboard pass. A change to motion is watched slowed down, because a still frame cannot
