@@ -89,8 +89,17 @@ system package), the library is the vocabulary:
   fallback font.
 - Form inputs on mobile web are at least 16px, or iOS Safari zooms in on focus.
 - Size text and spacing in `rem` on the web, so the layout follows the user's text size.
-- Headings wrap evenly with `text-wrap: balance`; paragraphs avoid orphans with
-  `text-wrap: pretty`.
+  Text containers never get a fixed `height`: use `min-block-size`, so text-spacing
+  overrides and zoom do not clip them. Fluid type is `clamp()` with `rem` bounds whose
+  maximum is at most 2.5 times the minimum, never bare `vw`.
+- A web font ships with a size-matched fallback (`font-size-adjust: from-font`, or
+  `size-adjust` and the metric overrides on the fallback `@font-face`), so the swap does
+  not move the layout.
+- Links get a native underline: `text-decoration-thickness: max(1px, 0.08em)` and a
+  `text-underline-offset` in `em`, not a border or a gradient standing in for one.
+- Headings wrap evenly with `text-wrap: balance`, but not boxed elements with a
+  background or border (it leaves empty space inside) and not past about six lines.
+  Paragraphs avoid orphans with `text-wrap: pretty`, a progressive enhancement.
 - Numbers that line up in tables and counters use tabular figures
   (`font-variant-numeric: tabular-nums`).
 - User content, URLs, and IDs get `overflow-wrap: anywhere` (never `word-break:
@@ -105,9 +114,12 @@ system package), the library is the vocabulary:
 ## Colour
 
 - Use the product's tokens. A new colour needs a token, not a hex literal in a component.
-- In a new system, define colours in OKLCH so lightness steps are even, and derive
-  hover, pressed, and disabled states from one base by lightness.
-- One accent colour, used for the primary action and focus, not for decoration.
+- In a new system, define colours in OKLCH so lightness steps are even. Derive hover,
+  pressed, and disabled states from one base with `color-mix(in oklab, ...)`: moving
+  only the lightness of an `oklch()` value is not gamut mapped and drifts.
+- One accent colour, used for the primary action and focus, not for decoration. Outside
+  those it stays a small share of the screen: the interface is mostly neutral, and
+  colour comes from the content.
 - Semantic colours keep their meaning: the danger colour only on destructive actions,
   the success colour only on success. A neutral button in red reads as a delete.
 - Dark mode is its own palette: lower contrast between surfaces, no pure black or pure
@@ -122,10 +134,16 @@ system package), the library is the vocabulary:
   background, a native `<select>` gets an explicit background and text colour (Windows
   dark mode ignores the theme otherwise), and set `color-scheme` (or dark mode ships light
   scrollbars and form controls), `accent-color`, `caret-color`, and `::selection`.
+- A page with light and dark sets `<meta name="color-scheme" content="light dark">` in
+  the head (no white flash), `color-scheme: light dark` on `:root` rather than `body`,
+  and tokens through `light-dark()` when there is no theme switch. `scrollbar-color`
+  follows the theme, and is never transitioned.
 - In OKLCH, a chroma outside the screen's gamut gets clipped; reduce chroma, never
-  lightness or hue, to bring it back. Mix and interpolate gradients `in oklab` or
-  `in oklch` to avoid a grey midpoint, and derive states with `color-mix()` or relative
-  colour syntax rather than a second hard-coded hex.
+  lightness or hue, to bring it back. Interpolate between two saturated hues `in oklch`
+  to avoid a grey midpoint, but never `in oklch` towards a neutral, black, or
+  transparent: a hue with no chroma turns the fade pink, so use `in oklab` there.
+  Derive states with `color-mix()` or relative colour syntax rather than a second
+  hard-coded hex.
 
 ## Spacing and layout
 
@@ -153,6 +171,21 @@ system package), the library is the vocabulary:
   selected, focus, and error states never change border width, font weight, padding, or
   size: use an outline, an inset shadow, or a border that was already there in a
   transparent colour.
+- Items side by side align their shared parts: buttons pinned to the card bottom, lists
+  starting at the same height, titles and prices level.
+- A scroll container whose overflow can toggle gets `scrollbar-gutter: stable`, so
+  content does not shift sideways when the bar appears. Use `overflow: auto` rather than
+  `scroll`, and `overflow: clip` rather than `hidden` when the aim is only to clip. Never
+  use `overflow: hidden` to hide a layout bug.
+- Persistent chrome stays small: each sticky or fixed bar is under about 12% of the
+  viewport height and on one row, and bars are not stacked (announcement, header,
+  sub-nav). No promo or newsletter modal on load.
+- With no component library, use the native `<dialog>` (opened with `showModal()`) and
+  the `popover` attribute: they bring focus handling, Escape, the top layer, and the
+  backdrop, so add no `role`, `aria-modal`, focus trap, or `z-index`. Put `autofocus` on
+  the safe button of a destructive confirm. Contain scroll with
+  `overscroll-behavior: contain` on the dialog and its `::backdrop`; never lock it with
+  `overflow: hidden` or `position: fixed` on `body`.
 
 ## Surfaces
 
@@ -164,7 +197,9 @@ system package), the library is the vocabulary:
   their surroundings; a sidebar shares the page background and is separated by a border.
 - Borders use a low-opacity black or white, so they hold on any surface. Images and
   avatars get a 1px inset outline in black or white at about 10% so their edge does not
-  bleed into the background.
+  bleed into the background. Decorative borders can stay faint, but the edge of an
+  input, select, or checkbox needs 3:1 against its surroundings. Forced-colours mode
+  drops shadows and background images, so a state cue lives in an outline or a border.
 - A shadow that stays in dark mode is tight and tinted toward the background, never a
   wide pure-black drop.
 - Icons: one set, one stroke width, one filled-or-outline style per level, and a few
@@ -173,7 +208,9 @@ system package), the library is the vocabulary:
 
 ## Motion
 
-- Animate `transform` and `opacity` only. Duration follows size and distance: small
+- Animate `transform` and `opacity`, plus `clip-path` reveals, colour, and an accordion
+  whose height was measured in script (never animate to `auto`). Duration follows size
+  and distance: small
   state changes 120 to 200ms, menus and popovers 150 to 250ms, full-height sheets and
   modals up to about 400ms. Keep everything else under 300ms.
 - Use the product's motion tokens. In a new system, define three durations and one
@@ -182,9 +219,19 @@ system package), the library is the vocabulary:
   way.
 - Ease out both ways, and leave faster than you enter. Ease-in on an exit feels slow at
   the moment the user is watching. Linear is only for constant motion: progress bars,
-  spinners, steady rotation.
+  spinners, steady rotation. An element already on screen that moves or resizes (a tab
+  indicator, a reorder) eases in and out, for example `cubic-bezier(0.77, 0, 0.175, 1)`;
+  hover and colour changes use plain `ease`.
 - Stagger list entrances by 30 to 80ms per item, with the whole cascade under about
-  400ms. Exits do not stagger.
+  300ms in product UI (items past the fifth share the fifth's delay) and up to 600ms
+  on a marketing hero. A staggered CSS entrance uses `animation-fill-mode: both`, or
+  delayed items flash their end state first. Exits do not stagger.
+- Before adding motion, name its purpose: feedback, spatial continuity, a state change,
+  or a jarring change made smooth. With none, leave it out. Data being read does not
+  move for style.
+- One entrance per container: animate the parent or stagger the children, not both. Give
+  each element a role (lead, support, decoration, static) and drop motion from the last
+  two. Delays are uneven, since equal ones read as a metronome.
 - A focus ring appears at once, never through a transition on `outline` or
   `box-shadow`. A tooltip opens after a hover delay (about 500 to 800ms) but immediately
   on keyboard focus.
@@ -201,6 +248,11 @@ system package), the library is the vocabulary:
   and keep colour and opacity cues. Never show a state change by motion alone; leave a
   colour, icon, or label. Honour `prefers-reduced-transparency` and
   `prefers-contrast: more` by making translucent surfaces solid with a visible border.
+- `transitionend` and `animationend` never fire when motion is removed, so script that
+  waits on them to unmount or reveal something hangs: also act on the end state. Never
+  switch motion off with a global `animation-duration: 0.01ms`; when the reduced version
+  is no animation, put the animation inside `@media (prefers-reduced-motion:
+  no-preference)`, and keep colour transitions.
 - Under reduced motion, autoplaying video, animated images, and auto-advancing
   carousels hold still on their first frame (a `poster`, or a static image) until the
   user plays them. Anything that moves on its own for more than five seconds has a
@@ -212,14 +264,18 @@ system package), the library is the vocabulary:
   `transform` (the measure-then-invert approach) for anything that looks like a layout
   change.
 - Scroll-linked motion uses scroll or view timelines (`animation-timeline: view()`), not
-  scroll event handlers. Pause looping animations off-screen with an
+  scroll event handlers. Wrap them in `@supports (animation-timeline: view())`: without
+  it the first keyframe applies for good and revealed content stays hidden. Pause looping animations off-screen with an
   `IntersectionObserver`, and give every `requestAnimationFrame` loop a stop condition.
 - Blur stays small (8px or less), short, and off large surfaces; never animate
   `backdrop-filter` across a whole screen. Set `will-change` only while an animation
   runs.
 - View transitions are for navigation between pages, not for interactions that can be
   interrupted. Use `@starting-style` for entry instead of
-  a mount effect. Do not update a CSS variable on a parent every frame: it restyles every
+  a mount effect. An exit also needs `transition-behavior: allow-discrete` (declared
+  after the `transition` shorthand) with `display` in the list, plus a closing-state
+  class as the fallback where `display` does not transition. After a view transition,
+  move focus to the new heading and remove any temporary `view-transition-name`. Do not update a CSS variable on a parent every frame: it restyles every
   child.
 - Fix stutter or jumps before changing speed.
 
@@ -232,7 +288,11 @@ For drag, swipe, sheets, and sliders:
 - ignore a second touch once a drag has started;
 - decide the direction after about 10px of movement, and let the page scroll when the
   movement is along its axis;
-- dismiss on a fast flick as well as past a distance;
+- while the pointer is down, track it 1:1 with no easing; on release, settle with a
+  spring seeded with the release velocity, and start a grabbed mid-flight element from
+  its live position;
+- dismiss at about 40 to 50% travel or on a velocity above about 0.11px/ms;
+- springs default to no bounce; allow 0.1 to 0.3 only when a flick carried momentum;
 - resist progressively at the edges instead of stopping hard;
 - offer a single-pointer alternative (buttons, an input) for anything that only drags;
 - end the drag cleanly on `pointercancel`, `lostpointercapture`, release outside the
@@ -251,7 +311,10 @@ For drag, swipe, sheets, and sliders:
 ## Feedback and loading
 
 - Match the safeguard to the cost of a mistake. A reversible action (removing one row)
-  happens at once with an Undo in a toast for 5 to 10 seconds. A confirmation dialog is
+  happens at once with an Undo in a toast for 5 to 10 seconds. The toast pauses while it
+  has focus or the tab is hidden, and the same action stays reachable somewhere that
+  persists (a history list, the row's menu), since a timed button is out of reach for a
+  keyboard or screen reader. A confirmation dialog is
   for actions that cannot be undone.
 - Success the user can already see needs no toast. Toasts are for failures and for
   effects off-screen. A toast never moves the content, never takes focus, and is
@@ -273,7 +336,19 @@ For drag, swipe, sheets, and sliders:
 - An input is about as wide as what goes in it: a postcode field is not full width.
 - Set the right `type`, `inputmode`, and `autocomplete` (on native, `keyboardType`,
   `textContentType`, `autoComplete`), so phones show the right keyboard and password
-  managers and autofill work.
+  managers and autofill work. Postcodes, one-time codes, and card numbers are
+  `type="text"` with an `inputmode`, never `type="number"`, and a code is one field, not
+  boxes that auto-advance. Identifier fields add `autocorrect="off"` and
+  `autocapitalize="none"`. A custom Enter-to-submit checks `event.isComposing`, or it
+  sends mid-composition for CJK input.
+- Controls inherit the page font (`font: inherit`) and are at least 1rem
+  (`font-size: max(1rem, 1em)`), with a minimum block size near 48px under
+  `pointer: coarse`. Browser-default controls are the most visible unfinished tell in a
+  form.
+- Style validity with `:user-invalid` and `:user-valid`, not `:invalid`, so required
+  fields are not red on load; keep `aria-invalid` in step.
+- A growing textarea or input uses `field-sizing: content` with `min-block-size: 3lh`
+  and a maximum in `lh`; never `resize: none` without another way to resize.
 - Validate on blur or submit, not on every keystroke. State format rules before the user
   submits, and mark required or optional fields one consistent way.
 - While a submit is in flight, disable the button so it cannot fire twice. After an
@@ -293,6 +368,27 @@ For drag, swipe, sheets, and sliders:
   possible. Keep to five to seven categories.
 - Chart series differ in lightness, not only in hue, and a chart fill has 3:1 contrast
   against its border or background.
+- Truncate by field: wrap names; end-truncate secondary metadata; middle-truncate file
+  names, emails, and IDs, since the end is what differs; line-clamp card previews;
+  never truncate a number or a date.
+- Fixed-size leading and trailing parts (avatars, icons, row actions) get
+  `flex-shrink: 0`. Rows whose text can wrap align to the top. A missing optional line
+  is left out, not shown as a dash. An image has a fallback for a broken source.
+- A table with more than about four columns never scrolls sideways on a phone and is
+  never cut off on a desktop. On a phone show rows as a list (the primary value, the
+  status, one secondary line) that opens a detail view, with a way back. On a desktop,
+  when the columns do not fit at 1440 either, wrap, abbreviate, or move columns into the
+  detail panel; a scrollbar is not the fix.
+- Badges and pills size to their content (`width: fit-content`, or `justify-self: start`
+  in a grid or flex column); a pill never stretches across a row. Status is a shape or
+  a word as well as a colour, and colour is kept for the few states that need attention.
+- A row of tabs that does not fit a phone either scrolls with its end visible (a fade at
+  the edge, snap to a tab) or becomes a select. No tab is cut off mid-word, and the last
+  one, often the danger zone, is reachable.
+- A section the brief names is never an empty shell: a list of keys, members, or
+  notifications has realistic rows, and a list that can be empty has its empty state.
+  Mark invented data once per page, in one small note, not on each element and not as
+  visible "placeholder" text inside the content.
 
 ## Accessibility
 
@@ -316,7 +412,7 @@ For drag, swipe, sheets, and sliders:
   move focus inside on open, keep it there, close on Escape, and return focus to the
   control that opened them.
 - Form errors are tied to their field (`aria-describedby`, `aria-invalid`), and urgent
-  ones are announced (`aria-live`). A disabled submit button says why. A toast is never
+  ones are announced (`aria-live`). A submit button stays enabled, so pressing it can show what is missing; it disables only while the request is in flight. A toast is never
   the only place important information appears.
 - Controls that expand or collapse expose `aria-expanded`.
 - A clickable card is one real link: the heading's `<a>`, stretched over the card with
@@ -335,7 +431,9 @@ For drag, swipe, sheets, and sliders:
 - Check 320px wide and 200% browser zoom with nothing clipped or unreachable, a common
   phone, a tablet when supported, a desktop width, a 1920px screen, and landscape.
   Content that pushes back is part of the check: 100-character names, emoji, CJK text,
-  a thousand rows, and an empty list.
+  a thousand rows, and an empty list. Use values at the real field limit, spread across
+  rows rather than random strings, and check a component at the width of its slot (a
+  280px sidebar), not only at viewport widths.
 - On a wide screen, the content column has a `max-width` and is centred: the margins
   grow, and line length and grid columns stay as they were at desktop width. Tables,
   editors, maps, and canvases that use the width on purpose may fill it.
@@ -370,10 +468,15 @@ For drag, swipe, sheets, and sliders:
   or bounces past its edges, usually has a root without a fixed height. Modals, sheets,
   and drawers get `overscroll-behavior: contain`, so scrolling them never moves the page
   behind. Lists of more than about 50 rows are virtualised (or use
-  `content-visibility: auto`).
+  `content-visibility: auto` with `contain-intrinsic-size: auto <height>`, never on
+  first-screen content, or rows collapse and the scrollbar jumps).
 - Tappable elements get `touch-action: manipulation` to remove the double-tap zoom
   delay, and a deliberate `-webkit-tap-highlight-color`. While dragging, turn off text
-  selection.
+  selection, on the control and never on `body`.
+- Mobile web also sets `-webkit-text-size-adjust: 100%` (no text inflation in landscape),
+  `interactive-widget=resizes-content` in the viewport meta so fixed bars follow the
+  keyboard on Android Chrome, and a `theme-color` per colour scheme through `media`. A horizontal carousel
+  sets `touch-action: pan-y`; use scroll-snap before hand-rolling one.
 - Truncated or clipped content needs a way to the full value: a tooltip that keyboard
   and touch can reach, a detail view, or wrapping.
 
@@ -385,7 +488,9 @@ before adding one. A fix on one platform often breaks the other: check iOS and A
 - **Safe areas:** `react-native-safe-area-context`, with one `SafeAreaProvider` at the
   root and `useSafeAreaInsets` or its `SafeAreaView` per screen, choosing the edges.
   Not React Native's own `SafeAreaView`, which only works on iOS. A navigator header
-  already pads the top; padding again doubles the gap.
+  already pads the top; padding again doubles the gap. Inset each edge exactly once: a
+  native-stack header covers the top only, so the screen still owns its bottom, and a
+  headerless screen owns both.
 - **Keyboard:** a composer or form stays visible with the keyboard open. On iOS wrap the
   screen in `KeyboardAvoidingView` with `behavior="padding"`; on Android rely on
   `adjustResize` (`softwareKeyboardLayoutMode: "resize"` in the Expo config), or the
@@ -408,14 +513,18 @@ before adding one. A fix on one platform often breaks the other: check iOS and A
   run on the UI thread through Reanimated and `react-native-gesture-handler`. Which
   properties the built-in `Animated` native driver can animate depends on the app's
   React Native version (older versions exclude layout properties), so check the version
-  before relying on it.
+  before relying on it. Never `setState` from a gesture or scroll handler; call
+  back to JavaScript at the gesture's end or a threshold, not every frame. `entering`
+  animations do not go on virtualised rows, where they replay on recycle.
 - **Text:** leave `allowFontScaling` on and design for large text. On Android,
   `includeFontPadding: false` fixes text that looks off-centre in a button.
 - **Theme:** the status bar text contrasts with the screen behind it.
   `expo-status-bar` with `style="auto"` follows the system colour scheme, not the
   screen, so a screen whose background differs from the app's scheme (a dark media
   screen in light mode) sets `style="light"` or `"dark"` explicitly. Colours come from
-  the theme hook the app uses, never hard-coded per screen.
+  the theme hook the app uses, never hard-coded per screen. React Native's colour parser
+  has no `oklch()`: convert tokens once, in the theme module, to hex or `rgb()`, and keep
+  `color-mix()` and relative colour on the web.
 
 ## Common giveaways
 
@@ -426,6 +535,14 @@ These read as generated. Remove them unless the direction asks for one on purpos
 - gradient text, glass cards over a blurred blob, glowing borders;
 - tracked all-caps labels above every heading, `01 / 02 / 03` numbering on things that
   are not steps, an arrow after every link, meta lines joined by middle dots;
+- fade-and-slide-up on every section as it scrolls in, a lift or scale on every card on
+  hover, pulsing or looping decoration, and counters or charts that replay on every
+  visit. One orchestrated load moment is fine, and so is motion that answers an action;
+- one word of a headline in the accent colour, tracked all-caps labels everywhere, and a
+  label above a heading that tells the reader nothing;
 - emoji as icons in product UI;
 - placeholder copy that imitates real content ("Lorem", fake testimonials, fake logos).
   Use clearly marked placeholders instead.
+
+Every ban needs a replacement, or the agent reaches for the nearest cousin of what was
+banned: say what to put there.
