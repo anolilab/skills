@@ -1,3 +1,9 @@
+## ui [0.3.0](https://github.com/anolilab/skills/compare/ui@0.2.0...ui@0.3.0) (2026-11-29)
+
+### Features
+
+* **ui:** fix outdated craft rules, add form, motion and data guidance ([#70](https://github.com/anolilab/skills/issues/70)) ([5ab6eb9](https://github.com/anolilab/skills/commit/5ab6eb937871f3f25b94410342c99fd17a4b79ce))
+
 ## ui [0.2.0](https://github.com/anolilab/skills/compare/ui@0.1.0...ui@0.2.0) (2026-11-04)
 
 ### Features
