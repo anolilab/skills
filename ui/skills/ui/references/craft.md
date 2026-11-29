@@ -184,8 +184,11 @@ system package), the library is the vocabulary:
   the `popover` attribute: they bring focus handling, Escape, the top layer, and the
   backdrop, so add no `role`, `aria-modal`, focus trap, or `z-index`. Put `autofocus` on
   the safe button of a destructive confirm. Contain scroll with
-  `overscroll-behavior: contain` on the dialog and its `::backdrop`; never lock it with
-  `overflow: hidden` or `position: fixed` on `body`.
+  `overscroll-behavior: contain` on the dialog, and `overflow: hidden` plus
+  `overscroll-behavior: contain` on its `::backdrop`, which is not a scroll container
+  until it has an overflow value. Browsers that ignore the property on a non-scrolling
+  box still contain a dialog that overflows; do not feature-detect it. Never lock the
+  page with `overflow: hidden` or `position: fixed` on `html` or `body`.
 
 ## Surfaces
 
@@ -273,7 +276,8 @@ system package), the library is the vocabulary:
 - View transitions are for navigation between pages, not for interactions that can be
   interrupted. Use `@starting-style` for entry instead of
   a mount effect. An exit also needs `transition-behavior: allow-discrete` (declared
-  after the `transition` shorthand) with `display` in the list, plus a closing-state
+  after the `transition` shorthand) with `display` in the list, and `overlay` too for a
+  dialog or popover so it stays in the top layer while it fades, plus a closing-state
   class as the fallback where `display` does not transition. After a view transition,
   move focus to the new heading and remove any temporary `view-transition-name`. Do not update a CSS variable on a parent every frame: it restyles every
   child.
@@ -475,8 +479,10 @@ For drag, swipe, sheets, and sliders:
   selection, on the control and never on `body`.
 - Mobile web also sets `-webkit-text-size-adjust: 100%` (no text inflation in landscape),
   `interactive-widget=resizes-content` in the viewport meta so fixed bars follow the
-  keyboard on Android Chrome, and a `theme-color` per colour scheme through `media`. A horizontal carousel
-  sets `touch-action: pan-y`; use scroll-snap before hand-rolling one.
+  keyboard on Android Chrome, and a `theme-color` per colour scheme through `media`. Use scroll-snap before
+  hand-rolling a horizontal carousel. One that reads its own drag gestures sets
+  `touch-action: pan-y`; a native scroll-snap carousel keeps `auto` or `manipulation`,
+  because `pan-y` blocks native horizontal panning.
 - Truncated or clipped content needs a way to the full value: a tooltip that keyboard
   and touch can reach, a detail view, or wrapping.
 
