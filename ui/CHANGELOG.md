@@ -1,3 +1,9 @@
+## ui [0.3.1](https://github.com/anolilab/skills/compare/ui@0.3.0...ui@0.3.1) (2026-11-29)
+
+### Bug Fixes
+
+* **ui:** correct dialog scroll, exit transition and carousel touch rules ([#71](https://github.com/anolilab/skills/issues/71)) ([771127d](https://github.com/anolilab/skills/commit/771127dd2cb3397bb5d4f998418250efee1991e0))
+
 ## ui [0.3.0](https://github.com/anolilab/skills/compare/ui@0.2.0...ui@0.3.0) (2026-11-29)
 
 ### Features
