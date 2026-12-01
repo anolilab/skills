@@ -58,7 +58,7 @@ jobs:
                   persist-credentials: false
 
             - name: "Setup resources and environment"
-              uses: "anolilab/workflows/step/node@ad133c06463ecade56b67dd20a793ed89cb1ae33" # v26.0.10
+              uses: "anolilab/workflows/step/node@09c185d72abc700b81e39f0b6ed2f92f59737868" # v26.0.12
               with:
                   node-version: "24"
                   cache-prefix: "semantic-release"

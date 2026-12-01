@@ -24,6 +24,6 @@ jobs:
             contents: "read"
             issues: "write" # to create the labels
             pull-requests: "write" # to apply them
-        uses: "anolilab/workflows/.github/workflows/vouch.yml@ad133c06463ecade56b67dd20a793ed89cb1ae33" # v26.0.10
+        uses: "anolilab/workflows/.github/workflows/vouch.yml@09c185d72abc700b81e39f0b6ed2f92f59737868" # v26.0.12
         with:
             target-repo: "anolilab/skills"
