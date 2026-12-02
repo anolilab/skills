@@ -62,7 +62,7 @@ rather than into the current project.
 | | [`pr-state`](babysit-pr/skills/pr-state/) | Answers "state?" with one table of the PRs in play: required checks, open threads and bot findings, review decision, mergeability, and the decisions waiting on you. Read-only. |
 | `teardown` | [`teardown`](teardown/skills/teardown/) ([guide](teardown/README.md)) | Compares another project against yours and returns a ranked, evidence-backed list of what it has that you lack, checked against your code first. Builds nothing until you pick items. |
 | `thermos` | [`thermos`](thermos/skills/thermos/) ([guide](thermos/README.md)) | Runs a thermo-nuclear review of a branch: one Opus pass for bugs, breakage, security and feature-gate leaks, one for maintainability and file size, each checked against the code, merged into one report. Edits nothing. |
-| `ship` | [`ship`](ship/skills/ship/) ([guide](ship/README.md)) | Carries finished work through deslop, one thermo-nuclear review, proof, a PR, and babysitting. Stops with the PR ready, and merges at the gate only when you say full send. Uses `deslop`, `thermos` and `babysit-pr`. |
+| `send` | [`send`](send/skills/send/) ([guide](send/README.md)) | Carries finished work through deslop, one thermo-nuclear review, proof, a PR, and babysitting. Stops with the PR ready, and merges at the gate only when you say full send. Uses `deslop`, `thermos` and `babysit-pr`. |
 | `ui` | [`ui`](ui/skills/ui/) ([before and after](ui/README.md)) | Builds and fixes web and React Native or Expo interfaces in the product's own style, from a complaint or a screenshot, and checks the result rendered in a browser or simulator. |
 | `agent-health` | [`agent-health`](agent-health/skills/agent-health/) ([guide](agent-health/README.md)) | Audits your agent setup and recent session transcripts (instructions, settings, hooks, memory, skills, repeated errors, blocked commands, review loops) and reports each problem with evidence and a pasteable fix. Report-only. |
 | `writing-articles` | [`writing-articles`](writing-articles/skills/writing-articles/) ([guide](writing-articles/README.md)) | Researches, writes, and reviews blog articles that answer one reader question: answer first, dated and verified sources, the author's own experience marked for them to fill in instead of invented, one call to action, and affiliate links labelled for the market. Reads a per-project context file for voice, format, and components. |
@@ -138,7 +138,7 @@ brings the `deslop` hook, which the `npx` route does not.
 /plugin install babysit-pr@anolilab
 /plugin install teardown@anolilab
 /plugin install thermos@anolilab
-/plugin install ship@anolilab
+/plugin install send@anolilab
 /plugin install ui@anolilab
 /plugin install agent-health@anolilab
 ```

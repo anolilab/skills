@@ -222,7 +222,7 @@ importers:
 
   deslop: {}
 
-  ship: {}
+  send: {}
 
   teardown: {}
 

@@ -48,7 +48,7 @@ reported.
 
 ## What it will not do
 
-- Fix the findings. Hand the report to the agent, or use `ship` to review and fix in one
+- Fix the findings. Hand the report to the agent, or use `send` to review and fix in one
   flow.
 - Answer a single question about one line of code.
 
