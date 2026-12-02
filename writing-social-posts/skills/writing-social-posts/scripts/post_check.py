@@ -30,7 +30,7 @@ LIMITS = {"linkedin": 3000, "x": 280, "threads": 500, "bluesky": 300, "instagram
 # Mobile lines shown before "see more"; reported by creators, not documented by the platforms.
 FOLD_LINES = {"linkedin": 3, "instagram": 2}
 # A phone line holds about this many width units, where an average lowercase letter is one.
-LINE_UNITS = 42.0
+LINE_UNITS = 42
 NARROW = set("iljt|!.,:;'`f()[] ")
 WIDE = set("mwMW@%")
 MAX_HASHTAGS = {"linkedin": 3, "x": 2, "instagram": 5, "threads": 3, "bluesky": 3, "tiktok": 5}
@@ -75,7 +75,7 @@ def width(text: str) -> float:
 
 
 def mobile_lines(paragraph: str) -> int:
-    return sum(max(1, -(-int(width(line)) // int(LINE_UNITS))) for line in paragraph.split("\n"))
+    return sum(max(1, -(-int(width(line)) // LINE_UNITS)) for line in paragraph.split("\n"))
 
 
 def line_of(text: str, pos: int) -> int:
