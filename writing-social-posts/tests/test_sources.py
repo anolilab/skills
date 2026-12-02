@@ -1,8 +1,13 @@
 """Parsers against the response shapes the services document."""
 
+import asyncio
 import datetime as dt
+import os
 
-from social_research.sources import bluesky, hn, linkedin, news, reddit, x
+import pytest
+
+from social_research.net import Net
+from social_research.sources import Context, Skip, bluesky, hn, linkedin, news, reddit, x
 
 
 def test_hn_links_the_story_and_its_discussion() -> None:
@@ -51,14 +56,24 @@ def test_linkedin_reads_the_documented_post_shape() -> None:
 
 
 def test_linkedin_bucket_covers_the_window() -> None:
-    assert [linkedin.bucket(d) for d in (1, 5, 30, 90, 366, 400)] == [
+    assert [linkedin.bucket(d) for d in (1, 5, 30, 90, 366)] == [
         "last-day",
         "last-week",
         "last-month",
         "last-year",
         "last-year",
-        "last-year",
     ]
+
+
+def test_linkedin_refuses_windows_longer_than_a_year() -> None:
+    ctx = Context(net=Net(), since=dt.date.today() - dt.timedelta(days=400), limit=5)
+    os.environ["SCRAPECREATORS_API_KEY"] = "test"
+    try:
+        with pytest.raises(Skip, match="one year"):
+            asyncio.run(linkedin.fetch(ctx, "pricing"))
+    finally:
+        del os.environ["SCRAPECREATORS_API_KEY"]
+        asyncio.run(ctx.net.close())
 
 
 def test_x_scrapecreators_shape() -> None:

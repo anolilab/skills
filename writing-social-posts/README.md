@@ -110,9 +110,10 @@ LinkedIn was not searched, so stories cannot be checked against it.
    news: 2026-12-02 · The Regulatory Review
 ```
 
-With LinkedIn searched, a story that moves elsewhere but has no LinkedIn match is marked
-`not found on LinkedIn`. That is the best news jacking material: your LinkedIn audience
-has not seen it yet. Other options: `--json`, `--transcripts 2` for YouTube captions,
+With LinkedIn searched, a story that moves elsewhere but has no LinkedIn match among the
+results kept is marked `not found on LinkedIn`. Treat it as a likely opening for news
+jacking, not as proof that nobody on LinkedIn has seen it: the search covers only what
+Google indexed. Other options: `--json`, `--transcripts 2` for YouTube captions,
 `--no-cache`, `--limit`, `--top`.
 
 ### Sources and keys
@@ -130,7 +131,8 @@ has not seen it yet. Other options: `--json`, `--transcripts 2` for YouTube capt
 One [ScrapeCreators](https://scrapecreators.com) key covers LinkedIn, X, TikTok,
 Instagram, Threads, and the Reddit fallback; it starts with free credits, then pay as
 you go. Set keys in your shell or your agent's environment, never in the chat. Answers
-are cached for six hours in `~/.cache/writing-social-posts`.
+are cached for six hours in `~/.cache/writing-social-posts`, except Bluesky's, which are
+fetched fresh each run.
 
 ## What it will not do
 

@@ -77,6 +77,11 @@ def test_linkedin_gap_needs_a_linkedin_search() -> None:
     assert not report.linkedin_gap(Story(items=[item("linkedin", "x")]), linkedin_ran=True)
 
 
+def test_a_video_with_no_views_shows_zero_views() -> None:
+    video = Item(source="youtube", title="t", url="u", date=TODAY, views=0)
+    assert "0 views" in report.describe(video)
+
+
 def test_momentum_rewards_more_sources() -> None:
     one = Story(items=[item("hn", "a")])
     two = Story(items=[item("hn", "a"), item("news", "a")])

@@ -34,6 +34,8 @@ async def fetch(ctx: Context, query: str) -> list[Item]:
     key = env("SCRAPECREATORS_API_KEY")
     if not query:
         raise Skip("needs a topic")
+    if ctx.days > 366:
+        raise Skip("LinkedIn search reaches back one year at most; use --days 366 or less")
     try:
         payload = await ctx.net.get_json(
             API, headers={"x-api-key": key}, params={"query": query, "date_posted": bucket(ctx.days)}

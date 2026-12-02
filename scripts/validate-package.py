@@ -235,11 +235,14 @@ def check_evals(plugin_dir: Path, skill_names: list[str]) -> None:
                 continue
             check_prose_dashes(grader, grader_text)
             # The eval runner reads the grader type from frontmatter and has no default.
-            if not re.match(r"^---\n(?:.*\n)*?type:\s*\S+\n(?:.*\n)*?---\n", grader_text):
+            declared = re.match(r"^---\n(?:.*\n)*?type:\s*(\S+)\n(?:.*\n)*?---\n", grader_text)
+            if not declared:
                 problem(f"{rel(grader)}: needs frontmatter declaring its type, such as 'type: llm'")
-            missing = [h for h in ("## Passes", "## Fails") if h not in grader_text]
-            if missing:
-                problem(f"{rel(grader)}: is missing {' and '.join(missing)}")
+            # Only a judged rubric has prose; file_exists, regex, and tool_used graders are frontmatter alone.
+            if not declared or declared.group(1) in ("llm", "baseline"):
+                missing = [h for h in ("## Passes", "## Fails") if h not in grader_text]
+                if missing:
+                    problem(f"{rel(grader)}: is missing {' and '.join(missing)}")
 
         scaffold = case / "scaffold.sh"
         if scaffold.is_file():

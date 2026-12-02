@@ -22,6 +22,16 @@ claude plugin eval ./writing-social-posts --scaffold --allow-tools Write Edit
 Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
 the scaffolds first. `Write` and `Edit` let the cases that create or update files under
 `.agents/` do so; without them those cases cannot pass.
+
+To let `weekly-plan-from-log` run the research script instead of reporting the scan as
+unavailable, also grant `uv` and the domains it reaches (this needs Claude Code's sandbox):
+
+```bash
+claude plugin eval ./writing-social-posts --scaffold --allow-tools Write Edit "Bash(uv run *)" \
+  "WebFetch(domain:pypi.org)" "WebFetch(domain:files.pythonhosted.org)" \
+  "WebFetch(domain:hn.algolia.com)" "WebFetch(domain:news.google.com)" \
+  "WebFetch(domain:www.reddit.com)" "WebFetch(domain:www.youtube.com)"
+```
 `weekly-plan-from-log` may use the network for the research script; the grader
 accepts a run that says the scan was not possible.
 

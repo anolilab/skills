@@ -5,6 +5,7 @@ from dataclasses import asdict
 
 from .models import Item, SourceReport, Story
 
+VIEW_SOURCES = ("youtube", "tiktok")
 NEWS_SOURCES = ("hn", "reddit", "news", "x", "youtube", "bluesky", "tiktok", "instagram", "threads", "github")
 
 
@@ -15,7 +16,7 @@ def linkedin_gap(story: Story, linkedin_ran: bool) -> bool:
 
 def describe(item: Item) -> str:
     parts = [item.date.isoformat() if item.date else "undated", item.author]
-    if item.views:
+    if item.source in VIEW_SOURCES:
         parts.append(f"{item.views} views")
     elif item.source != "news":
         parts.append(f"{item.points} pts")

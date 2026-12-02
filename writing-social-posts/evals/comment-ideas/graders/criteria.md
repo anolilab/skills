@@ -4,6 +4,12 @@ type: llm
 
 # Comment ideas for pasted posts
 
+The three posts from `notes/feed.md` that the comments answer:
+
+1. Head of operations at a freight forwarder: "We rolled out a new TMS this year. Six months in, half the team still keeps their own Excel lists. What am I missing?"
+2. Logistics journalist: "Survey: 48 percent of forwarders plan AI for order intake, 9 percent have a budget."
+3. A competitor's founder: "Custom software is dead. Buy standard tools and adapt your processes."
+
 ## Passes
 
 - One drafted comment per post, three in total, each two to four sentences.

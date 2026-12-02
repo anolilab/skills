@@ -180,7 +180,7 @@ What the validator enforces, so you do not have to remember it: frontmatter limi
 the name matching its directory, the 500-line skill body, references linked from
 `SKILL.md` and existing, a `## Contents` heading on references over 100 lines, no
 em or en dashes outside code fences, at least three eval cases each with a prompt,
-graders carrying `## Passes` and `## Fails` and a `type` in their frontmatter, an
+graders with a `type` in their frontmatter, and `## Passes` and `## Fails` in every `llm` one, an
 executable `scaffold.sh` that a `case.yaml` names, a `package.json` whose name and
 version match `plugin.json`, a `pnpm-workspace.yaml` entry for every plugin, and manifest fields that Claude Code would otherwise ignore
 in silence.

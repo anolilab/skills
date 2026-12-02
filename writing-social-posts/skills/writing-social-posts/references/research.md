@@ -75,7 +75,8 @@ seen in several. Scores compare attention within a source and fade with age (hal
 every seven days); they say nothing about whether a claim is true.
 
 - **"not found on LinkedIn"** marks a story that moves on HN, Reddit, X, YouTube, or in
-  the news with no match in the LinkedIn search. That is the best news jacking
+  the news with no LinkedIn item among the results kept (the script keeps the `--limit`
+  most engaged per source). That is the best news jacking
   material. The search covers only what Google indexed, so treat the flag as a lead:
   check LinkedIn itself before claiming nobody posted about it. It appears only when
   LinkedIn was searched.
