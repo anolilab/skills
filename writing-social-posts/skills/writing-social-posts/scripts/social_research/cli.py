@@ -9,7 +9,7 @@ import shutil
 import httpx
 
 from . import formats, history, rank, report
-from .models import SourceReport
+from .models import Item, SourceReport
 from .net import Blocked, Net, cache_dir
 from .sources import (
     Context,
@@ -87,7 +87,7 @@ async def research(args: argparse.Namespace, query: str, title: str) -> str:
     names = [s.strip() for s in args.sources.split(",") if s.strip()] or list(DEFAULT_SOURCES)
     if unknown := [n for n in names if n not in SOURCES]:
         raise SystemExit(f"unknown source(s): {', '.join(unknown)}; choose from {', '.join(ALL_SOURCES)}")
-    own: list = []
+    own: list[Item] = []
     try:
         results = await asyncio.gather(*(run_source(name, ctx, query) for name in names))
         if getattr(args, "linkedin_url", ""):

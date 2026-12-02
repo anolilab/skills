@@ -90,7 +90,7 @@ def formats_markdown(title: str, since: str, reports: list[SourceReport], groups
         lines.append("No posts to read. This mode needs SCRAPECREATORS_API_KEY (LinkedIn and X) or X_BEARER_TOKEN.")
         return "\n".join(lines)
     lines.append("")
-    for group in groups:
+    for group in groups[:top]:
         lines.append(f"## {group.label}: {len(group.items)} post(s), median engagement {group.median_engagement:.0f}")
         for item in group.items[:3]:
             lines.append(f"- {hook(item)}")
