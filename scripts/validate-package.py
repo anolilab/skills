@@ -330,7 +330,24 @@ def check_plugin(entry: dict, marketplace_path: Path) -> None:
     check_evals(plugin_dir, skill_names)
 
 
+def check_shared() -> None:
+    """Files kept once in shared/ must match every copy a skill ships."""
+    manifest = read_json(ROOT / "shared" / "manifest.json") if (ROOT / "shared" / "manifest.json").is_file() else None
+    if manifest is None:
+        return
+    for name, skills in manifest.get("files", {}).items():
+        source = ROOT / "shared" / name
+        if not source.is_file():
+            problem(f"shared/{name}: listed in shared/manifest.json but missing")
+            continue
+        for skill in skills:
+            copy = ROOT / skill / name
+            if not copy.is_file() or copy.read_bytes() != source.read_bytes():
+                problem(f"{rel(copy)}: differs from shared/{name}; run python3 scripts/sync-shared.py")
+
+
 def main() -> int:
+    check_shared()
     marketplace_path = ROOT / ".claude-plugin" / "marketplace.json"
     marketplace = read_json(marketplace_path)
 
