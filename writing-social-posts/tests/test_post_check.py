@@ -38,6 +38,15 @@ def test_flags_each_post_problem(text: str, platform: str, code: str) -> None:
     assert code in codes(text, platform)
 
 
+def test_the_fold_depends_on_rendered_width_not_characters() -> None:
+    narrow = "i" * 200
+    wide = "W" * 120
+    assert post_check.mobile_lines(narrow) <= 3
+    assert post_check.mobile_lines(wide) > 3
+    assert "past-fold" not in codes(narrow)
+    assert "past-fold" in codes(wide)
+
+
 def test_links_are_fine_on_bluesky() -> None:
     assert "link-in-body" not in codes("Read it: https://example.com/post", "bluesky")
 

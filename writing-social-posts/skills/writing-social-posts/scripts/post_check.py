@@ -2,9 +2,10 @@
 """Mechanical check for a social post before it is handed over.
 
 Runs the shared style checker (dashes, stock phrases, contrast reveals, typography) and
-adds what only a post needs: the platform's length limit, an opening that fits before
-the "see more" cut, links in the body, hashtag and emoji counts, stacked one-line
-paragraphs, engagement bait, author markers left in, and a missing paid label.
+adds what only a post needs: the platform's length limit, an opening that fits in the
+phone lines shown before "see more" (estimated from rendered width, not characters),
+links in the body, hashtag and emoji counts, stacked one-line paragraphs, engagement
+bait, author markers left in, and a missing paid label.
 
 Exit status: 1 when any error is found, 0 otherwise. Warnings are leads, not verdicts.
 
@@ -26,8 +27,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from style_check import Finding, check
 
 LIMITS = {"linkedin": 3000, "x": 280, "threads": 500, "bluesky": 300, "instagram": 2200, "tiktok": 4000}
-# Characters shown before "see more"; reported by creators, not documented by the platforms.
-FOLD = {"linkedin": 210, "instagram": 125}
+# Mobile lines shown before "see more"; reported by creators, not documented by the platforms.
+FOLD_LINES = {"linkedin": 3, "instagram": 2}
+# A phone line holds about this many width units, where an average lowercase letter is one.
+LINE_UNITS = 42.0
+NARROW = set("iljt|!.,:;'`f()[] ")
+WIDE = set("mwMW@%")
 MAX_HASHTAGS = {"linkedin": 3, "x": 2, "instagram": 5, "threads": 3, "bluesky": 3, "tiktok": 5}
 # Platforms where a link in the body costs reach or cannot be clicked.
 LINK_SHY = {"linkedin", "instagram", "x", "tiktok"}
@@ -52,6 +57,27 @@ PAID_HINT = re.compile(
 )
 
 
+def width(text: str) -> float:
+    """Approximate rendered width: the cut depends on pixels, not characters."""
+    total = 0.0
+    for char in text:
+        if char in NARROW:
+            total += 0.5
+        elif char in WIDE:
+            total += 1.5
+        elif EMOJI.match(char):
+            total += 2.0
+        elif char.isupper() or char.isdigit():
+            total += 1.2
+        else:
+            total += 1.0
+    return total
+
+
+def mobile_lines(paragraph: str) -> int:
+    return sum(max(1, -(-int(width(line)) // int(LINE_UNITS))) for line in paragraph.split("\n"))
+
+
 def line_of(text: str, pos: int) -> int:
     return text.count("\n", 0, pos) + 1
 
@@ -64,13 +90,13 @@ def post_findings(text: str, platform: str, lang: str, paid: bool) -> list[Findi
         found.append(Finding(1, "error", "too-long", f"{len(body)} characters; {platform} allows {LIMITS[platform]}"))
 
     opening = re.split(r"\n\s*\n", body, maxsplit=1)[0]
-    if platform in FOLD and len(opening) > FOLD[platform]:
+    if platform in FOLD_LINES and (lines := mobile_lines(opening)) > FOLD_LINES[platform]:
         found.append(
             Finding(
                 1,
                 "warn",
                 "past-fold",
-                f"the opening runs {len(opening)} characters; about {FOLD[platform]} show before 'see more'",
+                f"the opening needs about {lines} phone lines; about {FOLD_LINES[platform]} show before 'see more'",
             )
         )
 

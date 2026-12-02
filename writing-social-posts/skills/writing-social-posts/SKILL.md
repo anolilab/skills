@@ -7,8 +7,8 @@ description: >
   mix and states the author's own point. Also plans weeks, drafts comments,
   repurposes articles, and reviews the posting log. Use for "LinkedIn post",
   "write a post", "what should I post", "newsjack this", "hot take",
-  "carousel", "turn this article into posts", "comment ideas", "LinkedIn
-  Beitrag", or "Post schreiben". Not for blog articles, ad copy, or
+  "carousel", "turn this article into posts", "comment ideas", "review my
+  LinkedIn profile", "LinkedIn Beitrag", or "Post schreiben". Not for blog articles, ad copy, or
   scheduling, publishing, or automating posts.
 ---
 
@@ -97,6 +97,7 @@ which model scored better on a benchmark.
 | Posts from an article, talk, or podcast | [references/repurposing.md](references/repurposing.md), then the workflow per post |
 | "How are my posts doing" | [references/review.md](references/review.md) |
 | Images or a carousel | [references/visuals.md](references/visuals.md) after the post text is agreed |
+| "Review my LinkedIn profile", headline or about | [references/profile.md](references/profile.md) |
 
 ## Workflow
 
@@ -156,10 +157,13 @@ the author's employer or client, label it as
 [references/disclosure.md](references/disclosure.md) says for the market in the
 context file.
 
-Give three hooks for the first line, each a different approach, then the post
-under the strongest one. The hook carries the borrowed attention (the news, the
-brand, the name, the belief); the body carries the author's point and one thing
-the reader can use.
+Write the body first, then the hook: pull the sharpest line already in the post to the
+top, as [references/hooks.md](references/hooks.md) describes. Give three hooks in
+different formats from that reference (dense, punchy plus context, single-line bomb,
+stacked), then the post under the strongest one. The hook carries the borrowed
+attention (the news, the brand, the name, the belief) and opens a gap; the body carries
+the author's point, drawn from the point of view in the context file, and one thing the
+reader can use.
 
 ### 5. Checks
 

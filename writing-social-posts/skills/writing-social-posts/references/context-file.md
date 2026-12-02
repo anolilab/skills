@@ -22,6 +22,10 @@ existing LinkedIn texts in the repo.
 - What they care about this quarter:
 - Words they use for their problem:
 
+## Point of view
+- What the author believes that their industry keeps getting wrong:
+- Positions they will defend in the comments (these feed hot takes and every other post):
+
 ## Offer
 - What the author sells, in one line:
 - Conversion posts point to (call, lead magnet, newsletter):
@@ -46,7 +50,11 @@ existing LinkedIn texts in the repo.
 - Style notes (length, openings, line breaks, emoji, hashtags, favourite words):
 
 ## Commenting
-- Accounts to comment on (people the buyer follows, peers, buyer companies):
+- Rooms: 20 to 30 creators whose audience is the buyer:
+- Buyers: 20 to 30 real buyers active in those comment sections:
+
+## Profile
+- LinkedIn profile URL, headline, and what the featured section and custom button link to:
 ```
 
 Never invent the author's credentials, results, or audience size. A field the repo

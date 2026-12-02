@@ -53,8 +53,9 @@ summarise: the reader can read the headline themselves.
 [One thing to do or check this week.]
 ```
 
-Checks: the news is from the buyer's industry or touches it directly; it is days old,
-not weeks; a screenshot of the article or the number makes the post readable without
+Checks: the news is from the buyer's industry or touches it directly; the post goes out
+within 24 to 48 hours of the news, while the conversation is still moving; the "so
+what" fits in one sentence, otherwise it is still a summary; a screenshot of the article or the number makes the post readable without
 a click. A news item from outside the industry works only when the author's point
 lands squarely in the industry (a sports moment as a lesson in leadership, written by
 someone who leads).
@@ -125,6 +126,12 @@ says what a long post cannot, and people send it to each other.
 
 Checks: the joke is an inside joke of the buyer's field, not of the author's peers. A
 screenshot of a tool contradicting itself works for an audience that uses the tool.
+
+## How many
+
+At three posts a week, one or two growth posts keep strangers arriving; the rest are
+authority, conversion, and personal posts for the people who already follow. The mix in
+SKILL.md is the target over a month, not per week.
 
 ## Picking a format
 

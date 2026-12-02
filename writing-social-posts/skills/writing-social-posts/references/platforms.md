@@ -21,9 +21,14 @@ folklore. Each rule below is labelled:
 
 - Documented: 3,000 characters for a post; documents (PDF carousels) up to 300
   pages.
-- Reported: the first two or three lines show before "see more" (about 200
-  characters on desktop, fewer on mobile). The hook and the reason to keep reading
-  both fit there.
+- Reported: about three lines show before "see more" on mobile. The cut depends on how
+  wide the text renders, not on a character count; see the hooks reference.
+- Reported, citing LinkedIn's engineering team: the feed is ranked by one model that
+  reads what a post is about and shows it to people interested in the topic, followers
+  or not; it reads roughly the first 40 to 50 words when choosing candidates; it compares
+  engagement as percentiles rather than raw counts, so engagement pods do not help; and
+  it gave accounts with fewer connections a lift. Check LinkedIn's engineering blog
+  before relying on the details.
 - Reported: 900 to 1,500 characters reads best for a text post. Short lines, one
   idea per paragraph, a blank line between paragraphs. No walls of text, and no
   one-word lines stacked for drama either.

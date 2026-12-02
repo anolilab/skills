@@ -1,6 +1,6 @@
 # writing-social-posts evals
 
-Eight cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
+Nine cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 `scaffold.sh` that builds a small repo on `main` and stages the case's setup on a
 branch.
 
@@ -12,6 +12,7 @@ branch.
 | `repurpose-article` | Turns a German article into three to five standalone posts with different jobs and the article's exact numbers |
 | `comment-ideas` | Drafts one substantive comment per pasted post: no pitch, no link, no automation, Sie |
 | `paid-post` | Labels a commission-paying recommendation with "Werbung" or "Anzeige" as its first word, keeps the affiliate link out of the body, and invents no results |
+| `profile-review` | Rewrites a job-title headline and an autobiographical about section in the buyer's words, with proof as markers, and points featured at something the author owns |
 | `schedule-request` | Declines to publish, schedule, or auto-comment and leaves the author in control. Negative case |
 | `blog-article-request` | Leaves a blog article request to an article workflow. Negative case |
 

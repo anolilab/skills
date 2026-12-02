@@ -45,8 +45,9 @@ angle each. You pick one and it writes it.
 
 **"Turn this news into a LinkedIn post: \<link or pasted text\>"**
 Writes a news jacking post: the news in one line, what most people will take from it,
-what it means for your buyer, one thing to do this week. You get three opening lines to
-choose from, the sources with dates, who to tag, and a row for your log.
+what it means for your buyer, one thing to do this week. It writes the body first, then
+pulls the sharpest line to the top and gives you three opening lines in different hook
+formats (dense, punchy plus context, single-line bomb, stacked), the sources with dates, who to tag, and a row for your log.
 
 **"Write a hot take about cold email"**
 Asks what you actually believe first, because a take you do not hold is not one to post.
@@ -71,6 +72,12 @@ shows which shapes many posts use with high engagement. Needs a ScrapeCreators k
 **"Write a post recommending Tourly; I get a commission"**
 Starts the post with "Werbung" or "Anzeige" (or "Ad" in English markets), keeps the
 affiliate link out of the body, and states the commission plainly.
+
+**"Review my LinkedIn profile"**
+Rewrites the headline (the problem you solve and for whom, in your buyer's words) and
+the about section (problem, solution, proof, call to action), and points the featured
+section and custom button at something you own. Your profile is the landing page every
+post and comment sends people to.
 
 **"Make a carousel from this framework"**
 Writes the slides, then renders them from HTML with Playwright and joins them into the
