@@ -75,6 +75,21 @@
                       rm -rf "$work"
                   done
 
+            - "uses": "astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e" # v10.4.1
+              "with":
+                  "enable-cache": false
+
+            # Lint, format, type check, and test the research scripts with the
+            # tool versions pinned in writing-social-posts/uv.lock.
+            - "name": "Check the research scripts"
+              "working-directory": "writing-social-posts"
+              "run": |
+                  set -euo pipefail
+                  uv run --locked ruff check .
+                  uv run --locked ruff format --check .
+                  uv run --locked ty check skills tests
+                  uv run --locked pytest -q
+
             # Versions are pinned so a new release cannot change the result of
             # an unchanged commit. Bump them deliberately.
             - "name": "Check skill discovery"

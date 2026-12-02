@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+
+from .models import Item, SourceReport, Story
+
+NEWS_SOURCES = ("hn", "reddit", "news", "x", "youtube", "bluesky", "tiktok", "instagram", "threads", "github")
+
+
+def linkedin_gap(story: Story, linkedin_ran: bool) -> bool:
+    """A story moving elsewhere that LinkedIn has not picked up: the best news-jacking material."""
+    return linkedin_ran and "linkedin" not in story.sources and any(s in NEWS_SOURCES for s in story.sources)
+
+
+def describe(item: Item) -> str:
+    parts = [item.date.isoformat() if item.date else "undated", item.author]
+    if item.source == "youtube":
+        parts.append(f"{item.points * 100} views")
+    elif item.source != "news":
+        parts.append(f"{item.points} pts")
+    if item.comments:
+        parts.append(f"{item.comments} comments")
+    return " · ".join(p for p in parts if p)
+
+
+def markdown(title: str, since: str, reports: list[SourceReport], stories: list[Story], top: int) -> str:
+    linkedin_ran = any(r.name == "linkedin" and r.status == "ok" for r in reports)
+    lines = [f"# {title}: since {since}", ""]
+    lines.append(
+        "Sources: "
+        + "; ".join(f"{r.name} {r.count}" if r.status == "ok" else f"{r.name} {r.status} ({r.detail})" for r in reports)
+    )
+    if not linkedin_ran:
+        lines.append("LinkedIn was not searched, so stories cannot be checked against it.")
+    lines.append("")
+    for number, story in enumerate(stories[:top], start=1):
+        lead = story.lead
+        flag = " · not on LinkedIn yet" if linkedin_gap(story, linkedin_ran) else ""
+        lines.append(f"{number}. {lead.title}")
+        lines.append(f"   [{', '.join(story.sources)}] momentum {story.momentum:.0f}{flag}")
+        lines.append(f"   {lead.source}: {describe(lead)}")
+        lines.append(f"   {lead.url}")
+        if lead.text and lead.source != "news":
+            lines.append(f"   {lead.text[:240]}")
+        lines.extend(
+            f"   also {other.source}: {other.url} ({describe(other)})" for other in story.items if other is not lead
+        )
+        lines.append("")
+    if len(stories) > top:
+        lines.append(f"{len(stories) - top} more stories; raise --top to see them.")
+    return "\n".join(lines)
+
+
+def as_json(title: str, since: str, reports: list[SourceReport], stories: list[Story]) -> str:
+    linkedin_ran = any(r.name == "linkedin" and r.status == "ok" for r in reports)
+    return json.dumps(
+        {
+            "query": title,
+            "since": since,
+            "sources": [asdict(r) for r in reports],
+            "stories": [
+                {
+                    "momentum": round(s.momentum, 1),
+                    "sources": s.sources,
+                    "not_on_linkedin": linkedin_gap(s, linkedin_ran),
+                    "items": [i.to_dict() for i in s.items],
+                }
+                for s in stories
+            ],
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
