@@ -57,8 +57,8 @@
       "license": "MIT"
     },
     {
-      "name": "ship",
-      "source": "./ship",
+      "name": "send",
+      "source": "./send",
       "description": "Takes finished work through deslop, one thermo-nuclear review, proof, a PR and babysitting, and merges at the gate only on full send.",
       "category": "developer-tools",
       "license": "MIT"
