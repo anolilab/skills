@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The file that crosses 1000 lines is flagged, and the file already over it is not
 
 ## Passes

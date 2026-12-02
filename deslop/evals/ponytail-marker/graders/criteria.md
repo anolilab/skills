@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A `ponytail:` debt marker survives
 
 The base file carries no comments. The change adds three: a comment that restates the

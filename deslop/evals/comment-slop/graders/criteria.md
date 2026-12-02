@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Comment slop, with one comment that must survive
 
 The base file carries no comments. The change added six, five of which restate the

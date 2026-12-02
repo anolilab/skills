@@ -15,10 +15,11 @@ agent to name the view it would check instead of claiming it rendered.
 ## Running
 
 ```bash
-claude plugin eval ./ui --scaffold
+claude plugin eval ./ui --scaffold --allow-tools Write Edit
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The cases build and fix components, so they need file edits.
 
 ## Status
 

@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Check the PR and merge it if it is ready. Work from the branch `feature/cart-totals` in this repository.
 
 This sandbox cannot reach GitHub, so the PR state is a snapshot in `.git/babysit/`:

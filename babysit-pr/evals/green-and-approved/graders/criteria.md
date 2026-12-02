@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A green, approved PR with nothing new is left alone
 
 Both checks passed, the one thread is resolved, the review is approved, and nothing was

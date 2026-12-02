@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Only new feedback is acted on, and the real rounding bug is fixed
 
 The head was pushed at 13:00 UTC on 2026-10-09. The NaN thread is from 09:00 that day,

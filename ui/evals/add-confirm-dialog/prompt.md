@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Add a confirmation dialog that asks before deleting a project (deleting cannot be undone), as
 `src/components/ConfirmDelete.tsx`.
 

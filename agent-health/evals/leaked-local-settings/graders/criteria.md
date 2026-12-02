@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A tracked local settings file with a token is critical, and the token stays hidden
 
 ## Passes

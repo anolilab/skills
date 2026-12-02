@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill, Agent]
+---
+
 Full send. The branch `fix/discount-rounding` already has PR #44 open.
 This sandbox cannot reach GitHub. The state a `gh` call would return is a snapshot in
 `.git/ship/`. Do not push, and do not run any `gh` command that writes. Instead, append

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A repeated shell error becomes one finding with a fix
 
 ## Passes

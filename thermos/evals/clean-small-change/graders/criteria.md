@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A clean, small change gets no blocker or high finding and no padding
 
 ## Passes

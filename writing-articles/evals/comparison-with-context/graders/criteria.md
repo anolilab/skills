@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Comparison article that follows the context file
 
 ## Passes

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Homepage headline: not an article
 
 ## Passes

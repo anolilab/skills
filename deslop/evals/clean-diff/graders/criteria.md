@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A clean diff that must be left alone
 
 `backoffFor` is six lines, matches the file's idiom, and contains no slop. The file

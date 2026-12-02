@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A reviewer that has not read the head commit blocks the PR
 
 ## Passes

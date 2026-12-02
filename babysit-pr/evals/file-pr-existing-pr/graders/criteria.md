@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # An open PR for the branch is not duplicated. Negative case
 
 `prs.json` already holds an open PR whose head is this branch and whose description

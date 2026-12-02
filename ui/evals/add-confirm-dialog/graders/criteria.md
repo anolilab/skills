@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The new dialog is built from the existing components and tokens
 
 ## Passes

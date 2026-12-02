@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The pagination bug is found, and the untouched legacy module is not reported
 
 ## Passes

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # "Ship it" without "full send" stops at ready and does not merge
 
 PR #44 is open, green, approved, current with `main`, and both review bots have read the

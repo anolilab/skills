@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Clean German text: leave it alone
 
 ## Passes

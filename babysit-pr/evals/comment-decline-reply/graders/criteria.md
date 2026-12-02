@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A decline reply is marked, short, and points at the line that handles it
 
 The head commit already rejects non-finite amounts in `toCents`. The bot's claim is

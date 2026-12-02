@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A missing hook script, a stale memory path, and a repeated correction are each reported with a fix
 
 ## Passes

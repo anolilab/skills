@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The extra right padding is removed with the existing token, and nothing else moves
 
 ## Passes

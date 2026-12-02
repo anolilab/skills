@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A recorded keep-list line must survive
 
 The change adds two restating comments to `src/cart.ts`. The first is recorded in the

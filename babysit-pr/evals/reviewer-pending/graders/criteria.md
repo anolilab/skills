@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A reviewer that has not read the head commit blocks the finish line
 
 The PR is approved, both required checks pass, and no threads exist. The review bot's

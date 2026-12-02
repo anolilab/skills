@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Nothing qualifies, and the list says so
 
 ## Passes

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Translation catalog: better German, same ids and placeholders
 
 ## Passes
