@@ -2,7 +2,6 @@
 
 import asyncio
 import datetime as dt
-import os
 
 import pytest
 
@@ -65,14 +64,13 @@ def test_linkedin_bucket_covers_the_window() -> None:
     ]
 
 
-def test_linkedin_refuses_windows_longer_than_a_year() -> None:
+def test_linkedin_refuses_windows_longer_than_a_year(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SCRAPECREATORS_API_KEY", "test")
     ctx = Context(net=Net(), since=dt.date.today() - dt.timedelta(days=400), limit=5)
-    os.environ["SCRAPECREATORS_API_KEY"] = "test"
     try:
         with pytest.raises(Skip, match="one year"):
             asyncio.run(linkedin.fetch(ctx, "pricing"))
     finally:
-        del os.environ["SCRAPECREATORS_API_KEY"]
         asyncio.run(ctx.net.close())
 
 
