@@ -13,8 +13,9 @@ the report, and build it when the user asks.
 - **Memes** from well-known templates. The text is the field's inside joke.
 - **Photos of the author** at work beat stock photos for personal posts. Never use
   a stock photo as if it were the author's.
-- Never use an image the author has no right to use, such as another creator's
-  graphic, without crediting it.
+- Use an image only when the author has the right to: their own work, a licence that
+  covers the use, or the owner's permission. Credit alone does not grant that right;
+  keep any credit the licence asks for.
 
 ## Sizes
 

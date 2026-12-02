@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Repurposing an article into posts
 
 ## Passes

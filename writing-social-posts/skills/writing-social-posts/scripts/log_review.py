@@ -18,14 +18,14 @@ TARGET = {"growth": 40, "authority": 30, "conversion": 20, "personal": 10}
 
 
 def number(cell: str) -> float | None:
-    """Read 12.400, 12,400, 3.1k, 3,1k, or 81% as a number."""
-    match = re.fullmatch(r"([\d.,]+)(k?)", cell.replace("%", "").replace(" ", "").lower())
-    if not match:
-        return None
-    digits, thousands = match.groups()
-    if thousands:
-        return float(digits.replace(",", ".")) * 1000
-    return float(digits.replace(".", "").replace(",", ""))
+    """Read 12.400, 12,400, 3.1k, 3,1k, 81%, or 8,5% as a number; None for anything else."""
+    text = cell.replace(" ", "").lower()
+    if match := re.fullmatch(r"(\d+(?:[.,]\d+)?)(%|k)", text):
+        value = float(match.group(1).replace(",", "."))
+        return value * 1000 if match.group(2) == "k" else value
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+|\d+", text):
+        return float(text.replace(".", "").replace(",", ""))
+    return None
 
 
 def rows(text: str) -> list[dict[str, str]]:

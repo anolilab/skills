@@ -22,12 +22,13 @@ def test_tiktok_keyword_search_shape() -> None:
 
 
 def test_tiktok_window() -> None:
-    assert [tiktok.window(d) for d in (1, 7, 30, 90, 200)] == [
+    assert [tiktok.window(d) for d in (1, 7, 30, 90, 180, 365)] == [
         "yesterday",
         "this-week",
         "this-month",
         "last-3-months",
         "last-6-months",
+        "all-time",
     ]
 
 

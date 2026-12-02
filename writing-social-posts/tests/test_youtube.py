@@ -4,7 +4,7 @@ import datetime as dt
 import pytest
 
 from social_research.net import Net
-from social_research.sources import Context, youtube
+from social_research.sources import Context, Failed, youtube
 
 VTT = """WEBVTT
 Kind: captions
@@ -63,6 +63,25 @@ def test_fetch_attaches_transcripts_to_the_most_watched(monkeypatch: pytest.Monk
     small, big = asyncio.run(youtube.fetch(ctx, "vibe coding"))
     assert big.text.startswith("transcript: I'm sure")
     assert not small.text.startswith("transcript:")
+
+
+def test_a_failed_search_page_is_a_failure_not_an_empty_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    class BrokenYoutubeDL:
+        def __init__(self, options: dict) -> None:
+            pass
+
+        def __enter__(self) -> "BrokenYoutubeDL":
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            pass
+
+        def extract_info(self, url: str, download: bool) -> None:
+            return None
+
+    monkeypatch.setattr(youtube.yt_dlp, "YoutubeDL", BrokenYoutubeDL)
+    with pytest.raises(Failed):
+        youtube.search("vibe coding", 3, "20261118")
 
 
 def test_fetch_skips_videos_older_than_the_window_before_picking_transcripts(monkeypatch: pytest.MonkeyPatch) -> None:

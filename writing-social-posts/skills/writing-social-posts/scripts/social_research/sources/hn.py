@@ -29,8 +29,8 @@ def parse(payload: dict) -> list[Item]:
 
 
 async def fetch(ctx: Context, query: str) -> list[Item]:
+    since = int(dt.datetime.combine(ctx.since, dt.time(), dt.UTC).timestamp())
     if query:
-        since = int(dt.datetime.combine(ctx.since, dt.time(), dt.UTC).timestamp())
         params = {
             "query": query,
             "tags": "story",
@@ -38,5 +38,5 @@ async def fetch(ctx: Context, query: str) -> list[Item]:
             "numericFilters": f"created_at_i>{since}",
         }
     else:
-        params = {"tags": "front_page", "hitsPerPage": ctx.limit}
+        params = {"tags": "front_page", "hitsPerPage": ctx.limit, "numericFilters": f"created_at_i>{since}"}
     return parse(await ctx.net.get_json(API, params=params))

@@ -5,11 +5,11 @@ from ..models import Item
 from . import Context, Skip, env
 
 API = "https://api.scrapecreators.com/v1/tiktok/search/keyword"
-WINDOWS = ((1, "yesterday"), (7, "this-week"), (31, "this-month"), (92, "last-3-months"))
+WINDOWS = ((1, "yesterday"), (7, "this-week"), (31, "this-month"), (92, "last-3-months"), (183, "last-6-months"))
 
 
 def window(days: int) -> str:
-    return next((name for limit, name in WINDOWS if days <= limit), "last-6-months")
+    return next((name for limit, name in WINDOWS if days <= limit), "all-time")
 
 
 def parse(payload: dict) -> list[Item]:
@@ -26,6 +26,7 @@ def parse(payload: dict) -> list[Item]:
                 # Plays dwarf likes; a hundred plays count as one point, like YouTube views.
                 points=(stats.get("play_count") or 0) // 100 + (stats.get("share_count") or 0),
                 comments=stats.get("comment_count") or 0,
+                views=stats.get("play_count") or 0,
                 author=f"@{handle}" if handle else "",
                 text=video.get("desc") or "",
             )

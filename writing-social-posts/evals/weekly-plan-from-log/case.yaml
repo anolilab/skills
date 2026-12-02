@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: weekly-plan-from-log
+context:
+  scaffold_script: scaffold.sh

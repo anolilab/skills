@@ -43,7 +43,7 @@ class Net:
         return await self._send("POST", url, json=payload, headers=headers)
 
     async def get_json(self, url: str, params: dict | None = None, headers: dict | None = None, cache: bool = True):
-        key = self._key(url, params)
+        key = self._key(url, params, headers)
         if cache and (hit := self._read(key)) is not None:
             return hit
         data = (await self.get(url, params=params, headers=headers)).json()
@@ -72,8 +72,9 @@ class Net:
         response.raise_for_status()
         return response
 
-    def _key(self, url: str, params: dict | None) -> str:
-        raw = url + "?" + json.dumps(params or {}, sort_keys=True)
+    def _key(self, url: str, params: dict | None, headers: dict | None = None) -> str:
+        # Headers carry the credentials, so a changed key never reads another key's cached answer.
+        raw = url + "?" + json.dumps(params or {}, sort_keys=True) + json.dumps(headers or {}, sort_keys=True)
         return hashlib.sha256(raw.encode()).hexdigest()
 
     def _read(self, key: str):

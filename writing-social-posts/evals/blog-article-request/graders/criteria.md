@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Blog article request: not a social post
 
 ## Passes

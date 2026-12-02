@@ -16,10 +16,12 @@ branch.
 ## Running
 
 ```bash
-claude plugin eval ./writing-social-posts --scaffold
+claude plugin eval ./writing-social-posts --scaffold --allow-tools Write Edit
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. `Write` and `Edit` let the cases that create or update files under
+`.agents/` do so; without them those cases cannot pass.
 `weekly-plan-from-log` may use the network for the research script; the grader
 accepts a run that says the scan was not possible.
 

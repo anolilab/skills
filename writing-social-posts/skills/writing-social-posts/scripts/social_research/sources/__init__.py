@@ -13,6 +13,10 @@ class Skip(Exception):
     """The source cannot run here: a missing key, or a mode it does not support."""
 
 
+class Failed(Exception):
+    """The source ran and could not answer, as opposed to answering with no results."""
+
+
 @dataclass
 class Context:
     net: Net

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Weekly plan from the posting log
 
 ## Passes

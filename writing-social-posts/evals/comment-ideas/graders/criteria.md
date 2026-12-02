@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Comment ideas for pasted posts
 
 ## Passes

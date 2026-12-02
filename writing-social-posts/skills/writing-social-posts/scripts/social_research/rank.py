@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import math
 import re
+import urllib.parse
 
 from .models import Item, Story
 
@@ -53,14 +54,16 @@ def similar(a: set[str], b: set[str]) -> bool:
 def group(items: list[Item], query: str = "") -> list[Story]:
     """Greedy clustering on title words; good enough to see one story on several sources.
 
-    The query's own words are left out, because every result shares them.
+    Items with the same URL always share a story. The query's own words are left out of
+    the title comparison, because every result shares them.
     """
     ignored = tokens(query)
     stories: list[tuple[set[str], Story]] = []
     for item in sorted(items, key=lambda i: i.score, reverse=True):
         words = tokens(item.title) - ignored
+        url = canonical(item.url)
         for story_words, story in stories:
-            if similar(words, story_words):
+            if similar(words, story_words) or (url and any(canonical(i.url) == url for i in story.items)):
                 story.items.append(item)
                 story_words.update(words)
                 break
@@ -69,11 +72,27 @@ def group(items: list[Item], query: str = "") -> list[Story]:
     return sorted((story for _, story in stories), key=lambda s: s.momentum, reverse=True)
 
 
+TRACKING_PARAMS = frozenset({"fbclid", "gclid", "ref", "ref_src", "si", "igsh"})
+
+
+def canonical(url: str) -> str:
+    """The URL without tracking parameters or a trailing slash; identity parameters such as id and v stay."""
+    parts = urllib.parse.urlsplit(url)
+    query = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+        if k not in TRACKING_PARAMS and not k.startswith("utm_")
+    ]
+    path = parts.path.rstrip("/")
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc.lower(), path, urllib.parse.urlencode(query), ""))
+
+
 def dedupe(items: list[Item]) -> list[Item]:
-    seen: set[str] = set()
+    """Drop repeats within a source. The same URL from two sources stays: both are evidence."""
+    seen: set[tuple[str, str]] = set()
     unique = []
     for item in items:
-        key = item.url.split("?")[0].rstrip("/") or item.title
+        key = (item.source, canonical(item.url) or item.title)
         if key not in seen:
             seen.add(key)
             unique.append(item)

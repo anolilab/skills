@@ -126,8 +126,9 @@ one they pick.
 ### 2. Material
 
 - **Growth:** research the last 30 days with the bundled research script and pick
-  one story with a clock on it or a name the buyer knows; a story flagged "not on
-  LinkedIn yet" is the best material. [references/research.md](references/research.md)
+  one story with a clock on it or a name the buyer knows; a story flagged "not found
+  on LinkedIn" is the best material. When repurposing, the source's own surprising
+  number or claim can be the growth material instead. [references/research.md](references/research.md)
   has the commands, which run fits which format, and how to read the output. Open
   every item you will use and confirm what it says; a title is not a source.
 - **Authority and conversion:** the author's own method, project, or result. Ask

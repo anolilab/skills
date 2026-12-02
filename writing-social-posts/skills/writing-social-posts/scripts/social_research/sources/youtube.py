@@ -8,7 +8,7 @@ import yt_dlp
 
 from .. import dates
 from ..models import Item
-from . import Context, Skip
+from . import Context, Failed, Skip
 
 
 def parse(entry: dict) -> Item:
@@ -20,6 +20,7 @@ def parse(entry: dict) -> Item:
         # Views dwarf every other source's numbers; a hundred views count as one point.
         points=(entry.get("view_count") or 0) // 100,
         comments=entry.get("comment_count") or 0,
+        views=entry.get("view_count") or 0,
         author=entry.get("channel") or entry.get("uploader") or "",
         text=entry.get("description") or "",
     )
@@ -57,7 +58,10 @@ def search(query: str, count: int, since: str) -> list[dict]:
         "logger": _Silent(),
     }
     with yt_dlp.YoutubeDL(options) as ydl:
-        info = ydl.extract_info(url, download=False) or {}
+        info = ydl.extract_info(url, download=False)
+    # ignoreerrors skips videos that fail to load, but a failed search page also comes back as None.
+    if info is None:
+        raise Failed("the YouTube search page could not be loaded")
     return [e for e in info.get("entries") or [] if e]
 
 

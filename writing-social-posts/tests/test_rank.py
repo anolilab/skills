@@ -46,10 +46,28 @@ def test_unrelated_titles_stay_apart() -> None:
     assert len(rank.group(items)) == 2
 
 
-def test_dedupe_ignores_query_strings() -> None:
-    a = item("news", "a", url="https://example.com/post?utm=1")
-    b = item("hn", "b", url="https://example.com/post/")
+def test_dedupe_drops_tracking_parameters_within_a_source() -> None:
+    a = item("news", "a", url="https://example.com/post?utm_source=x")
+    b = item("news", "b", url="https://example.com/post/")
     assert rank.dedupe([a, b]) == [a]
+
+
+def test_dedupe_keeps_identity_parameters() -> None:
+    a = item("hn", "a", url="https://news.ycombinator.com/item?id=7")
+    b = item("hn", "b", url="https://news.ycombinator.com/item?id=8")
+    v1 = item("youtube", "c", url="https://www.youtube.com/watch?v=one")
+    v2 = item("youtube", "d", url="https://www.youtube.com/watch?v=two")
+    assert rank.dedupe([a, b, v1, v2]) == [a, b, v1, v2]
+
+
+def test_the_same_url_from_two_sources_is_one_story_with_both() -> None:
+    link = "https://www.linkedin.com/posts/jane_pricing"
+    hn_item = item("hn", "Jane on pricing pages", url=link)
+    li_item = item("linkedin", "Most pricing pages are written for the wrong reader", url=link + "/")
+    items = rank.dedupe([hn_item, li_item])
+    rank.score(items, today=TODAY)
+    [story] = rank.group(items)
+    assert story.sources == ["hn", "linkedin"]
 
 
 def test_linkedin_gap_needs_a_linkedin_search() -> None:

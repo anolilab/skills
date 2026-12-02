@@ -51,7 +51,14 @@ def test_linkedin_reads_the_documented_post_shape() -> None:
 
 
 def test_linkedin_bucket_covers_the_window() -> None:
-    assert [linkedin.bucket(d) for d in (1, 5, 30, 90)] == ["last-day", "last-week", "last-month", "last-year"]
+    assert [linkedin.bucket(d) for d in (1, 5, 30, 90, 366, 400)] == [
+        "last-day",
+        "last-week",
+        "last-month",
+        "last-year",
+        "last-year",
+        "last-year",
+    ]
 
 
 def test_x_scrapecreators_shape() -> None:

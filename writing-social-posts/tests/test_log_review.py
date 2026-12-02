@@ -12,7 +12,19 @@ spec.loader.exec_module(log_review)
 
 @pytest.mark.parametrize(
     ("cell", "expected"),
-    [("12.400", 12400), ("12,400", 12400), ("3,1k", 3100), ("3.1k", 3100), ("81%", 81), ("640", 640), ("", None)],
+    [
+        ("12.400", 12400),
+        ("12,400", 12400),
+        ("3,1k", 3100),
+        ("3.1k", 3100),
+        ("81%", 81),
+        ("8.5%", 8.5),
+        ("8,5%", 8.5),
+        ("640", 640),
+        ("", None),
+        (".", None),
+        ("1.2.3k", None),
+    ],
 )
 def test_number_reads_german_and_english_formats(cell: str, expected: float | None) -> None:
     assert log_review.number(cell) == expected

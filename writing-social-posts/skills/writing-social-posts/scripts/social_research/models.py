@@ -14,6 +14,7 @@ class Item:
     comments: int = 0
     author: str = ""
     text: str = ""
+    views: int = 0
     score: float = 0.0
 
     def __post_init__(self) -> None:

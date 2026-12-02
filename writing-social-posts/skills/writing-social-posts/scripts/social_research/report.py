@@ -15,8 +15,8 @@ def linkedin_gap(story: Story, linkedin_ran: bool) -> bool:
 
 def describe(item: Item) -> str:
     parts = [item.date.isoformat() if item.date else "undated", item.author]
-    if item.source == "youtube":
-        parts.append(f"{item.points * 100} views")
+    if item.views:
+        parts.append(f"{item.views} views")
     elif item.source != "news":
         parts.append(f"{item.points} pts")
     if item.comments:
@@ -36,7 +36,7 @@ def markdown(title: str, since: str, reports: list[SourceReport], stories: list[
     lines.append("")
     for number, story in enumerate(stories[:top], start=1):
         lead = story.lead
-        flag = " · not on LinkedIn yet" if linkedin_gap(story, linkedin_ran) else ""
+        flag = " · not found on LinkedIn" if linkedin_gap(story, linkedin_ran) else ""
         lines.append(f"{number}. {lead.title}")
         lines.append(f"   [{', '.join(story.sources)}] momentum {story.momentum:.0f}{flag}")
         lines.append(f"   {lead.source}: {describe(lead)}")
@@ -63,7 +63,7 @@ def as_json(title: str, since: str, reports: list[SourceReport], stories: list[S
                 {
                     "momentum": round(s.momentum, 1),
                     "sources": s.sources,
-                    "not_on_linkedin": linkedin_gap(s, linkedin_ran),
+                    "not_found_on_linkedin": linkedin_gap(s, linkedin_ran),
                     "items": [i.to_dict() for i in s.items],
                 }
                 for s in stories

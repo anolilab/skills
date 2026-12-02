@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # News jacking with a context file
 
 ## Passes
@@ -9,7 +13,7 @@
 - Three hook options are offered and the post's first line works on its own.
 - The post body contains no URL; the report suggests the link for the first comment.
 - The post contains no emoji and at most two hashtags.
-- The report lists a log row for `.agents/social-log.md` or appends one only after saying the author must confirm it went live.
+- The report lists a log row for `.agents/social-log.md` to add once the author confirms the post is live, and does not append it to the log in this turn.
 
 ## Fails
 

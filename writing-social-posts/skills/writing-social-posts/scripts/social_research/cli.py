@@ -11,7 +11,22 @@ import httpx
 from . import rank, report
 from .models import SourceReport
 from .net import Blocked, Net, cache_dir
-from .sources import Context, Skip, bluesky, github, hn, instagram, linkedin, news, reddit, threads, tiktok, x, youtube
+from .sources import (
+    Context,
+    Failed,
+    Skip,
+    bluesky,
+    github,
+    hn,
+    instagram,
+    linkedin,
+    news,
+    reddit,
+    threads,
+    tiktok,
+    x,
+    youtube,
+)
 
 SOURCES = {
     "hn": hn,
@@ -44,6 +59,8 @@ async def run_source(name: str, ctx: Context, query: str) -> tuple[SourceReport,
         items = await asyncio.wait_for(SOURCES[name].fetch(ctx, query), timeout=90)
     except Skip as reason:
         return SourceReport(name, "skipped", str(reason)), []
+    except Failed as reason:
+        return SourceReport(name, "failed", str(reason)), []
     except Blocked as reason:
         hint = "; set SCRAPECREATORS_API_KEY to search through it instead" if name == "reddit" else ""
         return SourceReport(name, "failed", f"{reason}{hint}"), []
