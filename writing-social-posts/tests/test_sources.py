@@ -54,6 +54,29 @@ def test_linkedin_reads_the_documented_post_shape() -> None:
     assert item.date == dt.date(2025, 7, 25)
 
 
+def test_linkedin_profile_keeps_only_the_persons_own_posts() -> None:
+    payload = {
+        "name": "Austen Allred",
+        "recentPosts": [
+            {"title": "Super excited...", "activityType": "Posted by Austen Allred", "link": "https://l/p1"},
+            {"title": "Great read", "activityType": "Shared by Austen Allred", "link": "https://l/p2"},
+        ],
+        "activity": [{"title": "Super excited...", "activityType": "Posted by Austen Allred", "link": "https://l/p1"}],
+    }
+    [own] = linkedin.parse_profile(payload)
+    assert (own.url, own.author) == ("https://l/p1", "Austen Allred")
+    full = linkedin.parse_post(
+        {
+            "description": "Full text of the post",
+            "datePublished": "2026-11-20T10:00:00Z",
+            "likeCount": 210,
+            "commentCount": 17,
+        },
+        own,
+    )
+    assert (full.text, full.points, full.date) == ("Full text of the post", 210, dt.date(2026, 11, 20))
+
+
 def test_linkedin_bucket_covers_the_window() -> None:
     assert [linkedin.bucket(d) for d in (1, 5, 30, 90, 366)] == [
         "last-day",

@@ -26,6 +26,8 @@ package = false
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+# Copied from shared/ by scripts/sync-shared.py; edits made here would be overwritten.
+extend-exclude = ["skills/writing-social-posts/scripts/style_check.py"]
 src = ["skills/writing-social-posts/scripts", "tests"]
 
 [tool.ruff.lint]
@@ -52,6 +54,9 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]  # pytest asserts
+
+[tool.ty.src]
+exclude = ["skills/writing-social-posts/scripts/style_check.py"]
 
 [tool.ty.environment]
 python-version = "3.11"

@@ -33,8 +33,9 @@ The author's own past posts are the best style guide. Before the first post for 
 author, get five to ten of them:
 
 1. Look in the context file's "Example posts" section.
-2. Otherwise run a person search on the author with the research tools; their own
-   recent posts come first in the result.
+2. Otherwise run `research.py person "<author>" --linkedin-url <profile URL>`: it reads
+   the author's own recent LinkedIn posts, the first three in full. Use only items whose
+   author is the author.
 3. Otherwise ask the author to paste five posts they are happy with.
 
 Note what they do: average length, how they open, line breaks, emoji, hashtags,

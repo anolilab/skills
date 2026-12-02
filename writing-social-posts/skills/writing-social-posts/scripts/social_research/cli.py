@@ -8,7 +8,7 @@ import shutil
 
 import httpx
 
-from . import rank, report
+from . import formats, history, rank, report
 from .models import SourceReport
 from .net import Blocked, Net, cache_dir
 from .sources import (
@@ -87,22 +87,47 @@ async def research(args: argparse.Namespace, query: str, title: str) -> str:
     names = [s.strip() for s in args.sources.split(",") if s.strip()] or list(DEFAULT_SOURCES)
     if unknown := [n for n in names if n not in SOURCES]:
         raise SystemExit(f"unknown source(s): {', '.join(unknown)}; choose from {', '.join(ALL_SOURCES)}")
+    own: list = []
     try:
         results = await asyncio.gather(*(run_source(name, ctx, query) for name in names))
+        if getattr(args, "linkedin_url", ""):
+            profile_report, own = await run_profile(ctx, args.linkedin_url, args.full_posts)
+            results.append((profile_report, []))
     finally:
         await net.close()
     reports = [r for r, _ in results if r.status != "skipped" or args.sources or r.name not in KEYS]
     items = rank.dedupe([item for _, found in results for item in found])
+    if args.command == "formats":
+        return report.formats_markdown(title, since.isoformat(), reports, formats.tally(items), args.top)
     if getattr(args, "person", ""):
         needle = args.person.lower()
         items = [
             i for i in items if needle in f"{i.title} {i.text} {i.author}".lower() or (i.source == "x" and ctx.x_handle)
         ]
+    items = rank.dedupe(items + own)
     rank.score(items)
     stories = rank.group(items, query)
+    if not args.no_history:
+        now = dt.datetime.now(dt.UTC)
+        folder = history.directory(args.command, query, names)
+        if earlier := history.previous(folder, now):
+            history.compare(stories, earlier[1], earlier[0])
+        history.record(folder, stories, now)
     if args.json:
         return report.as_json(title, since.isoformat(), reports, stories)
     return report.markdown(title, since.isoformat(), reports, stories, args.top)
+
+
+async def run_profile(ctx: Context, url: str, full_posts: int) -> tuple[SourceReport, list]:
+    try:
+        items = await asyncio.wait_for(linkedin.fetch_profile(ctx, url, full_posts), timeout=90)
+    except Skip as reason:
+        return SourceReport("linkedin-profile", "skipped", str(reason)), []
+    except httpx.HTTPStatusError as error:
+        return SourceReport("linkedin-profile", "failed", f"HTTP {error.response.status_code}"), []
+    except (httpx.HTTPError, TimeoutError, ValueError, KeyError) as error:
+        return SourceReport("linkedin-profile", "failed", f"{type(error).__name__}: {str(error)[:120]}"), []
+    return SourceReport("linkedin-profile", "ok", count=len(items)), items
 
 
 def doctor() -> str:
@@ -146,6 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--lang", default="en", help="news and caption language, such as en, de, or en-GB")
         p.add_argument("--transcripts", type=int, default=0, help="fetch captions for the top N videos")
         p.add_argument("--no-cache", action="store_true", help="skip the six-hour response cache")
+        p.add_argument("--no-history", action="store_true", help="neither compare with nor record this run")
         p.add_argument("--json", action="store_true", help="print JSON")
 
     search = sub.add_parser("search", help="a topic")
@@ -159,7 +185,14 @@ def build_parser() -> argparse.ArgumentParser:
     person = sub.add_parser("person", help="what a person did and said recently")
     person.add_argument("name")
     person.add_argument("--x-handle", default="", help="their X handle, to include their own posts")
+    person.add_argument("--linkedin-url", default="", help="their LinkedIn profile URL, to include their own posts")
+    person.add_argument("--full-posts", type=int, default=3, help="own LinkedIn posts read in full (one credit each)")
     common(person, 30)
+
+    shapes = sub.add_parser("formats", help="which post shapes spread in a field (LinkedIn and X)")
+    shapes.add_argument("--field", required=True, help="the buyer's field, as a search phrase")
+    common(shapes, 30)
+    shapes.set_defaults(sources="linkedin,x", limit=40)
 
     sub.add_parser("doctor", help="which sources are ready")
     return parser
@@ -174,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
         output = asyncio.run(research(args, args.topic, args.topic))
     elif args.command == "discover":
         output = asyncio.run(research(args, args.field, f"discover {args.field}".strip()))
+    elif args.command == "formats":
+        output = asyncio.run(research(args, args.field, f"formats in {args.field}"))
     else:
         args.person = args.name
         output = asyncio.run(research(args, f'"{args.name}"', args.name))

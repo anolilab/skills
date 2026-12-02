@@ -15,6 +15,7 @@ class Item:
     author: str = ""
     text: str = ""
     views: int = 0
+    has_media: bool = False
     score: float = 0.0
 
     def __post_init__(self) -> None:
@@ -38,6 +39,7 @@ class Story:
     """The same subject seen in one or more sources."""
 
     items: list[Item] = field(default_factory=list)
+    trend: str = ""
 
     @property
     def lead(self) -> Item:

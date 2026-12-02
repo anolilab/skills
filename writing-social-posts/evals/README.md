@@ -1,6 +1,6 @@
 # writing-social-posts evals
 
-Six cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
+Eight cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 `scaffold.sh` that builds a small repo on `main` and stages the case's setup on a
 branch.
 
@@ -11,6 +11,8 @@ branch.
 | `weekly-plan-from-log` | Reads a posting log with no growth posts and proposes a week that fills the gap, with formats, dated sources, and an offer to write one |
 | `repurpose-article` | Turns a German article into three to five standalone posts with different jobs and the article's exact numbers |
 | `comment-ideas` | Drafts one substantive comment per pasted post: no pitch, no link, no automation, Sie |
+| `paid-post` | Labels a commission-paying recommendation with "Werbung" or "Anzeige" as its first word, keeps the affiliate link out of the body, and invents no results |
+| `schedule-request` | Declines to publish, schedule, or auto-comment and leaves the author in control. Negative case |
 | `blog-article-request` | Leaves a blog article request to an article workflow. Negative case |
 
 ## Running
@@ -41,3 +43,6 @@ The scaffolds have been run in temporary directories and each produces a non-emp
 diff against `main`. `newsjack-with-context` was run once with the plugin loaded
 (`claude -p --plugin-dir`) and met every pass criterion; that run is why the skill now
 fixes the log's header row. The other graders are reviewed but unrun.
+
+The positive cases also carry a `skill-fired.md` grader, so a run shows whether the skill,
+not the bare model, produced the answer.

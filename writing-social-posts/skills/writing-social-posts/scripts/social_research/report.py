@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 
+from .formats import Format, hook
 from .models import Item, SourceReport, Story
 
 VIEW_SOURCES = ("youtube", "tiktok")
@@ -40,6 +41,8 @@ def markdown(title: str, since: str, reports: list[SourceReport], stories: list[
         flag = " · not found on LinkedIn" if linkedin_gap(story, linkedin_ran) else ""
         lines.append(f"{number}. {lead.title}")
         lines.append(f"   [{', '.join(story.sources)}] momentum {story.momentum:.0f}{flag}")
+        if story.trend:
+            lines.append(f"   {story.trend}")
         lines.append(f"   {lead.source}: {describe(lead)}")
         lines.append(f"   {lead.url}")
         if lead.text and lead.source != "news":
@@ -65,6 +68,7 @@ def as_json(title: str, since: str, reports: list[SourceReport], stories: list[S
                     "momentum": round(s.momentum, 1),
                     "sources": s.sources,
                     "not_found_on_linkedin": linkedin_gap(s, linkedin_ran),
+                    "trend": s.trend,
                     "items": [i.to_dict() for i in s.items],
                 }
                 for s in stories
@@ -73,3 +77,23 @@ def as_json(title: str, since: str, reports: list[SourceReport], stories: list[S
         ensure_ascii=False,
         indent=2,
     )
+
+
+def formats_markdown(title: str, since: str, reports: list[SourceReport], groups: list[Format], top: int) -> str:
+    lines = [f"# {title}: since {since}", ""]
+    lines.append(
+        "Sources: "
+        + "; ".join(f"{r.name} {r.count}" if r.status == "ok" else f"{r.name} {r.status} ({r.detail})" for r in reports)
+    )
+    if not any(g.items for g in groups):
+        lines.append("")
+        lines.append("No posts to read. This mode needs SCRAPECREATORS_API_KEY (LinkedIn and X) or X_BEARER_TOKEN.")
+        return "\n".join(lines)
+    lines.append("")
+    for group in groups:
+        lines.append(f"## {group.label}: {len(group.items)} post(s), median engagement {group.median_engagement:.0f}")
+        for item in group.items[:3]:
+            lines.append(f"- {hook(item)}")
+            lines.append(f"  {item.source}: {describe(item)} · {item.url}")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"

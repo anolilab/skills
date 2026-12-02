@@ -9,6 +9,8 @@ installs its few dependencies on first use. `<skill-dir>` is the directory holdi
 
 - Setup
 - Commands by post format
+- Formats that spread
+- What is new or rising
 - Sources and keys
 - Reading the output
 - Without either
@@ -32,7 +34,9 @@ or their agent's environment.
 |---|---|
 | "What should I post" | `uv run <skill-dir>/scripts/research.py discover --field "<the buyer's field>" --subreddits <their communities>` |
 | News jacking, trend riding | `uv run <skill-dir>/scripts/research.py search "<topic>" --days 30` |
-| Name jacking, the author's own voice | `uv run <skill-dir>/scripts/research.py person "<full name>" --x-handle <handle>` |
+| Name jacking | `uv run <skill-dir>/scripts/research.py person "<full name>" --x-handle <handle>` |
+| The author's own voice | `person "<author>" --linkedin-url <their profile URL>`, which adds their own LinkedIn posts (the first three in full) |
+| Trend riding | `uv run <skill-dir>/scripts/research.py formats --field "<the buyer's field>"` |
 | Brand jacking | `search "<brand> <what they did>"` |
 | Hot take | `search "<topic>"`, then open the threads with the most comments |
 | A talk or video to quote | add `--transcripts 2` to fetch captions for the two most engaged videos among the recent results kept |
@@ -43,6 +47,23 @@ six-hour cache. Run two or three searches with different phrasings (the buyer's 
 the field's jargon, the company or person) rather than one broad one. Take the
 topics, communities, and names from the context file's watch list.
 
+## Formats that spread
+
+`formats` reads the most engaging LinkedIn and X posts in the field and groups them by
+the shape of their opening: "X is dead", a comparison across years, a numbered list, an
+announced hot take, a story opening, an image with one line, and others. Each shape
+shows its median engagement and its strongest examples. A shape that several posts in
+the field use with high engagement is a trend to ride; a shape seen once is not. It
+needs `SCRAPECREATORS_API_KEY` or `X_BEARER_TOKEN`.
+
+## What is new or rising
+
+Every `search`, `discover`, and `person` run is saved in the cache folder. The next
+run of the same command and query, six hours or more later, compares with it and marks
+stories `new since <date>` or `rising since <date>` with the momentum before and now.
+Run `discover` for the buyer's field a few times a week and the labels show what is
+picking up, which a single run cannot. `--no-history` neither compares nor records.
+
 ## Sources and keys
 
 | Source | Needs | Notes |
@@ -51,7 +72,7 @@ topics, communities, and names from the context file's watch list.
 | `reddit` | nothing | Blocks some networks (cloud machines, VPNs); with `SCRAPECREATORS_API_KEY` it searches through that service instead |
 | `news` | nothing | Google News in the `--lang` language, ordered by relevance |
 | `youtube` | nothing | Newest videos, views, comments, captions with `--transcripts` |
-| `linkedin` | `SCRAPECREATORS_API_KEY` | Public LinkedIn posts as Google indexed them; partial coverage |
+| `linkedin` | `SCRAPECREATORS_API_KEY` | Public LinkedIn posts as Google indexed them; partial coverage; one year back at most |
 | `x` | `X_BEARER_TOKEN` or `SCRAPECREATORS_API_KEY` | The X API covers the last seven days only |
 | `bluesky` | `BSKY_HANDLE` and `BSKY_APP_PASSWORD` | An app password, never the main password |
 | `tiktok` | `SCRAPECREATORS_API_KEY` | On request only; videos with plays, shares, comments |

@@ -63,6 +63,15 @@ No pitch, no link, and it never posts or automates anything for you.
 Summarises `.agents/social-log.md`: your mix against the 40/30/20/10 target, and median
 reach and out-of-network share per job and per format.
 
+**"Which post formats are working in logistics right now?"**
+Runs `formats`: groups the most engaging LinkedIn and X posts in the field by the shape of
+their opening ("X is dead", year comparisons, numbered lists, an image with one line) and
+shows which shapes many posts use with high engagement. Needs a ScrapeCreators key.
+
+**"Write a post recommending Tourly; I get a commission"**
+Starts the post with "Werbung" or "Anzeige" (or "Ad" in English markets), keeps the
+affiliate link out of the body, and states the commission plainly.
+
 **"Make a carousel from this framework"**
 Writes the slides, then renders them from HTML with Playwright and joins them into the
 PDF LinkedIn expects.
@@ -89,7 +98,15 @@ uv run <skill-dir>/scripts/research.py person "Jane Doe" --x-handle janedoe
 uv run <skill-dir>/scripts/research.py search "KI Mittelstand" --sources news --lang de
 ```
 
-`<skill-dir>` is `skills/writing-social-posts` inside the installed plugin. It groups the
+`<skill-dir>` is `skills/writing-social-posts` inside the installed plugin. Two more commands:
+
+```bash
+uv run <skill-dir>/scripts/research.py formats --field "freight forwarding"   # shapes that spread
+uv run <skill-dir>/scripts/research.py person "Jane Doe" --linkedin-url https://www.linkedin.com/in/janedoe
+```
+
+Every run is remembered, so the next run of the same query six hours or more later marks
+stories `new since <date>` or `rising since <date>`. It groups the
 same story across sources and ranks stories by engagement, newest first. A real run:
 
 ```text
@@ -134,6 +151,20 @@ you go. Set keys in your shell or your agent's environment, never in the chat. A
 are cached for six hours in `~/.cache/writing-social-posts`, except Bluesky's, which are
 fetched fresh each run.
 
+## Checking a post
+
+Before a post is handed over, the skill runs `post_check.py` on it. You can too:
+
+```bash
+python3 <skill-dir>/scripts/post_check.py post.md --platform linkedin --lang de
+```
+
+It reports the shared style errors (dashes, stock phrases, "it's not X, it's Y", German
+typography) and the post problems: over the platform's length limit, an opening too long
+for "see more", links in the body, too many hashtags or emoji, stacked one-line
+paragraphs, engagement bait, a leftover `TODO(author)` marker, and paid content without a
+label (pass `--paid` to make that an error). It exits 1 on errors.
+
 ## What it will not do
 
 - Invent client stories, numbers, quotes, or "I tried". It leaves a
@@ -141,6 +172,7 @@ fetched fresh each run.
 - Post, schedule, like, comment, or message on your behalf, or suggest tools that do.
 - Write blog articles (use `writing-articles`) or ad copy.
 - Present a third-party number without its source and date.
+- Publish paid, sponsored, or affiliate content without the label your market requires.
 
 ## Troubleshooting
 
@@ -163,6 +195,8 @@ uv run ty check skills tests
 uv run pytest
 ```
 
-`research.py` declares its runtime dependencies inline; `tests/test_dependencies.py`
+`style_check.py` and the `disclosure`, `german`, and `english` references are shared with
+`writing-articles`: edit them in the repository's `shared/` folder and run
+`python3 scripts/sync-shared.py`. `research.py` declares its runtime dependencies inline; `tests/test_dependencies.py`
 fails when they drift from `pyproject.toml`. Eval cases and how to run them are in
 [evals/README.md](evals/README.md).

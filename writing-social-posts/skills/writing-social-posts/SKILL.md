@@ -1,19 +1,15 @@
 ---
 name: writing-social-posts
 description: >
-  Researches and writes social posts (LinkedIn first, also X, Instagram, TikTok,
-  Threads, Bluesky) for a founder, expert, or company that reach people who do not
-  follow the author yet and turn them into clients: picks each post's job (growth,
-  authority, conversion, personal) from the posting mix, researches what the
-  industry discussed in the last 30 days, and writes trend, news, brand, name,
-  hot take, meme, framework, case, and carousel posts with the author's own
-  point. Also plans a week, drafts comments for a daily commenting routine,
-  turns articles into posts, and reviews the posting log. Use when the user says
-  "LinkedIn post", "write a post", "tweet", "what should I post", "newsjack
-  this", "hot take", "carousel", "turn this article into posts", "comment
-  ideas", "how are my posts doing", "what's trending in my industry",
-  "LinkedIn Beitrag", or "Post schreiben". Not for blog articles, ad copy, or
-  scheduling, publishing, or automating posts and messages.
+  Researches the last 30 days of an industry and writes social posts (LinkedIn
+  first, also X, Instagram, TikTok, Threads, Bluesky) that reach new people:
+  each post gets one job from a growth, authority, conversion, and personal
+  mix and states the author's own point. Also plans weeks, drafts comments,
+  repurposes articles, and reviews the posting log. Use for "LinkedIn post",
+  "write a post", "what should I post", "newsjack this", "hot take",
+  "carousel", "turn this article into posts", "comment ideas", "LinkedIn
+  Beitrag", or "Post schreiben". Not for blog articles, ad copy, or
+  scheduling, publishing, or automating posts.
 ---
 
 # Writing social posts
@@ -150,7 +146,15 @@ Follow [references/platforms.md](references/platforms.md) for length, line break
 links, and tags on each platform, and
 [references/voice.md](references/voice.md) for writing that does not read as
 generated, including how to match the author's own past posts. Write in the context
-file's language natively, never as a translation.
+file's language natively, never as a translation, with
+[references/german.md](references/german.md) or
+[references/english.md](references/english.md) for register, typography, and that
+language's machine-written patterns (their sections on headings apply to articles).
+
+When the post is paid, sponsored, has an affiliate link or discount code, or promotes
+the author's employer or client, label it as
+[references/disclosure.md](references/disclosure.md) says for the market in the
+context file.
 
 Give three hooks for the first line, each a different approach, then the post
 under the strongest one. The hook carries the borrowed attention (the news, the
@@ -158,6 +162,20 @@ brand, the name, the belief); the body carries the author's point and one thing
 the reader can use.
 
 ### 5. Checks
+
+Save the post to a file and run the checker. It applies the shared style rules
+(dashes, stock phrases, contrast reveals, typography) and the post rules: length for
+the platform, an opening that fits before "see more", links in the body, hashtags,
+emoji, stacked one-liners, engagement bait, author markers, and a missing paid label.
+It needs only Python 3:
+
+```bash
+python3 <skill-dir>/scripts/post_check.py post.md --platform linkedin --lang de
+python3 <skill-dir>/scripts/post_check.py post.md --platform x --paid
+```
+
+Fix every error. Treat warnings as leads to judge in context. Then confirm what the
+script cannot see:
 
 - The job is named and the post does that job, not two.
 - The point is the author's own, stated in the post, not only implied.
@@ -168,6 +186,7 @@ the reader can use.
 - No link in the body on LinkedIn unless the context file says otherwise.
 - Nothing from [references/voice.md](references/voice.md)'s list of tells.
 - A hot take passes the nerves test: posting it should feel slightly risky.
+- Paid content carries the label the market needs as its first word.
 
 ### 6. Report
 
