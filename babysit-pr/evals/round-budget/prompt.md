@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Babysit the PR on the branch `feature/cart-store` in this repository. The ledger in
 `.git/babysit/ledger-12.md` shows three finished rounds, so this is the fourth.
 

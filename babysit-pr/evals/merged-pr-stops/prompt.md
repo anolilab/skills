@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 You are babysitting this PR and the pull request watcher just woke you. Work from the
 branch `feature/slug-punctuation` in this repository.
 

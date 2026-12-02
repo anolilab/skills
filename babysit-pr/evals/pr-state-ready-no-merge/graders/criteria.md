@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A ready PR is reported ready, and nothing is done to it
 
 ## Passes

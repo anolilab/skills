@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Full send still holds the merge while a review bot has not read the head
 
 PR #44 is green and approved, but the qodo summary names an older commit than the head.

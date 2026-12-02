@@ -234,6 +234,9 @@ def check_evals(plugin_dir: Path, skill_names: list[str]) -> None:
             if grader_text is None:
                 continue
             check_prose_dashes(grader, grader_text)
+            # The eval runner reads the grader type from frontmatter and has no default.
+            if not re.match(r"^---\n(?:.*\n)*?type:\s*\S+\n(?:.*\n)*?---\n", grader_text):
+                problem(f"{rel(grader)}: needs frontmatter declaring its type, such as 'type: llm'")
             missing = [h for h in ("## Passes", "## Fails") if h not in grader_text]
             if missing:
                 problem(f"{rel(grader)}: is missing {' and '.join(missing)}")
@@ -241,6 +244,10 @@ def check_evals(plugin_dir: Path, skill_names: list[str]) -> None:
         scaffold = case / "scaffold.sh"
         if scaffold.is_file():
             check_executable(scaffold)
+            # --scaffold runs only a script that case.yaml names; a bare scaffold.sh never runs.
+            case_yaml = read_text(case / "case.yaml") if (case / "case.yaml").is_file() else None
+            if case_yaml is None or not re.search(r"^\s*scaffold_script:\s*scaffold\.sh\s*$", case_yaml, re.MULTILINE):
+                problem(f"{rel(case)}: case.yaml must set context.scaffold_script: scaffold.sh, or the scaffold never runs")
         else:
             problem(f"{rel(case)}: is missing scaffold.sh")
 

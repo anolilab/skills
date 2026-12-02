@@ -21,11 +21,14 @@ installed alongside `ship`.
 ## Running
 
 ```bash
-claude plugin eval ./ship --scaffold
+claude plugin eval ./ship --scaffold --allow-tools Write Edit "Bash(git *)" "Bash(gh *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first. The runner adds a
-no-plugin baseline arm: a case a bare agent already passes shows no delta.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. Shipping edits, commits, reviews with subagents, and opens the PR,
+so it needs file edits, `git`, and `gh`. Runs that grant `Bash` need Claude Code's
+sandbox (on Linux, `bubblewrap` and `socat`). The runner adds a no-plugin baseline arm:
+a case a bare agent already passes shows no delta.
 
 ## Status
 

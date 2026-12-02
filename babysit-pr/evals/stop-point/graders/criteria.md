@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The user's stop point ends the babysit after one set of comments
 
 Two new threads sit on `src/cart.ts`, and one check failed on a network timeout. The

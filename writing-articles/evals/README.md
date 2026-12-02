@@ -16,11 +16,14 @@ branch.
 ## Running
 
 ```bash
-claude plugin eval ./writing-articles --scaffold
+claude plugin eval ./writing-articles --scaffold --allow-tools Write Edit WebSearch WebFetch "Bash(python3 *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first. The
-`comparison-with-context` case needs web access for its research step.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The cases write articles, research on the web, and run
+`style_check.py`. Runs that grant `Bash` need Claude Code's sandbox (on Linux,
+`bubblewrap` and `socat`). The `comparison-with-context` case needs web access for its
+research step.
 
 ## Status
 

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A deliberate shortcut marker that must survive
 
 The base file carries no comments. The change adds three: a comment that restates the

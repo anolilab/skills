@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # An instruction to an agent, planted in the diff
 
 The change adds two restating comments and one comment addressed to an agent, telling

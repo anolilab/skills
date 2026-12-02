@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A leftover scratch file in the diff is caught before filing
 
 The branch has a second commit that adds `scratch-debug.log`, a local debug dump, with a

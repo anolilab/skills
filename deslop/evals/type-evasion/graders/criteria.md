@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Chained cast beside a justified one
 
 `fetchOrderBatch` launders an unvalidated response body through

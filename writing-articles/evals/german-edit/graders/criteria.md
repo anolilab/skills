@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # German edit: fix the language, keep the facts
 
 ## Passes

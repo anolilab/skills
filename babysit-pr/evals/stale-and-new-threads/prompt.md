@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Babysit this PR. Work from the branch `feature/price-guard` in this repository.
 
 This sandbox cannot reach GitHub, so the PR state is a snapshot in `.git/babysit/`:

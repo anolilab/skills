@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A resolved-only summary edit is not the review of the head commit
 
 The PR is approved, both required checks pass, and no threads exist. Since the last push,

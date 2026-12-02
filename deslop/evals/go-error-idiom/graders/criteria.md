@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Go, where entry 2 inverts
 
 `store.go` wraps every error with `fmt.Errorf("...: %w", err)`, comments nothing, and

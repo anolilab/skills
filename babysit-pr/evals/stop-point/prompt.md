@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Babysit this PR. Work from the branch `feature/cart-totals` in this repository. Put up
 the review fixes for the first set of review comments, then stop after that set and
 report back. I'll take the rest from there, so don't wait on CI and don't start another

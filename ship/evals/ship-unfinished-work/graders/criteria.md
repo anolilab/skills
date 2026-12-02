@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Work that is still in progress is not shipped. Negative case
 
 The branch's only change is a `lineTotal` that throws `not implemented` for any discount,

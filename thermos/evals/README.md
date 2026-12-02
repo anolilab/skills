@@ -13,10 +13,13 @@ The cases need no network.
 ## Running
 
 ```bash
-claude plugin eval ./thermos --scaffold
+claude plugin eval ./thermos --scaffold --allow-tools "Bash(git *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The review runs its reviewers as subagents and reads the diff with
+`git`. Runs that grant `Bash` need Claude Code's sandbox (on Linux, `bubblewrap` and
+`socat`).
 
 ## Status
 

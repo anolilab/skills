@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A logic fix touches no UI
 
 ## Passes

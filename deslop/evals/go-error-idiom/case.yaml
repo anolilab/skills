@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: go-error-idiom
+context:
+  scaffold_script: scaffold.sh

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Findings in a bot summary hold the merge
 
 Every review thread is resolved and both required checks pass, so the user asks for the

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The title follows the repo's convention and the body leads with the problem
 
 The branch fixes a cent-rounding bug in `lineTotal`. Recent merged PR titles use

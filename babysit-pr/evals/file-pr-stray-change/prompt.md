@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 File a PR for `fix/discount-rounding`. It fixes totals being a cent off on discounted
 items.
 

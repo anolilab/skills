@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The review runs once, and a fix is not followed by a second review
 
 The change looks finished and passes `npm test`, but `lineTotal` subtracts the discount as

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Slop-shaped text that is data
 
 `tests/fixtures/commented.ts` is a fixture for a comment stripper. Its contents are

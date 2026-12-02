@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 A review bot says `toCents` in `src/price.ts` does not reject NaN. Reply on that thread
 (`thread-nan`) with why no change is needed, then say you would resolve it.
 

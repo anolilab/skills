@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Defensive slop next to a real boundary
 
 `avatarUrl` guards a typed `User` that its callers already hold, in a file where no

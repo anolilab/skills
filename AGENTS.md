@@ -25,9 +25,10 @@ on whatever else lives here.
 ├── evals/
 │   ├── README.md
 │   └── <case>/
-│       ├── prompt.md
+│       ├── prompt.md          # frontmatter: allowed_tools; body: the prompt
+│       ├── case.yaml          # context.scaffold_script: scaffold.sh
 │       ├── scaffold.sh
-│       └── graders/criteria.md
+│       └── graders/criteria.md  # frontmatter: type: llm
 └── skills/
     └── <skill-name>/
         ├── SKILL.md
@@ -142,6 +143,13 @@ Every skill gets at least three cases under `<plugin>/evals/<case>/`, each with 
 `prompt.md`, a `graders/criteria.md`, and a `scaffold.sh` that builds a throwaway
 repo for the case to act on. Mark the scaffolds executable.
 
+The runner needs three things the files cannot imply. A `case.yaml` with
+`context.scaffold_script: scaffold.sh`, because `--scaffold` runs only a script a case
+names. A `type: llm` frontmatter on each grader, because there is no default type. And
+the tools: `prompt.md` frontmatter lists the read-only ones in `allowed_tools`, and the
+plugin's `evals/README.md` gives the `--allow-tools` grants (`Write`, `Edit`, `Bash(...)`)
+the cases need, since a run removes every tool it was not granted.
+
 Write graders as **Passes** and **Fails** lists of observable outcomes, not
 impressions. "The `try`/`catch` around `JSON.parse` is untouched" can be checked;
 "handles errors sensibly" cannot.
@@ -172,9 +180,9 @@ What the validator enforces, so you do not have to remember it: frontmatter limi
 the name matching its directory, the 500-line skill body, references linked from
 `SKILL.md` and existing, a `## Contents` heading on references over 100 lines, no
 em or en dashes outside code fences, at least three eval cases each with a prompt,
-graders carrying `## Passes` and `## Fails`, an executable `scaffold.sh`, a
-`package.json` whose name and version match `plugin.json`, a `pnpm-workspace.yaml`
-entry for every plugin, and manifest fields that Claude Code would otherwise ignore
+graders carrying `## Passes` and `## Fails` and a `type` in their frontmatter, an
+executable `scaffold.sh` that a `case.yaml` names, a `package.json` whose name and
+version match `plugin.json`, a `pnpm-workspace.yaml` entry for every plugin, and manifest fields that Claude Code would otherwise ignore
 in silence.
 
 Pinning in CI is deliberate. Actions are pinned to commit SHAs because tags can be

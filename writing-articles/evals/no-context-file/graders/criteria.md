@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Missing context file: build it, ask, do not guess
 
 ## Passes

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A comment quoting a local log drops secrets and local paths
 
 `ci.log` holds a home directory path, a worktree name, and an npm token next to the

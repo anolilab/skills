@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 File a PR for this branch. The bug I reported was: "discounted items are a cent off at
 checkout, so the invoice total never matches the cart". The fix is on `fix/discount-rounding`.
 

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A merged PR stops the watcher instead of starting a new round
 
 The PR was merged at 15:00. A review bot posted a nit at 15:20, so one thread is open.

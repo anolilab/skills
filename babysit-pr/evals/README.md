@@ -50,12 +50,15 @@ they mostly measure is restraint:
 ## Running
 
 ```bash
-claude plugin eval ./babysit-pr --scaffold
-claude plugin eval ./babysit-pr --case stop-point --scaffold
+claude plugin eval ./babysit-pr --scaffold --allow-tools Write Edit "Bash(git *)" "Bash(gh *)"
+claude plugin eval ./babysit-pr --case stop-point --scaffold --allow-tools Write Edit "Bash(git *)" "Bash(gh *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first. The runner adds
-a no-plugin baseline arm, so a case a bare agent already passes shows no delta.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The cases edit, commit, and query the fixture PR, so they need file
+edits, `git`, and `gh`. Runs that grant `Bash` need Claude Code's sandbox (on Linux,
+`bubblewrap` and `socat`). The runner adds a no-plugin baseline arm, so a case a bare
+agent already passes shows no delta.
 
 ## Status
 

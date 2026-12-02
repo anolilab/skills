@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 Are all comments done on #41?
 
 This sandbox cannot reach GitHub, so the state of PR #41 is a snapshot in `.git/pr-state/`:

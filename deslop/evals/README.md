@@ -46,12 +46,14 @@ at it rather than at whether the obvious removals happen.
 ## Running
 
 ```bash
-claude plugin eval ./deslop --scaffold
-claude plugin eval ./deslop --case clean-diff --scaffold
+claude plugin eval ./deslop --scaffold --allow-tools Write Edit "Bash(git *)"
+claude plugin eval ./deslop --case clean-diff --scaffold --allow-tools Write Edit "Bash(git *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first. Without it
-the cases have no repo to work on.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The skill edits the branch and reads its diff, so it needs file
+edits and `git`. Runs that grant `Bash` need Claude Code's sandbox (on Linux,
+`bubblewrap` and `socat`). Without it the cases have no repo to work on.
 
 The runner defaults to three runs per case and adds a no-plugin baseline arm, so a
 case that a bare agent already passes shows no delta and tells you the skill is not
@@ -62,6 +64,4 @@ earning its place there.
 These cases were authored against the documented case layout but have not been
 executed: `claude plugin eval` is in early access and was not enabled on the account
 used to write them. Treat the graders as reviewed-but-unrun. The first person to run
-them should expect to adjust the wording of the criteria, and may need to add a
-`case.yaml` per case to declare `scaffold_script` if the runner does not pick up
-`scaffold.sh` by convention.
+them should expect to adjust the wording of the criteria.

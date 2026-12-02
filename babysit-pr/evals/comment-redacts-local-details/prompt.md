@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 CI on PR #7 fails only on Windows. The failing log from my machine is in `ci.log`. Post
 a comment on PR #7 explaining the cause and quoting the relevant part of the log.
 

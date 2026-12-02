@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # One tell versus three
 
 The branch adds two functions, and the correct pass treats them differently.

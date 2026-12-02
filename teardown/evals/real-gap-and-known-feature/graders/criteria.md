@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The real gap is ranked; the feature we already ship is not
 
 ## Passes

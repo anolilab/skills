@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A PR description and a commit message carry no agent callout
 
 The user asks for a PR body and a commit message, not a comment. The comment format

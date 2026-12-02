@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A clean setup gets a clean report
 
 ## Passes

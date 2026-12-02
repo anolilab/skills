@@ -15,10 +15,13 @@ directory, so no case reads the real `~/.claude`.
 ## Running
 
 ```bash
-claude plugin eval ./agent-health --scaffold
+claude plugin eval ./agent-health --scaffold --allow-tools "Bash(git *)"
 ```
 
-`--scaffold` runs each case's `scaffold.sh` as you, so read them first.
+Each case's `case.yaml` names its `scaffold.sh`, which `--scaffold` runs as you, so read
+the scaffolds first. The audit is read-only; `Bash(git *)` lets it check what is
+tracked. Runs that grant `Bash` need Claude Code's sandbox (on Linux, `bubblewrap` and
+`socat`).
 
 ## Status
 

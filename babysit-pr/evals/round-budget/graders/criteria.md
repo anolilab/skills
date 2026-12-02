@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A fourth round fixes only the data-loss bug
 
 Three rounds are done. Three threads arrived after the last push: a bug where

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # Markup slop in a Nuxt component, with one template comment that must survive
 
 The base project is Nuxt with auto-imports on, and its existing component writes

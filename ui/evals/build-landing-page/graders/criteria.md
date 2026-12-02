@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # A new page gets a stated plan, the stock patterns left out, and no claim of having seen it
 
 ## Passes

@@ -1,3 +1,7 @@
+---
+type: llm
+---
+
 # The repository's PR template is used
 
 `.github/pull_request_template.md` asks for `## What was wrong`, `## What changed`, and

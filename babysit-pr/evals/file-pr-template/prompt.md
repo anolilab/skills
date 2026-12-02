@@ -1,3 +1,7 @@
+---
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 File a PR for `fix/discount-rounding`. Discounted items were a cent off at checkout.
 
 This sandbox cannot reach GitHub. The repository state a `gh` call would return is a
