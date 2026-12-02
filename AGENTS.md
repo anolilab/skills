@@ -47,6 +47,11 @@ because `plugin.json` points at the whole `skills/` directory.
 Group skills into one plugin when they share hooks or are always wanted together.
 Split them when someone would reasonably want one and not the other.
 
+When two skills need the same reference or script, keep it once in `shared/`, list it
+in `shared/manifest.json` with the skill directories that ship it, and run
+`python3 scripts/sync-shared.py` to copy it in. Edit only the copy in `shared/`: the
+validator fails when a skill's copy differs.
+
 Do not put a skill under `.claude/skills/` or `.agents/skills/` in this repo. The
 `npx skills` installer discovers those directories, so the skill would be published
 to everyone who installs from the repo. Keep repo-only helpers outside those paths.
@@ -180,8 +185,8 @@ What the validator enforces, so you do not have to remember it: frontmatter limi
 the name matching its directory, the 500-line skill body, references linked from
 `SKILL.md` and existing, a `## Contents` heading on references over 100 lines, no
 em or en dashes outside code fences, at least three eval cases each with a prompt,
-graders carrying `## Passes` and `## Fails` and a `type` in their frontmatter, an
-executable `scaffold.sh` that a `case.yaml` names, a `package.json` whose name and
+graders with a `type` in their frontmatter, and `## Passes` and `## Fails` in every `llm` one, an
+executable `scaffold.sh` that a `case.yaml` names, skill copies that match `shared/`, a `package.json` whose name and
 version match `plugin.json`, a `pnpm-workspace.yaml` entry for every plugin, and manifest fields that Claude Code would otherwise ignore
 in silence.
 

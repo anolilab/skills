@@ -6,4 +6,5 @@ packages:
   - "ui"
   - "agent-health"
   - "writing-articles"
+  - "writing-social-posts"
   - "send"

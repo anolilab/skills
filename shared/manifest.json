@@ -1,0 +1,20 @@
+{
+  "files": {
+    "references/disclosure.md": [
+      "writing-articles/skills/writing-articles",
+      "writing-social-posts/skills/writing-social-posts"
+    ],
+    "references/english.md": [
+      "writing-articles/skills/writing-articles",
+      "writing-social-posts/skills/writing-social-posts"
+    ],
+    "references/german.md": [
+      "writing-articles/skills/writing-articles",
+      "writing-social-posts/skills/writing-social-posts"
+    ],
+    "scripts/style_check.py": [
+      "writing-articles/skills/writing-articles",
+      "writing-social-posts/skills/writing-social-posts"
+    ]
+  }
+}

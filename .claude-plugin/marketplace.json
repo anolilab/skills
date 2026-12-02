@@ -57,6 +57,13 @@
       "license": "MIT"
     },
     {
+      "name": "writing-social-posts",
+      "source": "./writing-social-posts",
+      "description": "Researches what your industry discussed in the last 30 days and writes LinkedIn and X posts that reach people who do not follow you yet, with your own point and a balanced posting mix.",
+      "category": "productivity",
+      "license": "MIT"
+    },
+    {
       "name": "send",
       "source": "./send",
       "description": "Takes finished work through deslop, one thermo-nuclear review, proof, a PR and babysitting, and merges at the gate only on full send.",
