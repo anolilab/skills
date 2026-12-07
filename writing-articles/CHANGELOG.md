@@ -1,3 +1,9 @@
+## writing-articles [1.4.0](https://github.com/anolilab/skills/compare/writing-articles@1.3.0...writing-articles@1.4.0) (2026-12-07)
+
+### Features
+
+* **writing-social-posts:** research and write social posts that reach new people ([#75](https://github.com/anolilab/skills/issues/75)) ([f9cee22](https://github.com/anolilab/skills/commit/f9cee2250033a73b0395eaae241b001af1e9293e))
+
 ## writing-articles [1.3.0](https://github.com/anolilab/skills/compare/writing-articles@1.2.0...writing-articles@1.3.0) (2026-11-24)
 
 ### Features
