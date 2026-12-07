@@ -3,7 +3,7 @@
   "name": "writing-social-posts",
   "displayName": "Writing Social Posts",
   "description": "Researches what your industry discussed in the last 30 days and writes LinkedIn and X posts that reach people who do not follow you yet, with your own point and a balanced posting mix.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": {
     "name": "Anolilab",
     "url": "https://github.com/anolilab"
