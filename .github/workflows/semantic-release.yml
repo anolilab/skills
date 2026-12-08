@@ -35,7 +35,7 @@ jobs:
 
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c" # v2.23.0
+              uses: "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab" # v2.24.0
               with:
                   egress-policy: "audit"
 
@@ -58,7 +58,7 @@ jobs:
                   persist-credentials: false
 
             - name: "Setup resources and environment"
-              uses: "anolilab/workflows/step/node@09c185d72abc700b81e39f0b6ed2f92f59737868" # v26.0.12
+              uses: "anolilab/workflows/step/node@d089595fa18da0c7cfcded56bef11ca353394d38" # v26.0.13
               with:
                   node-version: "24"
                   cache-prefix: "semantic-release"
