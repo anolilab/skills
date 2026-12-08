@@ -1,3 +1,9 @@
+## writing-social-posts [1.0.1](https://github.com/anolilab/skills/compare/writing-social-posts@1.0.0...writing-social-posts@1.0.1) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update dependency ty to v1.1.0 ([#80](https://github.com/anolilab/skills/issues/80)) ([ff17621](https://github.com/anolilab/skills/commit/ff17621b4dfdb1e648721f04889904c8775f2fc0))
+
 ## writing-social-posts 1.0.0 (2026-12-07)
 
 ### Features
