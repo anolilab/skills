@@ -1,6 +1,6 @@
 {
   "name": "writing-social-posts",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Researches what your industry discussed in the last 30 days and writes LinkedIn and X posts that reach people who do not follow you yet, with your own point and a balanced posting mix.",
   "license": "MIT",
