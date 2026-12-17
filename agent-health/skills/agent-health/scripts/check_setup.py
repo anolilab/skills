@@ -11,7 +11,11 @@ Checks: settings files that are not valid JSON, hook commands whose script is
 missing or not executable, a settings.local.json tracked by git, secrets in
 instruction, settings, and memory files, paths named in memory or instructions
 that no longer exist, MCP servers whose command is not installed, and skills
-that shadow each other or describe the same triggers.
+that shadow each other or describe the same triggers. It also reads what the
+settings say about permissions and hooks: allow rules that auto mode ignores or that
+skip its classifier, hook scripts whose exit codes Claude Code cannot read as a block,
+a Stop hook that blocks without a loop guard, a sandbox that is off, and instruction
+files that shout or run long.
 """
 
 from __future__ import annotations
@@ -129,6 +133,98 @@ def check_hooks(settings: dict, where: Path, base: Path) -> None:
                     break
 
 
+settings_seen: list[Path] = []
+sandboxed: list[Path] = []
+
+# Auto mode ignores these allow rules, so they grant nothing there.
+BROAD_ALLOW = {"Bash", "Bash(*)", "Bash(*:*)"}
+# Specific allow rules that skip the auto-mode classifier. Worth a look when they
+# push, publish, merge, or delete.
+RISKY_ALLOW = (
+    "Bash(git push", "Bash(gh pr merge", "Bash(rm ", "Bash(git reset --hard",
+    "Bash(git clean", "Bash(npm publish", "Bash(gh release",
+)
+SHOUTING = re.compile(r"\b(IMPORTANT|MUST|NEVER|ALWAYS|CRITICAL)\b")
+SHOUT_MIN_LINES = 3
+INSTRUCTION_MAX_LINES = 200
+
+
+def script_targets(command: str, base: Path) -> list[Path]:
+    """Script files that a hook command runs and that exist on disk."""
+    found: list[Path] = []
+    for written in command.split():
+        written = written.replace('"', "").replace("'", "")
+        if os.path.basename(written) in INTERPRETERS:
+            continue
+        token = re.sub(r"\$\{?CLAUDE_PROJECT_DIR\}?", str(PROJECT), written)
+        token = os.path.expandvars(os.path.expanduser(token))
+        if "$" in token or not re.search(r"\.(sh|py|js|mjs|cjs|ts|rb)$", token):
+            continue
+        target = Path(token)
+        target = target if target.is_absolute() else base / target
+        if target.is_file():
+            found.append(target)
+    return found
+
+
+def check_hook_scripts(settings: dict, where: Path, base: Path) -> None:
+    """Read each hook script's exit codes the way Claude Code reads them.
+
+    Exit 2 blocks. Any other non-zero exit is a broken hook, and the turn finishes
+    anyway. A Stop hook that blocks must also read stop_hook_active, or it can keep
+    the session going until Claude Code's eight-block cap.
+    """
+    hooks = settings.get("hooks") if isinstance(settings, dict) else None
+    if not isinstance(hooks, dict):
+        return
+    for event, groups in hooks.items():
+        for group in groups if isinstance(groups, list) else []:
+            for hook in (group.get("hooks") or []) if isinstance(group, dict) else []:
+                cmd = hook.get("command", "") if isinstance(hook, dict) else ""
+                for script in script_targets(cmd, base):
+                    try:
+                        text = script.read_text(errors="ignore")
+                    except OSError:
+                        continue
+                    codes = set(re.findall(r"\bexit\s+([0-9]+)\b", text))
+                    if "2" in codes and event in ("Stop", "SubagentStop") and "stop_hook_active" not in text:
+                        add(
+                            "structural", f"{where} hooks.{event}",
+                            f"`{script.name}` blocks with exit 2 but never reads stop_hook_active, "
+                            "so it can keep the session going until the eight-block cap",
+                        )
+                    if "1" in codes and "2" not in codes:
+                        add(
+                            "structural", f"{where} hooks.{event}",
+                            f"`{script.name}` exits 1 on failure; Claude Code treats that as a broken "
+                            "hook and finishes the turn, so exit 2 to send the failure back",
+                        )
+
+
+def check_permissions(settings: dict, where: Path) -> None:
+    perms = settings.get("permissions") if isinstance(settings, dict) else None
+    allow = perms.get("allow") if isinstance(perms, dict) else None
+    for rule in allow if isinstance(allow, list) else []:
+        if not isinstance(rule, str):
+            continue
+        if rule.strip() in BROAD_ALLOW:
+            add("structural", str(where), f"allow rule `{rule}` is ignored by auto mode, so it grants nothing there; delete it or narrow it to one command")
+        elif rule.startswith(RISKY_ALLOW):
+            add("structural", str(where), f"allow rule `{rule}` skips the auto-mode classifier; keep it only if this should run without review")
+
+
+def check_instruction_style(path: Path) -> None:
+    try:
+        lines = path.read_text(errors="ignore").splitlines()
+    except OSError:
+        return
+    shouting = [n for n, line in enumerate(lines, 1) if SHOUTING.search(line)]
+    if len(shouting) >= SHOUT_MIN_LINES:
+        add("minor", f"{path}:{shouting[0]}", f"{len(shouting)} lines use all-caps IMPORTANT, MUST, NEVER, or ALWAYS; give the reason, and make a rule that must hold a deny rule or hook")
+    if len(lines) > INSTRUCTION_MAX_LINES:
+        add("minor", str(path), f"{len(lines)} lines load into every session; keep what Claude cannot see in the code")
+
+
 def check_mcp(config: dict, where: Path) -> None:
     servers = config.get("mcpServers") if isinstance(config, dict) else None
     for name, spec in (servers or {}).items():
@@ -203,7 +299,13 @@ def main() -> int:
             add("critical", str(path), "tracked by git; it is meant to be personal and often holds tokens")
         settings = load_json(path)
         if settings is not None:
+            settings_seen.append(path)
+            sandbox = settings.get("sandbox")
+            if isinstance(sandbox, dict) and sandbox.get("enabled") is True:
+                sandboxed.append(path)
             check_hooks(settings, path, base)
+            check_hook_scripts(settings, path, base)
+            check_permissions(settings, path)
 
     for mcp in [project / ".mcp.json"] + ([] if args.no_global else [home.parent / ".claude.json"]):
         config = load_json(mcp)
@@ -217,6 +319,7 @@ def main() -> int:
         if path.is_file():
             scan_secrets(path)
             scan_paths(path, "instructions")
+            check_instruction_style(path)
 
     memory_dirs = [project / ".claude" / "memory"]
     if not args.no_global:
@@ -230,6 +333,9 @@ def main() -> int:
     if not args.no_global:
         skill_dirs += [home / "skills", home.parent / ".agents" / "skills"]
     check_skills([d for d in skill_dirs if d.is_dir()])
+
+    if settings_seen and not sandboxed:
+        add("minor", str(settings_seen[-1]), "sandbox is off in every settings file read; /sandbox turns on OS-level file and network limits")
 
     order = {"critical": 0, "structural": 1, "minor": 2}
     print(f"=== SETUP CHECK === project: {redact(str(project))}  global: {'no' if args.no_global else redact(str(home))}")

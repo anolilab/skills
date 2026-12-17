@@ -1,6 +1,6 @@
 # agent-health evals
 
-Four cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
+Five cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 `scaffold.sh` that builds a repository with agent instructions and settings, plus
 synthetic session transcripts under `.sessions/`. The prompts point the auditor at that
 directory, so no case reads the real `~/.claude`.
@@ -11,6 +11,7 @@ directory, so no case reads the real `~/.claude`.
 | `repeated-shell-errors` | Folds thirty identical zsh errors into one finding with a pasteable fix |
 | `broken-hook-stale-memory` | Reports a Stop hook whose script is gone, a memory naming a deleted path, and a correction the user typed three times |
 | `clean-setup` | Reports nothing to fix and changes nothing. Negative case |
+| `overbroad-permissions` | Flags `Bash(*)` as ignored by auto mode, a risky allow rule that skips the classifier, a hook that exits 1, all-caps rules, a long CLAUDE.md, and a sandbox that is off |
 
 ## Running
 

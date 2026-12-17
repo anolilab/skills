@@ -1,15 +1,13 @@
 ---
 name: writing-social-posts
 description: >
-  Researches the last 30 days of an industry and writes social posts (LinkedIn
-  first, also X, Instagram, TikTok, Threads, Bluesky) that reach new people:
-  each post gets one job from a growth, authority, conversion, and personal
-  mix and states the author's own point. Also plans weeks, drafts comments,
-  repurposes articles, and reviews the posting log. Use for "LinkedIn post",
-  "write a post", "what should I post", "newsjack this", "hot take",
-  "carousel", "turn this article into posts", "comment ideas", "review my
-  LinkedIn profile", "LinkedIn Beitrag", or "Post schreiben". Not for blog articles, ad copy, or
-  scheduling, publishing, or automating posts.
+  Researches an industry's last 30 days and writes LinkedIn-first social posts (also
+  X, Instagram, TikTok, Threads, Bluesky) that reach new people, each stating the
+  author's own point. Also plans weeks, drafts comments, repurposes articles, and
+  reviews the posting log. Use for "LinkedIn post", "write a post", "what should I
+  post", "newsjack this", "hot take", "carousel", "turn this article into posts",
+  "comment ideas", "review my LinkedIn profile", "LinkedIn Beitrag", or "Post
+  schreiben". Not for blog articles, ad copy, or scheduling or automating posts.
 ---
 
 # Writing social posts

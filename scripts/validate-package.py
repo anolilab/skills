@@ -367,6 +367,12 @@ def main() -> int:
         if text is not None:
             check_prose_dashes(ROOT / doc, text)
 
+    # A skill under these directories would be published to everyone who runs the
+    # npx skills installer against this repo, so the repo must not contain one.
+    for hidden in (".claude/skills", ".agents/skills"):
+        if (ROOT / hidden).exists():
+            problem(f"{hidden}/: must not exist; the npx skills installer would publish what is in it")
+
     if problems:
         print(f"Found {len(problems)} problem(s):\n", file=sys.stderr)
         for message in problems:

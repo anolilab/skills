@@ -1,0 +1,12 @@
+# Files that decide what passes or ships. Code owner review is enforced only when
+# branch protection requires it.
+/.github/              @prisis
+/.claude/              @prisis
+/.claude-plugin/       @prisis
+/scripts/              @prisis
+/shared/               @prisis
+/AGENTS.md             @prisis
+/REVIEW.md             @prisis
+/pnpm-workspace.yaml   @prisis
+*/hooks/               @prisis
+*/package.json         @prisis
