@@ -1,17 +1,13 @@
 ---
 name: writing-articles
 description: >
-  Researches, writes, edits, and reviews long-form blog articles in German or English
-  that answer one reader question, rank in search, and get cited by AI answers:
-  answer-first structure, dated and verified sources, the author's first-hand
-  experience, one call to action, correctly labelled affiliate links, and native
-  language without machine-written patterns. Use when the user says "write an
-  article", "blog post about", "Blogartikel", "Artikel schreiben", "SEO article",
-  "update this article", "improve the German", "Text verbessern", "überarbeiten",
-  "klingt nach KI", or hands over a topic, keyword, or outline for the blog. Also
-  improves the language of existing articles and site copy, including translation
-  catalogs. Reads the project's article context file for voice, format, and
-  components. Not for writing new landing page or ad copy, or content calendars.
+  Researches, writes, and reviews long-form blog articles in German or English that
+  answer one reader question: answer-first, dated sources, first-hand experience, one
+  call to action. Use when the user says "write an article", "blog post about",
+  "Blogartikel", "Artikel schreiben", "SEO article", "update this article", "improve
+  the German", "Text verbessern", "überarbeiten", "klingt nach KI", or hands over a
+  topic or outline for the blog. Also improves existing articles and site copy. Not
+  for landing page or ad copy, or content calendars.
 ---
 
 # Writing articles
