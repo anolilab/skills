@@ -100,6 +100,8 @@ Each reviewer gets a brief containing only:
 - the changed file list, including untracked files, and for the quality reviewer the line
   counts from step 2. Untracked files are not in the diff, so the reviewer must read each one
   in full;
+- `REVIEW.md` from the repository root, pasted under `Project review rules`, when that file
+  exists. The rules sharpen the rubric; they do not replace it;
 - its rubric, pasted in full;
 - the output contract below.
 
@@ -161,7 +163,8 @@ Open with one verdict line:
 
 Then list the findings grouped by severity, blockers first. Each entry gives its pass,
 `file:line`, the defect, and the evidence. After that, list the suggestions in a separate
-section so they are not read as required work.
+section so they are not read as required work. Keep at most five, strongest first, and say
+how many you dropped.
 
 End with two short lines: what was reviewed (base, merge base, file count, any file the
 reviewers could not read), and what was dropped or kept as plausible in step 6. Skip
