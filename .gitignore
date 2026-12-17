@@ -148,3 +148,6 @@ vite.config.ts.timestamp-*
 # Python
 __pycache__/
 *.pyc
+
+# Personal Claude Code settings
+.claude/settings.local.json
