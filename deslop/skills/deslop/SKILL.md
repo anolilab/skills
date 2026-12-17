@@ -2,13 +2,11 @@
 name: deslop
 description: >
   Removes AI-generated slop from a branch's changes: narrating comments, needless
-  defensive code, `any` and other casts that silence the type checker, single-use
-  wrappers, mock-heavy tests, template comments and inconsistent Tailwind classes,
-  anything foreign to the file's own style. Works in any language, with per-language
-  tells for TypeScript, Python, Go, Rust, Shell, and SQL. Use proactively once a batch
-  of code edits is finished and before review or commit, and whenever the user says
-  deslop, desloppify, anti-slop, remove useless comments, or trim unused imports. Not
-  for bug hunting, security review, or refactoring; behaviour stays identical.
+  defensive code, casts that silence the type checker, single-use wrappers, mock-heavy
+  tests, anything foreign to the file's own style. Behaviour stays identical. Use
+  proactively once a batch of code edits is finished, and when the user says deslop,
+  desloppify, anti-slop, remove useless comments, or trim unused imports. Not for bug
+  hunting, security review, or refactoring.
 ---
 
 # Deslop
