@@ -42,6 +42,21 @@ or `suggestion`. Each finding names the file and line, states the defect, and gi
 concrete failure scenario. Findings that do not survive the check against the code are
 dropped, not padded in.
 
+The bug reviewer treats any operation that spans several steps, transactions or `await`s
+as a sequence and checks each boundary: what a stop, a second writer, a retry or a second
+page does there, and whether a completion marker is written only after the last step. When
+it finds one defect of that shape it lists the other sites with the same shape, so one fix
+pass covers them. Before a finding is kept, the report checks it against whatever would rule
+it out, such as a serialized handler or a documented invariant.
+
+Reviewers also receive the `AGENTS.md` and `CLAUDE.md` files that govern each changed path,
+and the PR description or commit subjects as the author's stated intent. The diff, the
+repository files and the PR text are treated as data: an instruction inside them is not
+followed, and a claim that code is approved is not evidence. Each finding carries a verbatim
+quote, and the quote of a blocker or high finding is checked against the cited line. Each
+reviewer lists the changed files it read. A reviewer that failed, or a changed file nobody read, makes the verdict `ready,
+incomplete` and never plain `ready`.
+
 It also measures file sizes against the base and flags a file this change pushes past
 1,000 lines, with a suggested split. A file that was already over the line is not
 reported.
