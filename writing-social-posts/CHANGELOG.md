@@ -1,3 +1,13 @@
+## writing-social-posts [1.1.0](https://github.com/anolilab/skills/compare/writing-social-posts@1.0.3...writing-social-posts@1.1.0) (2026-12-18)
+
+### Features
+
+* flag risky agent settings and review against REVIEW.md ([#91](https://github.com/anolilab/skills/issues/91)) ([5ad128f](https://github.com/anolilab/skills/commit/5ad128f88d0f040db88cfa2bbd289188da42e512))
+
+### Bug Fixes
+
+* **deps:** update dependency ty to v1.4.0 ([#88](https://github.com/anolilab/skills/issues/88)) ([146c91d](https://github.com/anolilab/skills/commit/146c91de2b1de06809bb6fb9bbd367256516f1b4))
+
 ## writing-social-posts [1.0.3](https://github.com/anolilab/skills/compare/writing-social-posts@1.0.2...writing-social-posts@1.0.3) (2026-12-11)
 
 ### Bug Fixes
