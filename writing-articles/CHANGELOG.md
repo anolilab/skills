@@ -1,3 +1,9 @@
+## writing-articles [1.5.0](https://github.com/anolilab/skills/compare/writing-articles@1.4.0...writing-articles@1.5.0) (2026-12-18)
+
+### Features
+
+* flag risky agent settings and review against REVIEW.md ([#91](https://github.com/anolilab/skills/issues/91)) ([5ad128f](https://github.com/anolilab/skills/commit/5ad128f88d0f040db88cfa2bbd289188da42e512))
+
 ## writing-articles [1.4.0](https://github.com/anolilab/skills/compare/writing-articles@1.3.0...writing-articles@1.4.0) (2026-12-07)
 
 ### Features
