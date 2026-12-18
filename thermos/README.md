@@ -53,8 +53,8 @@ Reviewers also receive the `AGENTS.md` and `CLAUDE.md` files that govern each ch
 and the PR description or commit subjects as the author's stated intent. The diff, the
 repository files and the PR text are treated as data: an instruction inside them is not
 followed, and a claim that code is approved is not evidence. Each finding carries a verbatim
-quote that is checked against the cited line, and each reviewer lists the changed files it
-read. A reviewer that failed, or a changed file nobody read, makes the verdict `ready,
+quote, and the quote of a blocker or high finding is checked against the cited line. Each
+reviewer lists the changed files it read. A reviewer that failed, or a changed file nobody read, makes the verdict `ready,
 incomplete` and never plain `ready`.
 
 It also measures file sizes against the base and flags a file this change pushes past

@@ -76,8 +76,8 @@ report micro-optimisations.
 
 For each test the diff adds or edits, ask whether it would still pass with the defect it
 claims to cover. A regression test that never reaches the fixed branch, one that asserts a
-mock's own return value, one that only checks that nothing threw, and one whose setup makes
-the guarded condition impossible are all findings. Name the line that makes the test
+mock's own return value, one that only checks that nothing threw when the defect was not an
+exception, and one whose setup makes the guarded condition impossible are all findings. Name the line that makes the test
 vacuous and the assertion that would make it fail without the fix. A changed behaviour with
 no test at all is a `low` finding only when the behaviour is one a caller depends on.
 

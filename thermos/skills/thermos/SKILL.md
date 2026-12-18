@@ -21,7 +21,9 @@ persist between calls, and a restricted permission mode refuses a command it can
 against its grants, so the review would stop at its first command.
 
 Work from the repository root. Run `git rev-parse --show-toplevel`; if the path it prints is
-not the current directory, `cd` to that path, so the relative paths in later commands resolve.
+not the current directory, `cd` to it. If your shell does not keep the directory between
+calls, run git as `git -C <root>` and give `wc` the absolute path instead, because a relative
+path would otherwise miss files outside the starting directory.
 
 Pick the base, in this order:
 
@@ -89,8 +91,8 @@ read the base count from the old path. The first command fails for a new file, w
 as 0:
 
 ```bash
-git show <mb>:<old path> | wc -l
-wc -l <new path>
+git show "<mb>:<old path>" | wc -l
+wc -l "<new path>"
 ```
 
 Note every file that moves from 1000 lines or fewer to more than 1000. A file that was
@@ -156,7 +158,8 @@ Each reviewer returns a list of findings and then its `read` list, nothing else.
 
 - severity: `blocker`, `high`, `medium`, `low` or `suggestion`;
 - `file:line` for the code it is about, and a `quote` of the offending line copied verbatim,
-  so that the citation can be checked against the file;
+  so that the citation can be checked against the file. For a hard-coded secret, give the
+  line and the name of the key instead, and never the value;
 - one sentence stating the defect;
 - evidence that matches the pass. A bug finding gives a trigger, meaning the concrete inputs
   that reach the defect, and the wrong output or effect they produce. A quality finding gives
@@ -186,7 +189,8 @@ the code without fixing a defect are `suggestion` at most.
 For every `blocker` and `high` finding, read the cited line yourself and confirm the
 claim still holds against the code as it is. The `quote` must appear on the cited line or
 within five lines of it. When it does not, look for the line the finding is really about,
-and drop the finding if none exists, saying that its quote was not in the file.
+and drop the finding if none exists, saying that its quote was not in the file. For a secret
+finding, check that the cited line holds a secret-shaped value under the key named.
 
 Then look for what rules it out: a serialized or single-writer path, a transaction around
 both steps, a documented invariant that is not only stated in text this diff adds, a
@@ -219,8 +223,8 @@ Open with one verdict line:
 - `changes needed` when there is at least one blocker or high that holds;
 - `blocked` when a finding stops the change from shipping at all.
 
-A review is incomplete when any of these holds: a changed file is in no reviewer's `read`
-list; a reviewer failed, timed out, or returned something that is not the list the contract
+A review is incomplete when any of these holds: a changed file is missing from the `read` list
+of a reviewer that was launched; a reviewer failed, timed out, or returned something that is not the list the contract
 asks for; a reviewer says a command was blocked so that it could not read the full diff; or
 the diff could not be computed in full. Start the reviewer again once, with the same brief.
 If the review is still incomplete, the verdict is never plain `ready`: write
