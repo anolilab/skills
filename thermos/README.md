@@ -25,6 +25,11 @@ else the remote's default branch.
 **"thermos bugs"** or **"thermos quality"**
 Runs one pass only.
 
+**"thermos verify"**
+Adds a second check of the blockers: one more reviewer reads each `blocker` and `high`
+finding against the code and can drop or lower it, but never add one. It costs one more
+Opus run and it can remove a correct finding, so it is off unless you ask.
+
 **For a PR**, check it out first:
 
 ```bash
@@ -56,6 +61,11 @@ followed, and a claim that code is approved is not evidence. Each finding carrie
 quote, and the quote of a blocker or high finding is checked against the cited line. Each
 reviewer lists the changed files it read. A reviewer that failed, or a changed file nobody read, makes the verdict `ready,
 incomplete` and never plain `ready`.
+
+A change above 40 files or 8,000 changed lines is reviewed in up to four slices, one after
+another, each with both reviewers, so that no reviewer has to skim. A change that would need
+more than four slices is not reviewed: the report names the largest directories and asks for a
+split.
 
 It also measures file sizes against the base and flags a file this change pushes past
 1,000 lines, with a suggested split. A file that was already over the line is not

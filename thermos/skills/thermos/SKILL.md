@@ -1,6 +1,6 @@
 ---
 name: thermos
-description: Runs a thermo-nuclear review of a branch's diff. Two Opus reviewers run in parallel, one for bugs, breakage, security, devex and feature-gate leaks, one for maintainability and code-judo, then their findings are checked and merged into one report. Use for thermos, thermo nuclear, thermonuclear, deep review, double review, or review before merge. Pass bugs or quality to run one pass only. For a PR, check it out first with gh pr checkout. Not for fixing findings, and not for a single question about a line of code.
+description: Runs a thermo-nuclear review of a branch's diff. Two Opus reviewers run in parallel, one for bugs, breakage, security, devex and feature-gate leaks, one for maintainability and code-judo, then their findings are checked and merged into one report. Use for thermos, thermo nuclear, thermonuclear, deep review, double review, or review before merge. Pass bugs or quality to run one pass only, or verify to add a second check of the blockers. For a PR, check it out first with gh pr checkout. Not for fixing findings, and not for a single question about a line of code.
 ---
 
 # Thermos
@@ -97,7 +97,28 @@ wc -l "<new path>"
 
 Note every file that moves from 1000 lines or fewer to more than 1000. A file that was
 already over 1000 at the base is not a finding by itself. Pass the counts to the quality
-reviewer.
+reviewer. A crossing is a `high` finding, and the report keeps it at `high`.
+
+### Split a large change
+
+A reviewer that has more to read than it can hold skims, and the `read` list then shows
+unread files. Count the changed lines with `git diff --numstat <mb>`, plus the line count of
+each untracked file, and slice the change when it is large:
+
+- Up to 40 changed files and 8000 changed lines: one slice, as described above. Both limits
+  are starting values that have not been measured.
+- Above that: group the changed files by directory into at most 4 slices of similar size.
+  Keep the files of a directory together, never split a file, and keep a test with the code
+  it covers.
+- More than 4 slices would be needed (about 32000 changed lines; a large number of small
+  files is sliced, never refused): do not review. Report that the change is too large for one review, name the four directories
+  with the most changed lines, and ask for a split or for the paths to review.
+
+Run steps 3 to 5 once per slice, one slice after another. Tell each reviewer which files are
+its slice and that other changed files exist outside it: it reads outside its slice only to
+trace callers and callees. Step 6 merges the findings of all slices, since a sibling site can
+sit in another slice, and the `read` check in step 8 applies to each reviewer's own slice.
+Say in the closing line how many slices and reviewer runs the review used.
 
 ## 3. Build the reviewer briefs
 
@@ -150,7 +171,8 @@ set explicitly. Set the effort explicitly too: without it, a reviewer runs at th
 default effort, which on the current Opus is `medium`, below what a review needs.
 Give each reviewer the brief from step 3, and nothing else.
 
-If the user asked for one pass (`bugs` or `quality`), launch only that reviewer.
+If the user asked for one pass (`bugs` or `quality`), launch only that reviewer. For a sliced
+change, launch the reviewers of one slice, wait for them, then launch the next slice.
 
 ## 5. Output contract for reviewers
 
@@ -201,11 +223,33 @@ citation in the closing line. A check can also remove a correct finding, so a fi
 merely doubt stays. Keep a finding that holds but that you could not trace end to end as
 `plausible`, and say what would settle it.
 
+A finding about a defect that the change neither causes nor makes reachable is dropped
+without a mention: not as a note, not in a separate section, and not in the closing line.
+A defect in untouched code that the change makes newly wrong or newly reachable stays.
+
 Merge the two lists. Remove duplicates where both reviewers flag the same line for the
 same reason, and keep the higher severity. Keep the two passes' findings labelled by pass,
 so the reader can see which lens found each one. Fold findings that share one root cause,
 such as the same unguarded step boundary at several call sites, into a single entry that
 lists every site.
+
+### Second check, only when the user passes `verify`
+
+Number the surviving `blocker` and `high` findings F1, F2 and so on, and start one more
+reviewer with the same settings as step 4, handing it the brief of step 3 (base, `<mb>`,
+diff command, instruction files, author intent), the findings with their quotes, and
+[references/verify-rubric.md](references/verify-rubric.md) in full. For a sliced change, one
+verifier covers all slices. Then apply its verdicts:
+
+- `refuted` with a `file:line` that you read and that holds: drop the finding and list the
+  drop with that citation in the closing line.
+- `unclear`: keep the finding as `plausible`, and name the step the verifier could not read.
+- `confirmed` at a lower severity: lower it, and say so.
+- A reply that is missing, malformed, or names an id that is not in the list: keep every
+  finding as reported and say that the second check failed.
+
+The second check can only remove or lower a finding. It costs one more Opus run, and it can
+also remove a correct finding, which is why it is off unless asked for.
 
 ## 7. Check the PR discussion
 
