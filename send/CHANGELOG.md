@@ -1,3 +1,9 @@
+## send [1.1.0](https://github.com/anolilab/skills/compare/send@1.0.0...send@1.1.0) (2026-12-18)
+
+### Features
+
+* **thermos:** review large changes in slices and add an opt-in second check ([#99](https://github.com/anolilab/skills/issues/99)) ([74a374f](https://github.com/anolilab/skills/commit/74a374fd0ac61c7715d0038701025274f757fe1e))
+
 ## send 1.0.0 (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
