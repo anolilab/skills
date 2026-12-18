@@ -1,3 +1,11 @@
+## thermos [2.1.0](https://github.com/anolilab/skills/compare/thermos@2.0.0...thermos@2.1.0) (2026-12-18)
+
+### Features
+
+* flag risky agent settings and review against REVIEW.md ([#91](https://github.com/anolilab/skills/issues/91)) ([5ad128f](https://github.com/anolilab/skills/commit/5ad128f88d0f040db88cfa2bbd289188da42e512))
+* **thermos:** review large changes in slices and add an opt-in second check ([#99](https://github.com/anolilab/skills/issues/99)) ([74a374f](https://github.com/anolilab/skills/commit/74a374fd0ac61c7715d0038701025274f757fe1e))
+* **thermos:** trace multi-step operations and report incomplete reviews ([#92](https://github.com/anolilab/skills/issues/92)) ([09cb9dc](https://github.com/anolilab/skills/commit/09cb9dcaf93d12e5db7577576aadb454cce89745))
+
 ## thermos [2.0.0](https://github.com/anolilab/skills/compare/thermos@1.0.1...thermos@2.0.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
