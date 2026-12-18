@@ -55,6 +55,11 @@ removes.
 Run the `thermos` skill one time on the diff, with its reviewers on the strongest model available.
 Done when both have returned and you have one deduplicated list.
 
+A report with the verdict `ready, incomplete`, or one that says the change is too large to
+review, is not a clean review. Put the unread paths or the refusal on the deferred list in
+step 3, and for a refusal stop and ask the user for a split or for the paths to review
+before you go on.
+
 Do not run it again after the fixes. The PR's review bots, such as qodo and coderabbit,
 read every push, so a second internal review only repeats what step 6 collects. If the
 repository or the user asks for an independent review before every push, that rule wins:
