@@ -9,6 +9,7 @@
 - Abstraction and boundaries
 - Canonical helpers and layers
 - Sequencing and atomicity
+- Tests that cannot fail
 - What to report first
 - Severity
 - Tone
@@ -71,6 +72,18 @@ running it in parallel would also simplify the code. Related state updates that 
 system half-applied are a finding when a single atomic step would remove the gap. Do not
 report micro-optimisations.
 
+## Tests that cannot fail
+
+For each test the diff adds or edits, ask whether it would still pass with the defect it
+claims to cover. A regression test that never reaches the fixed branch, one that asserts a
+mock's own return value, one that only checks that nothing threw, and one whose setup makes
+the guarded condition impossible are all findings. Name the line that makes the test
+vacuous and the assertion that would make it fail without the fix. A changed behaviour with
+no test at all is a `low` finding only when the behaviour is one a caller depends on.
+
+Severity: `medium` when the test is the only evidence offered for a risky change, `low`
+otherwise.
+
 ## What to report first
 
 Order your output by impact:
@@ -80,8 +93,9 @@ Order your output by impact:
 3. boundary and type problems that make the code harder to reason about;
 4. file-size crossings;
 5. duplicated helpers and wrong-layer logic;
-6. code-judo suggestions;
-7. legibility notes.
+6. tests that cannot fail;
+7. code-judo suggestions;
+8. legibility notes.
 
 Skip cosmetic notes when structural issues exist. A few strong findings beat a long list.
 
