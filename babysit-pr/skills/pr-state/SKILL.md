@@ -52,7 +52,7 @@ A PR is `ready` only when all of these hold at the head commit:
 
 - required checks pass;
 - no review thread or bot finding is open;
-- every review bot has read the head, except an advisory one such as `coderabbitai`;
+- every review bot has read the head, except one the user or repository names as advisory;
 - `reviewDecision` is approved, or the repository requires no review;
 - `mergeStateStatus` is not `BEHIND`, `DIRTY`, or `BLOCKED`, and the PR is not a draft.
 

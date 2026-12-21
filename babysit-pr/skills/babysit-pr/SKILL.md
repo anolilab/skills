@@ -67,8 +67,9 @@ them. [references/gh.md](references/gh.md) lists the bots and how to read a summ
   report. A bot that says it hit
   its daily or quota limit is not absent: it will review later, so ask the user whether to
   wait for it or go without, and remember the answer for the session.
-- `coderabbitai` is advisory. Handle its findings when they arrive, but never wait for
-  its review, and never hold the finish line or a merge for it.
+- A bot the user or the repository names as advisory is advisory. Handle its findings
+  when they arrive, but never wait for its review, and never hold the finish line or a
+  merge for it.
 - Skip findings the bot itself marks resolved or outdated. The count in the summary
   header is the number to reconcile against your list.
 
@@ -97,8 +98,7 @@ about the detail.
   change or a behaviour change the user did not ask for. Leave the thread open and list
   it in your final message.
 
-Offer one default for the harder call: when a finding is ambiguous and the fix would
-change behaviour, defer it rather than guess.
+When a finding is ambiguous and the fix would change behaviour, defer it rather than guess.
 
 Handle a round as a unit: decide every finding in it, make all the fixes, then push
 once. Each push restarts every review bot, so a push per comment multiplies the rounds
@@ -177,11 +177,9 @@ before anything else on resume, and update it after each push.
 
 ## Wait without polling hard
 
-Never write a poll loop, a `sleep`, or an `until` around `gh`. They hold the shell open
-and the harness blocks them. If the harness has a pull request watcher, use it and end the
-turn: it wakes you when checks finish or someone comments. Without one, run a single
-bounded wait in the background and read its output, for example `gh pr checks <number>
---watch` under the harness's monitor tool with a timeout.
+Never write a poll loop, `sleep` or `until` around `gh`. Use the harness's pull request
+watcher and end the turn: it wakes you when checks finish or someone comments. Without
+one, run a single bounded `gh pr checks <number> --watch` under a monitor tool.
 
 - Only the thread that owns the PR watches it. A delegated reviewer or fix agent never
   does.
@@ -194,10 +192,7 @@ bounded wait in the background and read its output, for example `gh pr checks <n
   reset in one background command, then watch again. Read the PR through the REST
   fallbacks in [references/gh.md](references/gh.md) in the meantime.
 
-With several PRs, run one round per PR and start no more fix agents than the harness
-allows. Queue the rest instead of starting an agent that cannot run. Give every agent
-that edits files an explicit capable model, because a harness default of a small model
-is meant for read-only searching.
+With several PRs, run one round per PR and queue fix agents beyond the harness limit.
 
 If nothing new has arrived since the last pass, stay quiet. Post nothing, change
 nothing, and keep waiting.

@@ -151,3 +151,6 @@ __pycache__/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Eval runner output
+*/evals/results/[0-9][0-9][0-9][0-9]-*/

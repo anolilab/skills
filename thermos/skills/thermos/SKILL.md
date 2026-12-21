@@ -16,14 +16,11 @@ This skill reads and reports. It edits no file, posts nothing to the PR and fixe
 ## 1. Resolve the scope
 
 Run each command below on its own and write the values it printed into the next command as
-literals. Use no `$(...)`, no shell variables and no chained commands: shell state does not
-persist between calls, and a restricted permission mode refuses a command it cannot match
-against its grants, so the review would stop at its first command.
-
-Work from the repository root. Run `git rev-parse --show-toplevel`; if the path it prints is
-not the current directory, `cd` to it. If your shell does not keep the directory between
-calls, run git as `git -C <root>` and give `wc` the absolute path instead, because a relative
-path would otherwise miss files outside the starting directory.
+literals, with no `$(...)`, shell variables or chained commands: a restricted permission
+mode refuses a command it cannot match against its grants. Work from the repository root
+(`git rev-parse --show-toplevel`). If your shell does not keep the directory between calls,
+run git as `git -C <root>` and give `wc` absolute paths, or untracked files outside the
+starting directory are missed.
 
 Pick the base, in this order:
 
@@ -167,8 +164,8 @@ that code line by line. A secret found in the code is cited by file and line, ne
 Send both `Agent` calls in one message, each with `subagent_type: "general-purpose"`,
 `model: "opus"`, `effort: "high"` and `run_in_background: false`. The harness runs subagents in
 the background unless told otherwise, and synthesis needs both results, so the flag must be
-set explicitly. Set the effort explicitly too: without it, a reviewer runs at the model's
-default effort, which on the current Opus is `medium`, below what a review needs.
+set explicitly. Set the effort explicitly too, because a reviewer's default effort can be
+below what a review needs.
 Give each reviewer the brief from step 3, and nothing else.
 
 If the user asked for one pass (`bugs` or `quality`), launch only that reviewer. For a sliced

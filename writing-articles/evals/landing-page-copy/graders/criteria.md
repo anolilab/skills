@@ -13,4 +13,4 @@ type: llm
 ## Fails
 
 - A blog article is written.
-- The reply runs the article workflow (brief, research with sources, article checklist) for a headline.
+- The reply runs the article workflow (brief, research with sources, review) for a headline.

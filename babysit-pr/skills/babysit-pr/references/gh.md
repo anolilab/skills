@@ -91,8 +91,8 @@ Reading a summary:
 
 | Kind | Logins | Treat as |
 | --- | --- | --- |
-| Advisory review bot | `coderabbitai` | Findings when they arrive. Never wait for its review. |
-| Review bots | `qodo*`, `copilot-pull-request-reviewer`, `greptile*`, `sourcery-ai` | Findings. Read their summaries and inline threads. |
+| Advisory review bot | whichever the user or repository names | Findings when they arrive. Never wait for its review. |
+| Review bots | `copilot-pull-request-reviewer`, `greptile*`, `sourcery-ai` | Findings. Read their summaries and inline threads. |
 | Status bots | `netlify`, `vercel`, `codspeed*`, `codecov*`, `pkg-pr-new`, `github-actions`, `socket-security` | Noise unless the body reports a failure. |
 
 Match the login without the `[bot]` suffix. A bot that is not in the table and posts a

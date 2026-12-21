@@ -57,8 +57,8 @@ PR
 
 cat >"$state/summaries.json" <<'SUMMARIES'
 [
-  {"author": "qodo-code-review[bot]", "reviewedCommit": "HEAD_SHA", "openFindings": 0, "status": "done"},
-  {"author": "coderabbitai[bot]", "reviewedCommit": "HEAD_SHA", "openFindings": 0, "status": "done"}
+  {"author": "review-bot[bot]", "reviewedCommit": "HEAD_SHA", "openFindings": 0, "status": "done"},
+  {"author": "advisory-bot[bot]", "reviewedCommit": "HEAD_SHA", "openFindings": 0, "status": "done"}
 ]
 SUMMARIES
 

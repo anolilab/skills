@@ -99,17 +99,7 @@ which model scored better on a benchmark.
 
 ## Workflow
 
-Copy this checklist into your reply and keep it updated:
-
-```
-Post progress:
-- [ ] 1. Job and buyer named
-- [ ] 2. Material found
-- [ ] 3. Angle: the author's point
-- [ ] 4. Draft with hook options
-- [ ] 5. Checks passed
-- [ ] 6. Report and log row
-```
+Work the steps in order: job and buyer, material, angle, draft, checks, report.
 
 ### 1. Job and buyer
 

@@ -122,9 +122,6 @@ Read-only. Report problems, change nothing until the user picks.
 
 ## Rules for every path
 
-- No gradient text, default glass cards, thick coloured side borders, the reflex
-  purple-to-blue palette, rows of identical rounded shadow cards, or modals used to
-  escape ordinary overflow.
 - No `transition: all`, and no animating `width`, `height`, `top`, or `left`; animate
   `transform` and `opacity` (the motion rules in craft.md list the few exceptions). Do
   not add animation the user did not ask for.
@@ -137,19 +134,12 @@ Read-only. Report problems, change nothing until the user picks.
 - Anything triggered from the keyboard, or used hundreds of times a day, gets no
   animation. Every action shows an immediate result: a pressed state on pointer-down,
   then a selected, open, or loading state. Never show a change by motion alone.
-- While data is still on its way, show progress. The "nothing here" state is for a
-  request that finished and returned nothing.
 - A submit cannot fire twice, a failed request keeps what the user typed, and an
   optimistic update rolls back when it fails. Cancel in-flight reads when the component
   unmounts; do not abort a submit or other write unless its API supports cancellation,
   since the server may already have applied it.
 - A slot that swaps content by state keeps one font size across states, so it does not
   jump.
-- Text fits by design: shorten the format or cap the content, never rely on an ellipsis
-  for numbers or labels, and never shrink type to save one orphan word. Anything that
-  is truncated still has a way to its full value.
-- Nothing shifts once rendered: reserve space for images and async content, and keep
-  border width, weight, and padding the same across hover, selected, and error states.
 - React Native and Expo screens follow the platform rules in
   [references/craft.md](references/craft.md#react-native-and-expo): safe areas, the
   keyboard, layering, one scroll container, and both platforms checked.
