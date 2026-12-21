@@ -214,7 +214,8 @@ def check_evals(plugin_dir: Path, skill_names: list[str]) -> None:
         problem(f"{rel(plugin_dir)}: has no evals/ directory")
         return
 
-    cases = sorted(path for path in evals.iterdir() if path.is_dir())
+    # `results/` is the eval runner's generated output, not a case.
+    cases = sorted(path for path in evals.iterdir() if path.is_dir() and path.name != "results")
     if len(cases) < EVAL_MIN_CASES:
         problem(
             f"{rel(evals)}: has {len(cases)} case(s); every plugin needs at least "

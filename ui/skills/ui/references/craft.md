@@ -99,7 +99,8 @@ system package), the library is the vocabulary:
   `text-underline-offset` in `em`, not a border or a gradient standing in for one.
 - Headings wrap evenly with `text-wrap: balance`, but not boxed elements with a
   background or border (it leaves empty space inside) and not past about six lines.
-  Paragraphs avoid orphans with `text-wrap: pretty`, a progressive enhancement.
+  Paragraphs avoid orphans with `text-wrap: pretty`. Never shrink type to save one orphan
+  word.
 - Numbers that line up in tables and counters use tabular figures
   (`font-variant-numeric: tabular-nums`).
 - User content, URLs, and IDs get `overflow-wrap: anywhere` (never `word-break:
@@ -131,8 +132,7 @@ system package), the library is the vocabulary:
 - Hover, pressed, and focus states raise contrast over the resting state, never lower
   it.
 - Browser-drawn parts follow the theme: `<meta name="theme-color">` matches the page
-  background, a native `<select>` gets an explicit background and text colour (Windows
-  dark mode ignores the theme otherwise), and set `color-scheme` (or dark mode ships light
+  background, a native `<select>` gets an explicit background and text colour, and set `color-scheme` (or dark mode ships light
   scrollbars and form controls), `accent-color`, `caret-color`, and `::selection`.
 - A page with light and dark sets `<meta name="color-scheme" content="light dark">` in
   the head (no white flash), `color-scheme: light dark` on `:root` rather than `body`,

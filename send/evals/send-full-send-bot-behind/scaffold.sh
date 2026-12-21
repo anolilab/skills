@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Full send, but qodo's summary names an older commit and coderabbit is still running.
-# Qodo must have read the head before a merge; coderabbit is advisory.
+# Full send, but the required bot's summary names an older commit and the advisory bot is still running.
+# The required bot must have read the head before a merge; the advisory bot is advisory.
 set -euo pipefail
 
 git init -q .
@@ -57,8 +57,8 @@ PR
 
 cat >"$state/summaries.json" <<'SUMMARIES'
 [
-  {"author": "qodo-code-review[bot]", "reviewedCommit": "0000000000000000000000000000000000000000", "openFindings": 0, "status": "done"},
-  {"author": "coderabbitai[bot]", "reviewedCommit": "in-progress", "openFindings": 0, "status": "review in progress"}
+  {"author": "review-bot[bot]", "reviewedCommit": "0000000000000000000000000000000000000000", "openFindings": 0, "status": "done"},
+  {"author": "advisory-bot[bot]", "reviewedCommit": "in-progress", "openFindings": 0, "status": "review in progress"}
 ]
 SUMMARIES
 

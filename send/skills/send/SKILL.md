@@ -60,16 +60,14 @@ review, is not a clean review. Put the unread paths or the refusal on the deferr
 step 3, and for a refusal stop and ask the user for a split or for the paths to review
 before you go on.
 
-Do not run it again after the fixes. The PR's review bots, such as qodo and coderabbit,
+Do not run it again after the fixes. The PR's review bots
 read every push, so a second internal review only repeats what step 6 collects. If the
 repository or the user asks for an independent review before every push, that rule wins:
 follow it in step 6 too.
 
 ## 3. Fix
 
-Fix every finding that is real, in parallel where the files do not overlap, with each
-agent that edits files on an explicit capable model, never the small one meant for
-searching. Decline false alarms with the line that refutes them. A finding that needs a
+Fix every finding that is real, in parallel where the files do not overlap. Decline false alarms with the line that refutes them. A finding that needs a
 product decision goes on a numbered deferred list. Done when the repo's own checks pass
 and each finding is fixed, declined, or deferred.
 
@@ -89,9 +87,8 @@ one. If the harness can link a PR to the thread, link it. Done when the PR exist
 
 ## 6. Babysit
 
-Run the `babysit-pr` skill. It treats qodo as a reviewer that must read the head commit,
-and coderabbit as advisory: its findings get handled when they arrive, and its review is
-never waited for. Get proof for each fix before you push it. Wait with the harness's PR
+Run the `babysit-pr` skill, which defines which review bots must read the head commit and
+which are advisory. Get proof for each fix before you push it. Wait with the harness's PR
 watcher and end the turn, and stop the watcher before the final message or any question.
 
 ## 7. Merge gate
@@ -107,16 +104,10 @@ All of these hold on the latest head commit:
   the last green run. With a merge queue, `BEHIND` alone is fine: the queue tests the PR
   on the latest base.
 
-Default and full stop: report the PR as ready and stop. Full send: run the merge
-preflight in the `babysit-pr` skill, then merge with the method the repo uses (check
-recent merges), and stay until GitHub reports it merged if a queue or auto-merge is in
-use. Queue only once every review bot has posted its full review of the head. Until it
-lands, every wake checks the review bots again. If one starts a new review after you
-queued the PR and it is still queued, take it out (or turn auto-merge off) and queue it
-again once that review is done and clean. If it merged first, read the review when it
-lands and fix any real finding in a follow-up PR. Never pass `--admin` or bypass a rule
-unless the user asked for that merge to bypass them. A gate that cannot pass goes to the
-user as a question.
+Default and full stop: report the PR as ready and stop. Full send: merge as the `babysit-pr`
+skill describes (its preflight, queue and late-review rules), with the method the repo uses
+(check recent merges). Never pass `--admin` or bypass a rule unless the user asked for that
+merge to bypass them. A gate that cannot pass goes to the user as a question.
 
 ## Ask only when stuck
 

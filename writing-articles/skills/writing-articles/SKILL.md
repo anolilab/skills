@@ -84,18 +84,8 @@ expected there. Without the option, the checker makes no network calls.
 
 ## Workflow
 
-Copy this checklist into your reply and keep it updated:
-
-```
-Article progress:
-- [ ] 1. Brief agreed
-- [ ] 2. Research with dated sources
-- [ ] 3. Outline
-- [ ] 4. Draft
-- [ ] 5. Call to action and links
-- [ ] 6. Metadata
-- [ ] 7. Review passed (or stopped after 3 rounds)
-```
+Work the steps in order: brief, research, outline, draft, call to action and links,
+metadata, review.
 
 ### 1. Brief
 

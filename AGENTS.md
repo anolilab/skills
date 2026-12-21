@@ -30,17 +30,14 @@ Not obvious from the tree:
 
 ### Frontmatter
 
-Two required fields, both strings.
+`name` and `description` are required. The validator enforces the character and length
+limits. `name`: prefer a gerund (`reviewing-prs`) or a plain action (`deslop`) over a vague
+noun.
 
-`name`: lowercase letters, numbers, and hyphens; 64 characters maximum. It cannot contain
-`anthropic` or `claude`, which are reserved. Prefer a gerund (`reviewing-prs`) or a plain
-action (`deslop`) over a vague noun. Never `helper`, `utils`, or `tools`.
-
-`description`: 1,024 characters maximum, though far shorter is better because it is
-preloaded into every session whether or not the skill fires. It must say **what the skill
-does and when to use it**, including when not to. Write the "what" clause in the third
-person, because the string is injected into a system prompt and a shifting point of view
-hurts discovery:
+`description`: keep it short, because it is preloaded into every session whether or not
+the skill fires. It must say **what the skill does and when to use it**, including when
+not to. Write the "what" clause in the third person, because the string is injected into
+a system prompt and a shifting point of view hurts discovery:
 
 ```yaml
 # yes
@@ -141,17 +138,12 @@ it should not.
 The validator (`scripts/validate-package.py`) enforces the frontmatter, length, reference,
 eval, shared-copy, and manifest rules. Read its header rather than memorising them.
 
-CI runs the validator, `claude plugin validate . --strict`, skill discovery, a shell syntax
-check, the hook tests, and a step that executes every `scaffold.sh` and fails any that
-produces an empty diff. Three other workflows run alongside it, all calling the shared
-definitions in `anolilab/workflows`: a Conventional Commits check on the pull request title,
-`zizmor` over these workflow files, and an OSSF scorecard. The org's `dependency-review`
-workflow checks the release tooling's dependencies on every pull request. It needs
-Dependency graph switched on in the repository settings.
+CI is defined in `.github/workflows/`. A scaffold that produces an empty diff fails it. The
+org's `dependency-review` workflow needs Dependency graph switched on in the repository
+settings.
 
-Actions are pinned to commit SHAs because tags can be retargeted, and the npm tools to exact
-versions so a new release cannot change the result of an unchanged commit. Bump them in
-their own commit.
+Actions are pinned to commit SHAs and npm tools to exact versions, so an unchanged commit
+keeps its result. Bump them in their own commit.
 
 ## Releases
 
@@ -159,14 +151,10 @@ Claude Code caches an installed plugin by the `version` in its `plugin.json` and
 fetches it again when that string changes. A merged change that leaves the version alone
 never reaches anyone who already installed the plugin.
 
-So versions are not edited by hand. `.github/workflows/semantic-release.yml` runs
-multi-semantic-release on every push to `main`. For each plugin directory that received a
-`feat`, `fix`, `perf`, or breaking commit since its last `<plugin>@<version>` tag, it writes
-the next version into `package.json` and `.claude-plugin/plugin.json` (through
-`scripts/release/set-plugin-version.mjs`), adds a `CHANGELOG.md` entry, commits that back as
-`chore(release): ...`, tags it, and creates a GitHub release. The shared config is
-`scripts/release/plugin.releaserc.json`. Nothing goes to npm, and every `package.json` is
-private.
+So versions are not edited by hand. `.github/workflows/semantic-release.yml` bumps each
+plugin that received a `feat`, `fix`, `perf`, or breaking commit since its last
+`<plugin>@<version>` tag, and commits the new version back as `chore(release): ...`.
+Nothing goes to npm.
 
 This is why the scope in a pull request title matters: the type decides the bump (`feat` is
 minor, `fix` and `perf` are patch, `!` is major), and only commits that touch a plugin's

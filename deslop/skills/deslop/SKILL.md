@@ -144,13 +144,9 @@ it leaves. Never introduce any of them into code that did not already have it:
 
 ### 4. Do the work properly
 
-Size is not a reason to skip. If removing a single-use abstraction means touching
-twelve call sites, touch twelve call sites. If the fix is deleting one comment, delete
-the one comment. A pass that only picks off the comments is a failed pass.
-
-The one thing that caps scope: **behaviour must not change** for any input that already
-satisfied the code's contract. If a cleanup would alter that, leave it and report it
-instead.
+**Behaviour must not change** for any input that already satisfied the code's contract.
+If a cleanup would alter that, leave it and report it instead. Otherwise size is no reason
+to skip: removing a single-use abstraction can mean touching every call site.
 
 Inputs that were already violating the contract are the exception, and the catalog's
 own remedy depends on it. Replacing a cast with a real parse makes malformed input
@@ -162,14 +158,12 @@ The other exception is the user asking for behaviour changes too.
 
 ### 5. Verify
 
-Run whatever the repo actually runs, discovered from its own task runner rather than
-assumed: `package.json` scripts, `pyproject.toml`/`tox.ini`, `go.mod`, `Cargo.toml`,
-`Makefile`, `justfile`, or CI config. Typecheck, lint, and the tests covering the
-touched files, in that order. Never claim a clean pass you did not run; if the suite
-was already red before your edits, say that explicitly.
+Run the repo's own typecheck, lint, and the tests covering the touched files, found in its
+task runner or CI config. Never claim a clean pass you did not run; if the suite was
+already red before your edits, say so.
 
-Then read your own diff (`git diff`) against these five questions. Each one catches a
-failure the removal rules above cannot see on their own.
+Then read your own diff (`git diff`) against these questions. Each one catches a failure
+the removal rules above cannot see on their own.
 
 **Did a removal cost the code something real?** Removing what the catalog names is the
 job, and a comment that only restated its line took nothing with it. This question is
@@ -179,10 +173,6 @@ requirement. A guard that was redundant *and* the only handling of a real edge c
 A three-item list that looked padded but whose three items were distinct. The catalog
 cannot see these, because they look exactly like the patterns it rejects. Losing one
 is a defect rather than a cleanup, so put it back and keep the rest of the removal.
-
-**Did I edit text that was data rather than code?** Slop-shaped strings inside
-fixtures, snapshots, expected-output files, and documentation *about* bad code are
-content. Editing them changes what a test asserts.
 
 **Did I introduce my own uniformity?** Walk the finished diff against the output bans
 in step 3, and add the one they cannot state in advance: comment rate. Four comments
@@ -199,8 +189,8 @@ ratio. Single-use abstractions, both paths kept, and mocked
 seams are what survive a careless pass, and none of the tools you just ran can see any
 of them. Finding nothing in an entry is a fine answer. Never having looked is not.
 
-**Does the result still honour the guardrails below, including the keep-list?** Walk the list. It is short, and
-the failures it names are the expensive ones.
+**Does the result still honour the guardrails below, including the keep-list and the
+rule that data (fixtures, snapshots, quoted examples) is not edited?**
 
 ### 6. Report
 
@@ -229,9 +219,8 @@ Never remove, on the grounds that it "looks like AI":
 - Tests, purely because they are verbose. Delete a test only when it asserts nothing
   or duplicates another test exactly.
 - Slop-shaped text that is **data, not code**: string literals, test fixtures,
-  snapshots, expected-output files, and prose in docs that quote bad code as an
-  example. A narrating comment inside a fixture is the fixture. Editing it changes
-  what the test asserts, and the test is what tells you the pass was safe.
+  snapshots, expected-output files, and docs that quote bad code. Editing it changes
+  what a test asserts, and the test is what tells you the pass was safe.
 - Anything that records a constraint the code cannot express: an ordering
   requirement, a compatibility note, a reason a slower path was chosen. A
   `do not remove` note protects only when it says what depends on the line, such as

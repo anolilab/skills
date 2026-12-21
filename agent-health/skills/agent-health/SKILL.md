@@ -51,12 +51,10 @@ and judge which ones compete for the same requests.
 Then read every surface that shapes the agent, global first, then project:
 
 - instructions: `~/.claude/CLAUDE.md`, the project's `CLAUDE.md`, `.claude/CLAUDE.md`,
-  `CLAUDE.local.md`, and `AGENTS.md`, and any file they import. By default Claude Code
-  reads `AGENTS.md` only when none of those three project `CLAUDE.md` files exists in the
-  working directory or above it; when one does, `AGENTS.md` is ignored unless a
-  `CLAUDE.md` imports it. The **Project instructions** setting can change this, and
-  older Claude Code versions do not read `AGENTS.md` at all. Check both before
-  reporting instructions as unreachable.
+  `CLAUDE.local.md`, and `AGENTS.md`, and any file they import. Which of these the
+  installed Claude Code version and its settings actually load differs (for example when
+  `AGENTS.md` is read), so check that against its documentation before reporting
+  instructions as unreachable.
 - settings: `~/.claude/settings.json`, `.claude/settings.json`, and
   `.claude/settings.local.json`, which overrides both. A tracked `settings.local.json`
   is a leak risk: check `git ls-files`.
