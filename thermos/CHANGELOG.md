@@ -1,3 +1,10 @@
+## thermos [2.1.1](https://github.com/anolilab/skills/compare/thermos@2.1.0...thermos@2.1.1) (2026-12-21)
+
+### Performance Improvements
+
+* keep a case named results validated, restore thermos cwd fallback ([9d377d0](https://github.com/anolilab/skills/commit/9d377d02062dfe32e95077647efc4ba9af1f76f9))
+* trim skill instructions current models no longer need ([1aeadbe](https://github.com/anolilab/skills/commit/1aeadbebd3663636014ad9cddfe9fdbedc8bad20))
+
 ## thermos [2.1.0](https://github.com/anolilab/skills/compare/thermos@2.0.0...thermos@2.1.0) (2026-12-18)
 
 ### Features
