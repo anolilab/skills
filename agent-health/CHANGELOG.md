@@ -1,3 +1,9 @@
+## agent-health [0.3.1](https://github.com/anolilab/skills/compare/agent-health@0.3.0...agent-health@0.3.1) (2026-12-21)
+
+### Performance Improvements
+
+* trim skill instructions current models no longer need ([1aeadbe](https://github.com/anolilab/skills/commit/1aeadbebd3663636014ad9cddfe9fdbedc8bad20))
+
 ## agent-health [0.3.0](https://github.com/anolilab/skills/compare/agent-health@0.2.0...agent-health@0.3.0) (2026-12-18)
 
 ### Features
