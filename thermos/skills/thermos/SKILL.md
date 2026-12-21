@@ -18,7 +18,9 @@ This skill reads and reports. It edits no file, posts nothing to the PR and fixe
 Run each command below on its own and write the values it printed into the next command as
 literals, with no `$(...)`, shell variables or chained commands: a restricted permission
 mode refuses a command it cannot match against its grants. Work from the repository root
-(`git rev-parse --show-toplevel`).
+(`git rev-parse --show-toplevel`). If your shell does not keep the directory between calls,
+run git as `git -C <root>` and give `wc` absolute paths, or untracked files outside the
+starting directory are missed.
 
 Pick the base, in this order:
 

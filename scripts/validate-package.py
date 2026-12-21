@@ -214,8 +214,13 @@ def check_evals(plugin_dir: Path, skill_names: list[str]) -> None:
         problem(f"{rel(plugin_dir)}: has no evals/ directory")
         return
 
-    # `results/` is the eval runner's generated output, not a case.
-    cases = sorted(path for path in evals.iterdir() if path.is_dir() and path.name != "results")
+    # `results/` holds the eval runner's generated output, unless it is a real case.
+    def is_runner_output(path: Path) -> bool:
+        return path.name == "results" and not any(
+            (path / name).exists() for name in ("prompt.md", "case.yaml", "graders")
+        )
+
+    cases = sorted(path for path in evals.iterdir() if path.is_dir() and not is_runner_output(path))
     if len(cases) < EVAL_MIN_CASES:
         problem(
             f"{rel(evals)}: has {len(cases)} case(s); every plugin needs at least "
