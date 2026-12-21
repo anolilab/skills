@@ -1,3 +1,9 @@
+## writing-social-posts [1.1.1](https://github.com/anolilab/skills/compare/writing-social-posts@1.1.0...writing-social-posts@1.1.1) (2026-12-21)
+
+### Performance Improvements
+
+* trim skill instructions current models no longer need ([1aeadbe](https://github.com/anolilab/skills/commit/1aeadbebd3663636014ad9cddfe9fdbedc8bad20))
+
 ## writing-social-posts [1.1.0](https://github.com/anolilab/skills/compare/writing-social-posts@1.0.3...writing-social-posts@1.1.0) (2026-12-18)
 
 ### Features
