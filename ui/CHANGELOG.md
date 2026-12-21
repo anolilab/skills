@@ -1,3 +1,9 @@
+## ui [0.3.2](https://github.com/anolilab/skills/compare/ui@0.3.1...ui@0.3.2) (2026-12-21)
+
+### Performance Improvements
+
+* trim skill instructions current models no longer need ([1aeadbe](https://github.com/anolilab/skills/commit/1aeadbebd3663636014ad9cddfe9fdbedc8bad20))
+
 ## ui [0.3.1](https://github.com/anolilab/skills/compare/ui@0.3.0...ui@0.3.1) (2026-11-29)
 
 ### Bug Fixes
