@@ -1,3 +1,9 @@
+## writing-articles [1.5.2](https://github.com/anolilab/skills/compare/writing-articles@1.5.1...writing-articles@1.5.2) (2026-12-22)
+
+### Bug Fixes
+
+* keep guessed answers out of research search queries ([#110](https://github.com/anolilab/skills/issues/110)) ([24a2359](https://github.com/anolilab/skills/commit/24a2359ae1e32df9347fcbe5e5be5821f36e6752))
+
 ## writing-articles [1.5.1](https://github.com/anolilab/skills/compare/writing-articles@1.5.0...writing-articles@1.5.1) (2026-12-21)
 
 ### Performance Improvements

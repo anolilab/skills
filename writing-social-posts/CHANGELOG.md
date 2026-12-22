@@ -1,3 +1,10 @@
+## writing-social-posts [1.1.2](https://github.com/anolilab/skills/compare/writing-social-posts@1.1.1...writing-social-posts@1.1.2) (2026-12-22)
+
+### Bug Fixes
+
+* **deps:** update dependency ruff to v0.17.8 ([#87](https://github.com/anolilab/skills/issues/87)) ([7bf03e9](https://github.com/anolilab/skills/commit/7bf03e9026d7af73c766d8be1787a68deaf036aa))
+* keep guessed answers out of research search queries ([#110](https://github.com/anolilab/skills/issues/110)) ([24a2359](https://github.com/anolilab/skills/commit/24a2359ae1e32df9347fcbe5e5be5821f36e6752))
+
 ## writing-social-posts [1.1.1](https://github.com/anolilab/skills/compare/writing-social-posts@1.1.0...writing-social-posts@1.1.1) (2026-12-21)
 
 ### Performance Improvements

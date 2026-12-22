@@ -13,6 +13,7 @@ installs its few dependencies on first use. `<skill-dir>` is the directory holdi
 - What is new or rising
 - Sources and keys
 - Reading the output
+- Queries
 - Without either
 
 ## Setup
@@ -110,8 +111,18 @@ every seven days); they say nothing about whether a claim is true.
   `--x-handle`. Mentions serve name jacking. For matching the author's style, use only
   posts the author wrote: check each item's author before taking it as an example.
 
+## Queries
+
+Search for the topic, not for the answer you expect. Do not put the value you are
+looking for (a figure, percentage, price, or claim) in a query
+(`search "agents cut costs 40%"`) unless the user supplied it or you are checking that
+exact claim. The results then agree with your guess, and the ranking, the "new" and
+"rising" labels, and the sources all look independent when they are not. To test a number, first search the topic without it, then look for the
+source that states it. Keep the list of queries you ran and read it before you quote a
+number from the results; rerun any query that contained a candidate value the user did not supply, without it.
+
 ## Without either
 
 When neither tool can run, use web search with the date window in the query, and say
 in the report that the scan was manual. Do not present web search results as a
-ranked scan.
+ranked scan. The same rule holds: no guessed figures in the queries.
