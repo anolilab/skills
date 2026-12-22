@@ -1,3 +1,9 @@
+## ui [0.4.0](https://github.com/anolilab/skills/compare/ui%400.3.2...ui%400.4.0) (2026-12-22)
+
+### Features
+
+* **ui:** check scripted, interrupted, and reduced motion ([#114](https://github.com/anolilab/skills/issues/114)) ([86a7f6d](https://github.com/anolilab/skills/commit/86a7f6de4add84cb9598f5cf2c5a3501e72b438b))
+
 ## ui [0.3.2](https://github.com/anolilab/skills/compare/ui@0.3.1...ui@0.3.2) (2026-12-21)
 
 ### Performance Improvements
