@@ -6,8 +6,8 @@ description: >
   layering, responsive breakage, hover and focus states) and builds new surfaces in the
   product's existing style, then checks the result in a real browser or simulator. Use
   when the user says the UI looks wrong, sends a screenshot of a visual problem, or asks
-  to build or restyle a page, component, dialog, or screen, or to review one. Not for backend logic, data
-  pipelines, or documents meant for print.
+  to build, restyle, or animate a page, component, dialog, or screen, or to review one.
+  Not for backend logic, data pipelines, rendered video, or documents meant for print.
 ---
 
 # UI
@@ -21,7 +21,7 @@ and nothing next to the change should have moved.
 | --- | --- |
 | A bounded defect on an existing screen ("too much space on the right", "the banner sits above the composer") | [Fix](#fix) |
 | A screenshot of the problem | [Fix](#fix), with the screenshot as the brief |
-| A new panel, dialog, sheet, toast, or screen inside an existing app | [Add](#add) |
+| A new panel, dialog, sheet, toast, or screen inside an existing app, or motion on something already there | [Add](#add) |
 | A new page or visual system, with no product style to follow | [Build](#build) |
 | "What's wrong with this screen?", a review or audit with no change asked for | [Review](#review) |
 
@@ -164,8 +164,9 @@ break), in light and dark when the app has both, plus the
 siblings from step 5. On the web, run the layout probe at each width and compare the
 inventory with the one taken before. A change to something interactive also gets a
 keyboard pass. A change to motion is watched slowed down, because a still frame cannot
-show it. A gesture is performed, not screenshotted. A spacing or alignment fix reports
-numbers: the element's measured box before and after, and the viewport width.
+show it, then interrupted halfway and repeated under reduced motion. A gesture is
+performed, not screenshotted. A spacing or alignment fix reports numbers: the element's
+measured box before and after, and the viewport width.
 
 Finish with one line:
 
