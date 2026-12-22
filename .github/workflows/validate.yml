@@ -56,6 +56,9 @@
             - "name": "Test the auto-deslop hook"
               "run": "bash scripts/test-auto-deslop.sh"
 
+            - "name": "Test the agent setup check"
+              "run": "python3 scripts/test-check-setup.py"
+
             - "name": "Check eval scaffolds build a reviewable diff"
               "run": |
                   set -euo pipefail
