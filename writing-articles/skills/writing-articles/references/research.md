@@ -31,6 +31,31 @@ and its context. Record the date you checked. If two sources disagree, say so in
 article or pick the primary one and say why. If you cannot open a source, do not cite
 it.
 
+## Search queries
+
+Search with the reader's question and the subject's own terms, never with a guessed
+answer. Do not put the value you are looking for (a price, percentage, rate, count,
+ranking) in a query unless the author gave it or you are checking that exact claim
+against a source. Names, product versions, and date windows are fine; they scope the
+search without answering it. `therapist rate "$250" OR "$300"` returns pages that
+already say $250 or $300, so every later step (citations, averages, percentiles) runs
+on a sample your guess selected. It looks sound because the links are real and the
+arithmetic is correct.
+
+- For a number you must find, search for the kind of source that publishes it: the
+  regulator, the survey, the dataset, the pricing page, with the method's words
+  ("wage survey", "95th percentile").
+- For a spread or a tail (percentile, range, typical versus top), find the dataset and
+  compute from it. Do not collect quotes that mention numbers.
+- If a number comes to mind before you search, note it as a hypothesis and keep it out
+  of the queries. When a result contradicts it, the result wins.
+- Keep the list of every query you ran in the research notes. Before a number goes in
+  the draft, read the list: if any query contained a candidate value, rerun it without
+  the value and use that result.
+- More searches per question do not dilute this; each query can bias the sample.
+- When you hand research to a subagent or another tool, put this rule in its brief. You
+  cannot see the queries it writes, so ask it to return them with its findings.
+
 ## Things that change
 
 Prices, plan names, free tiers, limits, API versions, legal deadlines, and commission
