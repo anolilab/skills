@@ -61,6 +61,7 @@ rather than into the current project.
 | | [`leaving-pr-comments`](babysit-pr/skills/leaving-pr-comments/) | Formats every GitHub comment an agent posts for you: marks it as agent-written, keeps it short and checkable, strips secrets and local paths, and posts it without quoting damage. |
 | | [`pr-state`](babysit-pr/skills/pr-state/) | Answers "state?" with one table of the PRs in play: required checks, open threads and bot findings, review decision, mergeability, and the decisions waiting on you. Read-only. |
 | `teardown` | [`teardown`](teardown/skills/teardown/) ([guide](teardown/README.md)) | Compares another project against yours and returns a ranked, evidence-backed list of what it has that you lack, checked against your code first. Builds nothing until you pick items. |
+| `improve` | [`improve`](improve/skills/improve/) ([guide](improve/README.md)) | Surveys a codebase as a read-only advisor and writes prioritized plans that a cheaper agent can carry out with no other context, then reviews the executor's diff against the plan. Edits no source itself. |
 | `thermos` | [`thermos`](thermos/skills/thermos/) ([guide](thermos/README.md)) | Runs a thermo-nuclear review of a branch: one Opus pass for bugs, breakage, security and feature-gate leaks, one for maintainability and file size, each checked against the code, merged into one report. Edits nothing. |
 | `send` | [`send`](send/skills/send/) ([guide](send/README.md)) | Carries finished work through deslop, one thermo-nuclear review, proof, a PR, and babysitting. Stops with the PR ready, and merges at the gate only when you say full send. Uses `deslop`, `thermos` and `babysit-pr`. |
 | `ui` | [`ui`](ui/skills/ui/) ([before and after](ui/README.md)) | Builds and fixes web and React Native or Expo interfaces in the product's own style, from a complaint or a screenshot, and checks the result rendered in a browser or simulator. |
@@ -138,6 +139,7 @@ brings the `deslop` hook, which the `npx` route does not.
 /plugin install deslop@anolilab
 /plugin install babysit-pr@anolilab
 /plugin install teardown@anolilab
+/plugin install improve@anolilab
 /plugin install thermos@anolilab
 /plugin install send@anolilab
 /plugin install ui@anolilab

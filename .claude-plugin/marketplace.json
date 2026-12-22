@@ -64,6 +64,13 @@
       "license": "MIT"
     },
     {
+      "name": "improve",
+      "source": "./improve",
+      "description": "Surveys a codebase as a read-only advisor and writes prioritized, self-contained plans a cheaper agent can execute, then reviews what the executor produced. Edits no source itself.",
+      "category": "developer-tools",
+      "license": "MIT"
+    },
+    {
       "name": "send",
       "source": "./send",
       "description": "Takes finished work through deslop, one thermo-nuclear review, proof, a PR and babysitting, and merges at the gate only on full send.",
