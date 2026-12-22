@@ -119,7 +119,7 @@ looking for (a figure, percentage, price, or claim) in a query
 exact claim. The results then agree with your guess, and the ranking, the "new" and
 "rising" labels, and the sources all look independent when they are not. To test a number, first search the topic without it, then look for the
 source that states it. Keep the list of queries you ran and read it before you quote a
-number from the results; rerun any query that contained a candidate value, without it.
+number from the results; rerun any query that contained a candidate value the user did not supply, without it.
 
 ## Without either
 

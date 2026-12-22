@@ -46,12 +46,15 @@ arithmetic is correct.
   regulator, the survey, the dataset, the pricing page, with the method's words
   ("wage survey", "95th percentile").
 - For a spread or a tail (percentile, range, typical versus top), find the dataset and
-  compute from it. Do not collect quotes that mention numbers.
+  compute from it. Do not collect quotes that mention numbers. When the primary source
+  publishes only the aggregate, cite that figure with its method, source, and the date
+  you checked it, and do not call it computed.
 - If a number comes to mind before you search, note it as a hypothesis and keep it out
   of the queries. When a result contradicts it, the result wins.
 - Keep the list of every query you ran in the research notes. Before a number goes in
-  the draft, read the list: if any query contained a candidate value, rerun it without
-  the value and use that result.
+  the draft, read the list: if any query contained a candidate value that the author did
+  not supply, rerun it without the value and use that result. A query that checks an
+  author-supplied value is exempt.
 - More searches per question do not dilute this; each query can bias the sample.
 - When you hand research to a subagent or another tool, put this rule in its brief. You
   cannot see the queries it writes, so ask it to return them with its findings.
