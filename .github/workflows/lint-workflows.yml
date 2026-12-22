@@ -32,6 +32,6 @@ jobs:
                   persist-credentials: false
 
             - name: "jactionlint"
-              uses: "jdx/jactionlint@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5" # v3.1.0
+              uses: "jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5" # v3.1.0
               with:
                   profile: "correctness"
