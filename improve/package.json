@@ -1,6 +1,6 @@
 {
   "name": "improve",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Surveys a codebase as a read-only advisor and writes prioritized, self-contained plans a cheaper agent can execute, then reviews what the executor produced. Edits no source itself.",
   "license": "MIT",
