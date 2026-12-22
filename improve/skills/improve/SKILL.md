@@ -56,6 +56,9 @@ Use the first of these that applies:
 2. `plans/` at the repository root.
 3. `advisor-plans/`, when `plans/` already holds something unrelated.
 
+If that location already has a plan template, an index format, or rules for finished plans,
+follow them, and add only what this skill's template has and theirs lacks.
+
 With several initiatives in flight, give each its own subfolder and keep one index at the
 top. Say in the index which branch each plan was written against.
 
@@ -166,8 +169,9 @@ can hold in their head.
   what is ambiguous, because you fill gaps from context the executor will not have.
 - **`execute <plan>`**: dispatch an executor on one plan and review the result. Read
   [references/execute-and-reconcile.md](references/execute-and-reconcile.md) before the
-  first dispatch. It needs a host that can run a subagent in an isolated worktree. Without
-  one, say so and hand over the plan for manual execution.
+  first dispatch. Name the executor's model in the dispatch call every time, because an
+  omitted model usually means yours. It needs a host that can run a subagent in an isolated
+  worktree. Without one, say so and hand over the plan for manual execution.
 - **`reconcile`**: bring an existing plans directory up to date after some time has
   passed. Same reference. It is not a step after every execution.
 - **`--issues`**: also publish each plan as a GitHub issue, only on this explicit flag.

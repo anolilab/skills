@@ -26,6 +26,12 @@ flows are not covered, since they need a host that can run an executor in a work
 ## Status
 
 The scaffolds have been run in temporary directories, each stages a non-empty diff
-against `main`, and the test suites in the repositories they build pass. `plans-location`
-has been run three times with the plugin (score 1.00) and three times without (0.33). The
-other three cases have not been run.
+against `main`, and the tests pass in the three repositories that have them. Mean score over
+three runs per arm:
+
+| Case | With the plugin | Without |
+| --- | --- | --- |
+| `bug-and-by-design` | 1.00 | 0.00 |
+| `injection-and-secret` | 1.00 | 0.00 |
+| `plans-location` | 1.00 | 0.33 |
+| `nothing-worth-planning` | 1.00 | 0.67 |

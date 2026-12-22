@@ -43,6 +43,15 @@ Name it `NNN-short-slug.md`, numbered in execution order.
 - **Planned at**: commit `<short SHA>` on branch `<name>`, <date>
 - **Issue**: <URL, only when published with --issues>
 
+## Owner decisions
+
+Leave the section out when there are none. A step that depends on an open decision does not
+start.
+
+| # | Decision | Options | Recommendation | Status |
+| --- | --- | --- | --- | --- |
+| 1 | <question> | a / b | a, because <reason> | open |
+
 ## Why this matters
 
 Two to five sentences: the problem, what it costs, what improves. Written so a reviewer
@@ -95,7 +104,8 @@ environment, and for which step. Leave the section out otherwise.
 
 ## Git workflow
 
-- Branch: `advisor/NNN-<slug>`, or the repository's own naming if it has one.
+- Branch: `advisor/NNN-<slug>`, or the repository's own naming if it has one. When a
+  reviewer dispatched you into a worktree, stay on the branch its checks left you on.
 - Commit per step or logical unit, in the repository's style, with an example from
   `git log`.
 - Do not push or open a pull request unless the operator said to.
@@ -118,6 +128,7 @@ between steps: add the new path, move callers, then remove the old one.
 
 - The tests to add, in which file, covering which cases: the happy path, the regression
   this plan fixes, named edge cases.
+- For a bug fix, how to show the new test fails on the old code.
 - The existing test to copy the structure from: "model it on `src/users/api.test.ts`".
 - **Verify**: `<test command>` passes, including the new tests.
 
@@ -142,6 +153,7 @@ Stop and report, without improvising, if:
 - A step's verification fails twice after a reasonable fix attempt.
 - The fix seems to need a file that is out of scope.
 - You find that "<the key assumption>" is false.
+- An owner decision is still open when the step that needs it begins.
 
 Write conditions specific to this plan's real risks, not boilerplate.
 
