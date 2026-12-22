@@ -19,6 +19,6 @@
         "permissions":
             "security-events": "write"
             "contents": "read"
-        "uses": "anolilab/workflows/.github/workflows/zizmor.yml@9037c2643e28b71d6f625f73686676a9c39761c2" # v23.0.2
+        "uses": "anolilab/workflows/.github/workflows/zizmor.yml@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
         "with":
             "min_severity": "medium"
