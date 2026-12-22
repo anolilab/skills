@@ -52,10 +52,15 @@ STOP = set(
 )
 
 INTERPRETERS = {"bash", "sh", "zsh", "python", "python3", "node", "bun", "deno", "ruby", "npx", "tsx", "uv", "env"}
-# Commands that run the command given to them, so the script is one of their arguments.
-WRAPPERS = {"exec", "command", "nohup", "nice", "time", "timeout", "sudo"}
+SHELLS = {"bash", "sh", "zsh"}
+# These run the command given to them, so a script after them needs its execute bit.
+WRAPPERS = {"env", "exec", "command", "nohup", "nice", "time", "timeout", "sudo"}
+WRAPPER_ARGUMENT = re.compile(r"-|\d+(\.\d+)?[smhd]?$|[A-Za-z_]\w*=")
 SHELL_KEYWORDS = {"if", "then", "elif", "else", "while", "until", "do", "!", "{"}
+SHELL_OPERATORS = "();<>|&\n"
 SCRIPT_WORD = re.compile(r"\.(sh|py|js|mjs|cjs|ts|rb)$|^(~|\.{1,2})?/")
+HEREDOC = re.compile(r"(?<!<)<<-?[ \t]*(['\"]?)(\w+)\1([^\n]*)\n(?:.*?\n)??[ \t]*\2(?=\n|$)", re.S)
+QUOTED_OR_COMMENT = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?<![^\s;&|()])#[^\n]*""", re.S)
 
 findings: list[tuple[str, str, str]] = []
 PROJECT = Path(".")
@@ -111,41 +116,97 @@ def load_json(path: Path):
         return None
 
 
-def commands_run(command: str) -> list[tuple[str, bool]]:
-    """Script-like words a hook command runs, each with whether it runs directly.
-
-    A path that is only an argument, a pattern, a redirect target, or quoted text is
-    not run, so an inline hook such as `echo 'use /review'` yields nothing.
-    """
-    lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=True)
+def shell_words(command: str) -> list[str]:
+    """Split a command into words and operators, without comments and heredoc bodies."""
+    command = HEREDOC.sub(r"\3", command)
+    command = QUOTED_OR_COMMENT.sub(lambda m: "" if m[0].startswith("#") else m[0], command)
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=SHELL_OPERATORS)
+    lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
     lexer.commenters = ""
     try:
-        words = list(lexer)
+        return list(lexer)
     except ValueError:
         return []
+
+
+def is_operator(word: str) -> bool:
+    return bool(word) and set(word) <= set(SHELL_OPERATORS)
+
+
+def in_directory(cwd: str, path: str) -> str:
+    return path if not cwd or path.startswith(("/", "~", "$")) else f"{cwd}/{path.removeprefix('./')}"
+
+
+def commands_run(command: str, cwd: str = "") -> list[tuple[str, bool]]:
+    """Script-like words a hook command runs, each with whether it runs directly.
+
+    A path that is only an argument, a pattern, a redirect target, or quoted text is
+    not run, so an inline hook such as `echo 'use /review'` yields nothing. Relative
+    paths after a `cd` are returned relative to that directory.
+    """
     found: list[tuple[str, bool]] = []
+    outer: list[str] = []  # working directories to return to when a subshell closes
     state, shell, previous = "command", False, ""
-    for word in words:
-        if word == ";" and previous in (";;", "in"):
+    words = shell_words(command)
+    skip_next = False
+    for index, word in enumerate(words):
+        following = words[index + 1] if index + 1 < len(words) else ""
+        if is_operator(word):
+            if state == "pattern":
+                state = "command" if ")" in word else state
+                continue
+            if ("<" in word or ">" in word) and "(" not in word:
+                skip_next = True
+                continue
+            outer += [cwd] * word.count("(")
+            for _ in range(min(word.count(")"), len(outer))):
+                cwd = outer.pop()
+            if ";;" in word:
+                state = "pattern"
+            else:
+                state = "argument" if word.endswith(")") else "command"
             continue
-        if set(word) <= set("();<>|&"):
-            state = "argument" if word == ";;" or "<" in word or ">" in word else "command"
-        elif state == "command":
-            name = os.path.basename(word)
-            if name in INTERPRETERS or name in WRAPPERS:
-                state, shell = "wrapped", name in ("bash", "sh", "zsh")
+        if skip_next:
+            skip_next = False
+            continue
+        if word.isdigit() and is_operator(following) and following[0] in "<>":
+            continue
+
+        if state == "wrapper" and not WRAPPER_ARGUMENT.match(word):
+            state = "command"
+        name = os.path.basename(word)
+        if state == "command":
+            if name in WRAPPERS:
+                state = "wrapper"
+            elif name in INTERPRETERS:
+                state, shell = "interpreter", name in SHELLS
+            elif word == "case":
+                state = "case"
+            elif word in ("cd", "pushd", "popd"):
+                state, cwd = "cd", in_directory(cwd, "$PREVIOUS_DIRECTORY") if word == "popd" else cwd
             elif word not in SHELL_KEYWORDS and not re.match(r"[A-Za-z_]\w*=", word):
                 if SCRIPT_WORD.search(word):
-                    found.append((word, True))
+                    found.append((in_directory(cwd, word), True))
                 state = "argument"
-        elif state == "wrapped":
-            if previous in ("-c", "-e", "-m"):
-                found += commands_run(word) if shell and previous == "-c" else []
+        elif state == "interpreter":
+            if shell and re.match(r"-[a-z]*c$", previous):
+                found += commands_run(word, cwd)
                 state = "argument"
-            elif SCRIPT_WORD.search(word) and os.path.basename(word) not in INTERPRETERS:
-                found.append((word, False))
+            elif previous in ("-c", "-e", "-m", "-p", "--eval"):
                 state = "argument"
+            elif name in INTERPRETERS:
+                shell = name in SHELLS
+            elif not word.startswith("-") and SCRIPT_WORD.search(word):
+                found.append((in_directory(cwd, word), False))
+                state = "argument"
+        elif state == "case" and word == "in":
+            state = "pattern"
+        elif state == "pattern" and word == "esac":
+            state = "argument"
+        elif state == "cd" and (word == "-" or not word.startswith("-")):
+            cwd = "$PREVIOUS_DIRECTORY" if word == "-" else in_directory(cwd, word)
+            state = "argument"
         previous = word
     return found
 
@@ -218,6 +279,8 @@ def check_hook_scripts(settings: dict, where: Path, base: Path) -> None:
                     try:
                         text = script.read_text(errors="ignore")
                     except OSError:
+                        continue
+                    if "\0" in text:  # a compiled executable, not script source
                         continue
                     codes = set(re.findall(r"\bexit\s+([0-9]+)\b", text))
                     if "2" in codes and event in ("Stop", "SubagentStop") and "stop_hook_active" not in text:

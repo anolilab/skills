@@ -2,7 +2,7 @@
 """Checks what check_setup.py says about hook commands.
 
 Each case writes one hook into a throwaway project and compares the scripts reported as
-missing or not executable with the expected ones.
+broken with the expected ones.
 """
 
 from __future__ import annotations
@@ -27,11 +27,27 @@ CASES = [
     ("git remote -v 2>/missing/log | grep -q team || true", []),
     ("python3 -c 'print(\"/missing/x.py\")'", []),
     ("echo 'unbalanced", []),
+    ("echo ok\n# note; /missing/old.sh\n./ok.sh", []),
+    ("echo in\n./ok.sh # don't run ./gone.sh", []),
+    ("cat <<'EOF'\n/review this first\nEOF\n./ok.sh", []),
+    ("timeout 10 grep -r x /missing/dir/", []),
+    ("echo '' /missing/x.sh", []),
+    ("echo $(pwd)/missing /missing/x.sh", []),
     # Scripts that exist and can run.
+    ("cd sub && ./inner.sh", []),
+    ('cd "$CLAUDE_PROJECT_DIR"/sub && bash inner.sh', []),
+    ("cd \"$(git rev-parse --show-toplevel)\" && ./unknown.sh", []),
+    ("cd - && ./unknown.sh", []),
+    ("(cd sub && ./inner.sh) && ./ok.sh", []),
+    ("timeout 10 bash ./plain.sh", []),
+    ("/usr/bin/env bash plain.sh", []),
     ("./ok.sh", []),
     ('"$CLAUDE_PROJECT_DIR"/ok.sh --flag /missing/arg', []),
     ("bash ./plain.sh", []),
     ("$UNKNOWN_DIR/gone.sh", []),
+    # Exit codes are read from script source, never from a compiled executable.
+    ("./tool", []),
+    ("./exits-one", ["exits-one"]),
     # Broken hooks.
     ("./gone.sh", ["./gone.sh"]),
     ("./plain.sh", ["./plain.sh"]),
@@ -41,7 +57,18 @@ CASES = [
     ("timeout 10 ./gone.sh", ["./gone.sh"]),
     ("MODE=fast ./gone.sh", ["./gone.sh"]),
     ("bash -c './gone.sh --flag'", ["./gone.sh"]),
-    ("cd /tmp && ./ok.sh; ./gone.sh | cat", ["./gone.sh"]),
+    ("env bash -c './gone.sh'", ["./gone.sh"]),
+    ("bash -lc './gone.sh'", ["./gone.sh"]),
+    ("bash 2>hook.log ./gone.sh", ["./gone.sh"]),
+    ("2>/dev/null ./gone.sh", ["./gone.sh"]),
+    ("timeout 10 ./plain.sh", ["./plain.sh"]),
+    ("exec ./plain.sh", ["./plain.sh"]),
+    ("echo ok # note\n./gone.sh", ["./gone.sh"]),
+    ("echo in\n./gone.sh", ["./gone.sh"]),
+    ("case x in\n  /a) ./gone.sh;;\nesac\n./plain.sh", ["./gone.sh", "./plain.sh"]),
+    ("cd sub && ./gone.sh", ["sub/gone.sh"]),
+    ("(cd sub && ./inner.sh); ./inner.sh", ["./inner.sh"]),
+    ("./ok.sh && ./gone.sh | cat", ["./gone.sh"]),
     ("if true; then ./gone.sh; fi", ["./gone.sh"]),
     ("./gone.sh; ./also-gone.sh", ["./gone.sh", "./also-gone.sh"]),
 ]
@@ -53,6 +80,13 @@ def reported(command: str) -> list[str]:
         for name, mode in (("ok.sh", 0o755), ("plain.sh", 0o644)):
             (project / name).write_text("exit 0\n")
             (project / name).chmod(mode)
+        (project / "sub").mkdir()
+        (project / "sub/inner.sh").write_text("exit 0\n")
+        (project / "sub/inner.sh").chmod(0o755)
+        (project / "tool").write_bytes(b"\x7fELF\0 usage: exit 1\0")
+        (project / "tool").chmod(0o755)
+        (project / "exits-one").write_text("#!/bin/sh\nexit 1\n")
+        (project / "exits-one").chmod(0o755)
         (project / ".claude").mkdir()
         hooks = {"SessionStart": [{"hooks": [{"type": "command", "command": command}]}]}
         (project / ".claude/settings.json").write_text(json.dumps({"hooks": hooks}))
@@ -62,7 +96,7 @@ def reported(command: str) -> list[str]:
         )
         if run.stderr:
             return [run.stderr.strip()]
-        return re.findall(r"hooks\.SessionStart: runs `([^`]+)`", run.stdout)
+        return re.findall(r"hooks\.SessionStart: (?:runs )?`([^`]+)`", run.stdout)
 
 
 def main() -> int:
