@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "improve",
+  "displayName": "Improve",
+  "description": "Surveys a codebase as a read-only advisor and writes prioritized, self-contained plans a cheaper agent can execute, then reviews what the executor produced. Edits no source itself.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Anolilab",
+    "url": "https://github.com/anolilab"
+  },
+  "homepage": "https://github.com/anolilab/skills/tree/main/improve",
+  "repository": "https://github.com/anolilab/skills",
+  "license": "MIT",
+  "keywords": ["audit", "planning", "handoff", "roadmap", "code-review"],
+  "skills": "./skills/"
+}
