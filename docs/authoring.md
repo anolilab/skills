@@ -29,6 +29,7 @@ themselves are in [AGENTS.md](../AGENTS.md).
    python3 scripts/validate-package.py
    claude plugin validate . --strict
    bash scripts/test-auto-deslop.sh   # only when a hook changed
+   python3 scripts/test-check-setup.py   # only when check_setup.py changed
    npx skills add . --list            # read the description line as an agent would
    ```
 

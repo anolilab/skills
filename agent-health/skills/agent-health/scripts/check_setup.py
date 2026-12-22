@@ -25,6 +25,7 @@ import itertools
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,10 @@ STOP = set(
 )
 
 INTERPRETERS = {"bash", "sh", "zsh", "python", "python3", "node", "bun", "deno", "ruby", "npx", "tsx", "uv", "env"}
+# Commands that run the command given to them, so the script is one of their arguments.
+WRAPPERS = {"exec", "command", "nohup", "nice", "time", "timeout", "sudo"}
+SHELL_KEYWORDS = {"if", "then", "elif", "else", "while", "until", "do", "!", "{"}
+SCRIPT_WORD = re.compile(r"\.(sh|py|js|mjs|cjs|ts|rb)$|^(~|\.{1,2})?/")
 
 findings: list[tuple[str, str, str]] = []
 PROJECT = Path(".")
@@ -106,6 +111,54 @@ def load_json(path: Path):
         return None
 
 
+def commands_run(command: str) -> list[tuple[str, bool]]:
+    """Script-like words a hook command runs, each with whether it runs directly.
+
+    A path that is only an argument, a pattern, a redirect target, or quoted text is
+    not run, so an inline hook such as `echo 'use /review'` yields nothing.
+    """
+    lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        words = list(lexer)
+    except ValueError:
+        return []
+    found: list[tuple[str, bool]] = []
+    state, shell, previous = "command", False, ""
+    for word in words:
+        if word == ";" and previous in (";;", "in"):
+            continue
+        if set(word) <= set("();<>|&"):
+            state = "argument" if word == ";;" or "<" in word or ">" in word else "command"
+        elif state == "command":
+            name = os.path.basename(word)
+            if name in INTERPRETERS or name in WRAPPERS:
+                state, shell = "wrapped", name in ("bash", "sh", "zsh")
+            elif word not in SHELL_KEYWORDS and not re.match(r"[A-Za-z_]\w*=", word):
+                if SCRIPT_WORD.search(word):
+                    found.append((word, True))
+                state = "argument"
+        elif state == "wrapped":
+            if previous in ("-c", "-e", "-m"):
+                found += commands_run(word) if shell and previous == "-c" else []
+                state = "argument"
+            elif SCRIPT_WORD.search(word) and os.path.basename(word) not in INTERPRETERS:
+                found.append((word, False))
+                state = "argument"
+        previous = word
+    return found
+
+
+def resolve(written: str, base: Path) -> Path | None:
+    """The file a word in a hook command names, or None when a variable is unknown."""
+    token = re.sub(r"\$\{?CLAUDE_PROJECT_DIR\}?", str(PROJECT), written)
+    token = os.path.expandvars(os.path.expanduser(token))
+    if "$" in token:
+        return None
+    return Path(token) if os.path.isabs(token) else base / token
+
+
 def check_hooks(settings: dict, where: Path, base: Path) -> None:
     hooks = settings.get("hooks") if isinstance(settings, dict) else None
     if not isinstance(hooks, dict):
@@ -114,23 +167,15 @@ def check_hooks(settings: dict, where: Path, base: Path) -> None:
         for group in groups if isinstance(groups, list) else []:
             for hook in (group.get("hooks") or []) if isinstance(group, dict) else []:
                 cmd = hook.get("command", "") if isinstance(hook, dict) else ""
-                words = cmd.split()
-                for i, written in enumerate(words):
-                    written = written.replace('"', "").replace("'", "")
-                    if os.path.basename(written) in INTERPRETERS:
+                for written, direct in dict.fromkeys(commands_run(cmd)):
+                    target = resolve(written, base)
+                    if target is None:
                         continue
-                    token = re.sub(r"\$\{?CLAUDE_PROJECT_DIR\}?", str(PROJECT), written)
-                    token = os.path.expandvars(os.path.expanduser(token))
-                    if "$" in token or not re.search(r"\.(sh|py|js|mjs|cjs|ts|rb)$|^(~|\.{1,2})?/", token):
-                        continue
-                    target = Path(token)
-                    target = target if target.is_absolute() else base / target
                     shown = redact(written)
                     if not target.exists():
                         add("critical", f"{where} hooks.{event}", f"runs `{shown}`, which does not exist")
-                    elif i == 0 and not os.access(target, os.X_OK):
+                    elif direct and not os.access(target, os.X_OK):
                         add("critical", f"{where} hooks.{event}", f"runs `{shown}` directly, but it is not executable")
-                    break
 
 
 settings_seen: list[Path] = []
@@ -151,20 +196,8 @@ INSTRUCTION_MAX_LINES = 200
 
 def script_targets(command: str, base: Path) -> list[Path]:
     """Script files that a hook command runs and that exist on disk."""
-    found: list[Path] = []
-    for written in command.split():
-        written = written.replace('"', "").replace("'", "")
-        if os.path.basename(written) in INTERPRETERS:
-            continue
-        token = re.sub(r"\$\{?CLAUDE_PROJECT_DIR\}?", str(PROJECT), written)
-        token = os.path.expandvars(os.path.expanduser(token))
-        if "$" in token or not re.search(r"\.(sh|py|js|mjs|cjs|ts|rb)$", token):
-            continue
-        target = Path(token)
-        target = target if target.is_absolute() else base / target
-        if target.is_file():
-            found.append(target)
-    return found
+    targets = (resolve(written, base) for written, _ in commands_run(command))
+    return [target for target in targets if target is not None and target.is_file()]
 
 
 def check_hook_scripts(settings: dict, where: Path, base: Path) -> None:
