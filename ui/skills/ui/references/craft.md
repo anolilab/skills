@@ -242,10 +242,16 @@ system package), the library is the vocabulary:
   160ms, and the action runs on release.
 - Nothing enters from `scale(0)`. Start near 0.95 with opacity 0. A popover or menu grows
   from its trigger (`transform-origin`); a modal grows from the centre. Leave the way you
-  came in.
+  came in. A shape inside an `<svg>` rotates and scales around the corner of the whole
+  drawing unless it sets `transform-box: fill-box` with `transform-origin: center`;
+  `transform-origin: center` alone gives the middle of the drawing, not of the shape.
 - Motion that can fire repeatedly (toasts, toggles, list changes) uses transitions, not
   keyframes, so a second trigger continues from where the first one is. Never block input
   while something animates, and clean up listeners when the component unmounts.
+- An element on its way out is already gone for the user, but it still takes clicks and
+  Tab until it is removed. In a hand-written exit, set `inert` on it at the start, after
+  moving focus out (`inert` drops focus to the page), and clear it if the element comes
+  back mid-exit. With an animation library, check whether its version already does this.
 - No motion for keyboard-triggered actions or for anything used constantly.
 - Reduced motion means gentler, not none: replace slides and springs with a short fade
   and keep colour and opacity cues. Never show a state change by motion alone; leave a
@@ -256,10 +262,15 @@ system package), the library is the vocabulary:
   switch motion off with a global `animation-duration: 0.01ms`; when the reduced version
   is no animation, put the animation inside `@media (prefers-reduced-motion:
   no-preference)`, and keep colour transitions.
-- Under reduced motion, autoplaying video, animated images, and auto-advancing
-  carousels hold still on their first frame (a `poster`, or a static image) until the
-  user plays them. Anything that moves on its own for more than five seconds has a
-  visible pause control in every mode.
+- The media query reaches only CSS. Motion run from script (`element.animate()`, an
+  animation library, a canvas loop) ignores the setting until the code asks: check
+  `matchMedia("(prefers-reduced-motion: reduce)")`, or turn on the library's own option.
+  Motion for React does not follow the setting by default: wrap the app in
+  `<MotionConfig reducedMotion="user">`.
+- Under reduced motion, autoplaying video, animated images, Lottie files, canvas loops,
+  and auto-advancing carousels hold still on their first frame (a `poster`, or a static
+  image) until the user plays them. Anything that moves on its own for more than five
+  seconds has a visible pause control in every mode.
 - Prefer CSS transitions or the Web Animations API for fixed animations; main-thread
   animation stutters while the page is busy. Work inside the animation library the
   repo already uses; do not migrate or mix libraries.
@@ -270,6 +281,16 @@ system package), the library is the vocabulary:
   scroll event handlers. Wrap them in `@supports (animation-timeline: view())`: without
   it the first keyframe applies for good and revealed content stays hidden. Pause looping animations off-screen with an
   `IntersectionObserver`, and give every `requestAnimationFrame` loop a stop condition.
+  Work out its progress from the callback's timestamp: a fixed step per frame runs twice
+  as fast on a 120Hz screen. A loop that adds up time steps caps each one (about 50ms),
+  since the first frame after a hidden tab carries the whole gap.
+- Text that animates in pieces, or a number that counts or rolls, keeps one readable copy:
+  the full text visually hidden, and the moving pieces in an `aria-hidden` wrapper.
+  Otherwise the accessible name turns into loose letters ("H i"). An `aria-label` on the
+  `p` or `span` is not a substitute: ARIA does not support naming those roles, so screen
+  readers may ignore it even where the browser's accessibility tree shows it. Split by
+  word: a letter in its own box loses its kerning, and joined scripts such as Arabic fall
+  apart. A live region gets the final value only, never the steps.
 - Blur stays small (8px or less), short, and off large surfaces; never animate
   `backdrop-filter` across a whole screen. Set `will-change` only while an animation
   runs.

@@ -146,7 +146,24 @@ Screenshots prove layout, nothing else. For the rest, in the same browser-use ta
 - **Motion:** slow every animation down with
   `cdp("Animation.setPlaybackRate", playbackRate=0.2)` and take screenshots during the
   transition. Look for two states overlapping, a wrong origin, or properties out of
-  step. Set the rate back to 1.
+  step. Set the rate back to 1. The rate slows CSS, the Web Animations API, and loops that
+  use the `requestAnimationFrame` timestamp. Script that reads `performance.now()` or
+  `Date.now()`, as many animation libraries do, stays at full speed and can look out of
+  step when it is not: lengthen its duration in the code for the check, then confirm in
+  the diff that the original value is back, or name the animation as `untested`.
+  To see one exact moment of a CSS or Web Animations transition, start it, hold it there
+  with `js("document.getAnimations().forEach(a => { a.pause(); a.currentTime = 120 })")`
+  (milliseconds, delays included), take the screenshot, and reload.
+- **Interrupted motion:** reverse the change halfway (close it while it opens), then
+  trigger it several times quickly. It must carry on from where it is, end in the state
+  asked for last, and leave no stuck copy of the element in the DOM.
+- **Reduced motion:** reload under `cdp("Emulation.setEmulatedMedia",
+  features=[{"name": "prefers-reduced-motion", "value": "reduce"}])` and repeat the
+  interaction. Each call replaces the whole feature list, so put the colour scheme in the
+  same call when testing both. Nothing slides, scales, or loops (a short fade or a loading
+  indicator is fine), everything the motion revealed is visible, and the state change
+  still shows. Two screenshots a second apart on an idle page must match. Reset with
+  `features=[]`.
 - **Gestures:** perform the drag or swipe with pointer events, then swipe across the
   control along the page's scroll axis and confirm the page scrolls and the control
   does not. Cancel one drag midway (`pointercancel`) and confirm the next drag works.
