@@ -22,7 +22,7 @@ jobs:
             contents: "read"
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab" # v2.24.0
+              uses: "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
               with:
                   egress-policy: "audit"
 
@@ -32,6 +32,6 @@ jobs:
                   persist-credentials: false
 
             - name: "jactionlint"
-              uses: "jdx/jactionlint@a802612e0846e690cda57bfdd3113b53cf4683a2" # v2.7.2
+              uses: "jdx/jactionlint@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5" # v3.1.0
               with:
                   profile: "correctness"

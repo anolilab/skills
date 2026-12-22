@@ -16,7 +16,7 @@
             "id-token": "write"
             "actions": "read"
             "contents": "read"
-        "uses": "anolilab/workflows/.github/workflows/scorecards.yml@9037c2643e28b71d6f625f73686676a9c39761c2" # v23.0.2
+        "uses": "anolilab/workflows/.github/workflows/scorecards.yml@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
         "with":
             "branch": "main"
             "publish_results": true

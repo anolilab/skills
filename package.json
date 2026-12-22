@@ -4,24 +4,24 @@
   "description": "Release tooling for the plugins in this repository. Nothing here is published to npm.",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": ">=24.10.0"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "release": "multi-semantic-release"
   },
   "devDependencies": {
-    "@anolilab/multi-semantic-release": "4.6.6",
-    "@semantic-release/changelog": "7.0.0",
-    "@semantic-release/commit-analyzer": "13.0.1",
-    "@semantic-release/exec": "7.1.0",
-    "@semantic-release/git": "11.0.1",
-    "@semantic-release/github": "12.0.11",
-    "@semantic-release/release-notes-generator": "14.1.1",
+    "@anolilab/multi-semantic-release": "4.6.7",
+    "@semantic-release/changelog": "8.0.0",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/exec": "8.0.1",
+    "@semantic-release/git": "12.0.0",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/release-notes-generator": "15.0.1",
     "@visulima/yaml": "2.0.0",
-    "conventional-changelog-conventionalcommits": "9.3.1",
-    "semantic-release": "25.0.9"
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "semantic-release": "26.0.3"
   },
   "multi-release": {
     "ignorePrivate": false
