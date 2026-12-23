@@ -1,3 +1,9 @@
+## thermos [2.2.1](https://github.com/anolilab/skills/compare/thermos%402.2.0...thermos%402.2.1) (2026-12-23)
+
+### Bug Fixes
+
+* check that gh or glab is installed before a skill uses it ([#116](https://github.com/anolilab/skills/issues/116)) ([7971731](https://github.com/anolilab/skills/commit/7971731a4d0244f8bfcd74e2b30a3f5ab969c3e4))
+
 ## thermos [2.2.0](https://github.com/anolilab/skills/compare/thermos%402.1.1...thermos%402.2.0) (2026-12-23)
 
 ### Features
