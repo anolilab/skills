@@ -25,6 +25,9 @@ stack shows as a stack.
 
 ## Read each PR once
 
+Run `gh --version` first. If `gh` is not installed, say that the state cannot be read
+without it and stop. Do not install it, and do not answer from memory.
+
 Every read below answers a question the others cannot, so run all of them:
 
 ```bash

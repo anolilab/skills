@@ -17,6 +17,9 @@ title and description are the product here, so most of the work is deciding what
 
 ## Before you file
 
+Run `gh --version` first. If `gh` is not installed, stop before you rebase or push anything
+and tell the user that this skill needs it. Do not install it yourself.
+
 1. **Look for an existing PR.** `gh pr list --head <branch> --state all`. If one is open,
    do not create a second. Update its description if the user asked, or report its link.
    A closed or merged one is a fact to mention, not a reason to stop.
