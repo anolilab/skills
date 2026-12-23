@@ -40,6 +40,9 @@ Confirm the branch has a diff against its base and that the work is finished: no
 commits, no stubbed or `not implemented` code, no leftover TODO for the goal, and the
 repo's checks pass. If not, stop and ask whether to finish it or ship it as it is.
 
+Unless the user said `stop before pr`, run `gh --version` too, because steps 5 to 7 need `gh`.
+If it is not installed, do not install it: say so now and ask whether to run steps 1 to 4 only.
+
 If the branch already has an open PR whose head is your local `HEAD`, steps 1 to 5 are
 done: log them as skipped and resume at step 6. Commit nothing, because a new head
 restarts every review bot.

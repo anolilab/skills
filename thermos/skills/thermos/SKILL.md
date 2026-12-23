@@ -27,8 +27,9 @@ Pick the base, in this order:
 1. **A base the user named** wins over everything else. Still run the PR lookup of step 2,
    because the brief and step 7 need its result, but leave out its target and its fetch.
 2. **The PR's target**, when the current branch has an open PR. A GitLab merge request counts
-   as a PR everywhere in this skill. Run the GitHub command, and the GitLab one when it
-   finds no open PR:
+   as a PR everywhere in this skill. Run `gh --version` and `glab --version` first, and use
+   only a tool that prints its version. Run the GitHub command, and the GitLab one when `gh`
+   is not installed or finds no open PR:
 
    ```bash
    gh pr view --json state,baseRefName,url,title,body
@@ -43,8 +44,11 @@ Pick the base, in this order:
    `refs/heads/<source branch>` with another name that is not the default branch, run
    `glab mr view <source branch> -F json`.
 
-   When no command returns an open PR, or its tool is missing or not logged in, skip step 7
-   and, unless the user named a base, go on to step 3.
+   When no command returns an open PR, or its tool is not installed or not logged in, skip
+   step 7 and, unless the user named a base, go on to step 3. If the tool for the host in
+   `git remote -v` was the one that could not run, the closing lines of the report name it
+   and say that an open PR, and a target other than the base used, would have gone unseen.
+   Do not install a tool yourself.
 
    The target repository is the one in the PR URL (`https://<host>/<owner>/<repo>/pull/<n>`
    in `url`, `https://<host>/<group>/<project>/-/merge_requests/<n>` in `web_url`), not
@@ -308,5 +312,6 @@ suggestions in a separate section so they are not read as required work. Keep at
 how many you dropped.
 
 End with two short lines: what was reviewed (base, merge base, file count, any file the
-reviewers could not read), and what was dropped or kept as plausible in step 6. Skip
+reviewers could not read, a tool that could not run in step 1), and what was dropped or kept
+as plausible in step 6. Skip
 anything the reader can get from the findings above.

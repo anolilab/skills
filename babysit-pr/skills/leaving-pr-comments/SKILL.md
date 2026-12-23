@@ -60,6 +60,11 @@ Quote the smallest excerpt of a log that makes the point.
 
 ## Posting
 
+Run `gh --version` before the first `gh` command. If `gh` is not installed, do not install
+it: give the user the text and say that it was not posted. If you do not know the login from
+the user, leave `<login>` in the callout as it is and say that it has to be filled in. Never
+guess it from a git name or email.
+
 Write the body to a file and pass the file, so backticks, `$`, and quotes survive:
 
 ```bash
