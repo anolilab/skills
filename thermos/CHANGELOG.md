@@ -1,3 +1,9 @@
+## thermos [2.2.0](https://github.com/anolilab/skills/compare/thermos%402.1.1...thermos%402.2.0) (2026-12-23)
+
+### Features
+
+* **thermos:** review GitLab merge requests against their target branch ([#115](https://github.com/anolilab/skills/issues/115)) ([2ea95ea](https://github.com/anolilab/skills/commit/2ea95eaa0e545a26652344f5ac71a1759cb50a4a))
+
 ## thermos [2.1.1](https://github.com/anolilab/skills/compare/thermos@2.1.0...thermos@2.1.1) (2026-12-21)
 
 ### Performance Improvements
