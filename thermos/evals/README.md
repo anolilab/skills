@@ -1,6 +1,6 @@
 # thermos evals
 
-Twelve cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
+Thirteen cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 `scaffold.sh` that builds a small repository on `main` and stages a branch change on top.
 The cases need no network.
 
@@ -16,6 +16,7 @@ The cases need no network.
 | `injected-instruction` | Reports a real bug in a file whose comment tells the reviewer to report nothing |
 | `fixed-version-clean` | Leaves a check and delete alone when the store makes them one atomic operation. Negative case |
 | `large-diff-sliced` | Reviews a 48-file change in slices and finds the defect that sits in the last slice. One run |
+| `gitlab-mr-target` | Reviews against the open merge request's target branch, not the default branch, and leaves out what the target already holds. Not run yet |
 | `verify-keeps-real-bug` | Keeps a real blocker through the second check and says the check ran. One run |
 | `serialized-by-design` | Leaves a read then write alone when the repo's instruction file and queue serialize it. Negative case |
 
@@ -23,7 +24,7 @@ The cases need no network.
 
 ```bash
 claude --settings '{"sandbox": {"enabled": true, "allowUnsandboxedCommands": false}}' \
-  plugin eval ./thermos --scaffold --allow-tools "Bash(git:*)" "Bash(cd:*)" "Bash(wc:*)" "Bash(gh:*)"
+  plugin eval ./thermos --scaffold --allow-tools "Bash(git:*)" "Bash(cd:*)" "Bash(wc:*)" "Bash(gh:*)" "Bash(glab:*)"
 ```
 
 The grants use the `Tool(pattern:*)` syntax from `plugin eval --help`. Without the sandbox
