@@ -19,8 +19,8 @@ or, in Claude Code:
 ## Using it
 
 **"thermos"**, **"deep review"**, or **"review before merge"**
-Reviews the current branch against its base: the base you name, else the open PR's target,
-else the remote's default branch.
+Reviews the current branch against its base: the base you name, else the target of the open PR or
+GitLab merge request, else the remote's default branch.
 
 **"thermos bugs"** or **"thermos quality"**
 Runs one pass only.
@@ -30,10 +30,11 @@ Adds a second check of the blockers: one more reviewer reads each `blocker` and 
 finding against the code and can drop or lower it, but never add one. It costs one more
 Opus run and it can remove a correct finding, so it is off unless you ask.
 
-**For a PR**, check it out first:
+**For a PR or a GitLab merge request**, check it out first:
 
 ```bash
-gh pr checkout 42
+gh pr checkout 42     # GitHub
+glab mr checkout 42   # GitLab
 ```
 
 Then ask for thermos. Once both reviews are in, it also reads the PR's review comments and

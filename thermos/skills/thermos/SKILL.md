@@ -1,6 +1,6 @@
 ---
 name: thermos
-description: Runs a thermo-nuclear review of a branch's diff. Two Opus reviewers run in parallel, one for bugs, breakage, security, devex and feature-gate leaks, one for maintainability and code-judo, then their findings are checked and merged into one report. Use for thermos, thermo nuclear, thermonuclear, deep review, double review, or review before merge. Pass bugs or quality to run one pass only, or verify to add a second check of the blockers. For a PR, check it out first with gh pr checkout. Not for fixing findings, and not for a single question about a line of code.
+description: Runs a thermo-nuclear review of a branch's diff. Two Opus reviewers run in parallel, one for bugs, breakage, security, devex and feature-gate leaks, one for maintainability and code-judo, then their findings are checked and merged into one report. Use for thermos, thermo nuclear, thermonuclear, deep review, double review, or review before merge. Pass bugs or quality to run one pass only, or verify to add a second check of the blockers. For a PR or GitLab MR, check it out first with gh pr checkout or glab mr checkout. Not for fixing findings, and not for a single question about a line of code.
 ---
 
 # Thermos
@@ -25,14 +25,29 @@ starting directory are missed.
 Pick the base, in this order:
 
 1. **A base the user named** wins over everything else.
-2. **The PR's target**, when the current branch has an open PR. Run
-   `gh pr view --json baseRefName,url`. If `gh` is missing, not logged in, or there is no open
-   PR, it prints an error or nothing: go on to step 3 and skip step 7. The target repository is the one in
-   the PR URL (`https://github.com/<owner>/<repo>/pull/<n>`), not `origin`, which can be a
-   fork. Fetch the base from there, and stop and report if the fetch fails:
+2. **The PR's target**, when the current branch has an open PR. A GitLab merge request counts
+   as a PR everywhere in this skill. Run the GitHub command, and the GitLab one when it
+   finds no open PR:
 
    ```bash
-   git fetch --quiet https://github.com/<owner>/<repo>.git <baseRefName>
+   gh pr view --json state,baseRefName,url
+   glab mr view -F json
+   ```
+
+   Both also return a merged or closed PR, so use the result only when `state` is `OPEN`
+   (`gh`) or `opened` (`glab`). The target branch is `baseRefName` or `target_branch`. When
+   neither command returns an open PR, or its tool is missing or not logged in, go on to
+   step 3 and skip step 7.
+
+   The target repository is the one in the PR URL (`https://<host>/<owner>/<repo>/pull/<n>`
+   in `url`, `https://<host>/<group>/<project>/-/merge_requests/<n>` in `web_url`), not
+   `origin`, which can be a fork. Find the remote whose URL names that repository with
+   `git remote -v` and fetch the base from it, because an `https` URL fails on a private
+   repository that is set up for SSH. Use `https://<host>/<path>.git` in place of the
+   remote only when no remote matches. Stop and report if the fetch fails:
+
+   ```bash
+   git fetch --quiet <remote> <target branch>
    ```
 
    The fetched tip is `FETCH_HEAD`, and it is the base.
@@ -131,7 +146,7 @@ Each reviewer gets a brief containing only:
   counts from step 2. Untracked files are not in the diff, so the reviewer must read each one
   in full;
 - `REVIEW.md` from the repository root, pasted under `Project review rules`, when that file
-  exists. The rules sharpen the rubric; they do not replace it. After `gh pr checkout` the
+  exists. The rules sharpen the rubric; they do not replace it. After checking out a PR the
   working tree holds the author's version, so when the change touches a rule file (this one,
   an `AGENTS.md`, a `CLAUDE.md`), paste the version at `<mb>` (`git show <mb>:<path>`) and
   review the new text as code;
@@ -251,7 +266,14 @@ also remove a correct finding, which is why it is off unless asked for.
 ## 7. Check the PR discussion
 
 Only after both reviews are in: if the branch has an open PR, read its review comments
-and bot findings with `gh`. Validate each one against the code the same way. Add the
+and bot findings, with `gh` on GitHub. On GitLab, take `target_project_id` and `iid` from the
+`glab mr view` output and skip the notes with `"system": true`, which only log activity:
+
+```bash
+glab api --method GET --paginate "projects/<target_project_id>/merge_requests/<iid>/discussions?per_page=100"
+```
+
+Validate each one against the code the same way. Add the
 valid ones that the reviewers missed, and mark them as coming from the PR. When a valid
 one names a defect shape, search the diff for the same shape and list the other sites on
 the entry; automated review tends to report one site per round.
