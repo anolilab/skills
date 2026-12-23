@@ -24,27 +24,35 @@ starting directory are missed.
 
 Pick the base, in this order:
 
-1. **A base the user named** wins over everything else.
+1. **A base the user named** wins over everything else. Still run the PR lookup of step 2,
+   because the brief and step 7 need its result, but leave out its target and its fetch.
 2. **The PR's target**, when the current branch has an open PR. A GitLab merge request counts
    as a PR everywhere in this skill. Run the GitHub command, and the GitLab one when it
    finds no open PR:
 
    ```bash
-   gh pr view --json state,baseRefName,url
+   gh pr view --json state,baseRefName,url,title,body
    glab mr view -F json
    ```
 
    Both also return a merged or closed PR, so use the result only when `state` is `OPEN`
-   (`gh`) or `opened` (`glab`). The target branch is `baseRefName` or `target_branch`. When
-   neither command returns an open PR, or its tool is missing or not logged in, go on to
-   step 3 and skip step 7.
+   (`gh`) or `opened` (`glab`). The target branch is `baseRefName` or `target_branch`.
+
+   `glab` searches by the local branch name, which can differ from the source branch. When it
+   finds no open merge request, run `git config branch.<local branch>.merge`. If that prints
+   `refs/heads/<source branch>` with another name that is not the default branch, run
+   `glab mr view <source branch> -F json`.
+
+   When no command returns an open PR, or its tool is missing or not logged in, skip step 7
+   and, unless the user named a base, go on to step 3.
 
    The target repository is the one in the PR URL (`https://<host>/<owner>/<repo>/pull/<n>`
    in `url`, `https://<host>/<group>/<project>/-/merge_requests/<n>` in `web_url`), not
-   `origin`, which can be a fork. Find the remote whose URL names that repository with
-   `git remote -v` and fetch the base from it, because an `https` URL fails on a private
-   repository that is set up for SSH. Use `https://<host>/<path>.git` in place of the
-   remote only when no remote matches. Stop and report if the fetch fails:
+   `origin`, which can be a fork. Find the remote whose `(fetch)` URL in `git remote -v`
+   names that repository and fetch the base from it, because an `https` URL fails on a
+   private repository that is set up for SSH. A matching `(push)` URL does not count, since
+   `git fetch` never uses it. Use `https://<host>/<path>.git` in place of the remote only
+   when no fetch URL matches. Stop and report if the fetch fails:
 
    ```bash
    git fetch --quiet <remote> <target branch>
