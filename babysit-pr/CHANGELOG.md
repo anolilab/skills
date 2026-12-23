@@ -1,3 +1,9 @@
+## babysit-pr [0.3.3](https://github.com/anolilab/skills/compare/babysit-pr%400.3.2...babysit-pr%400.3.3) (2026-12-23)
+
+### Bug Fixes
+
+* check that gh or glab is installed before a skill uses it ([#116](https://github.com/anolilab/skills/issues/116)) ([7971731](https://github.com/anolilab/skills/commit/7971731a4d0244f8bfcd74e2b30a3f5ab969c3e4))
+
 ## babysit-pr [0.3.2](https://github.com/anolilab/skills/compare/babysit-pr@0.3.1...babysit-pr@0.3.2) (2026-12-21)
 
 ### Performance Improvements
