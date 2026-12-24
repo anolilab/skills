@@ -59,6 +59,9 @@
             - "name": "Test the agent setup check"
               "run": "python3 scripts/test-check-setup.py"
 
+            - "name": "Test the style check"
+              "run": "python3 scripts/test-style-check.py"
+
             - "name": "Check eval scaffolds build a reviewable diff"
               "run": |
                   set -euo pipefail

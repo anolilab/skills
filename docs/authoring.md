@@ -30,6 +30,7 @@ themselves are in [AGENTS.md](../AGENTS.md).
    claude plugin validate . --strict
    bash scripts/test-auto-deslop.sh   # only when a hook changed
    python3 scripts/test-check-setup.py   # only when check_setup.py changed
+   python3 scripts/test-style-check.py   # only when style_check.py changed
    npx skills add . --list            # read the description line as an agent would
    ```
 

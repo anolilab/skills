@@ -43,6 +43,10 @@ class Finding:
     excerpt: str = ""
 
 
+# The start of a paragraph, heading or list item, where a reply to a chat sits. A wrapped line is not one:
+# the same words mid-sentence are ordinary prose.
+OPENER = r"(?m)(?<!\S\n)^[ \t]*(?:(?:[-*+]|#{1,6}) )?(?:\*\*)?"
+
 # Phrases that are almost never wanted in an article. Matched case-insensitively.
 STOCK = {
     "de": [
@@ -63,6 +67,9 @@ STOCK = {
         r"spielt eine (?:entscheidende|zentrale|wichtige) rolle",
         r"steht als zeugnis",
         r"die möglichkeiten sind (?:grenzenlos|endlos)",
+        # First person only: a text may well describe a product "as a language model".
+        r"\bals (?:KI(?:[- ](?:sprach)?(?:modell|assistent))?|sprachmodell) (?:kann|darf|habe|bin|möchte) ich\b",
+        OPENER + r"(?:das ist eine )?(?:tolle|super|großartige|ausgezeichnete|sehr gute) frage[!.]",
     ],
     "en": [
         r"in today'?s (?:fast-paced |digital |modern )?(?:world|age|landscape)",
@@ -78,7 +85,31 @@ STOCK = {
         r"plays? a (?:crucial|pivotal|vital) role",
         r"stands as a testament",
         r"the possibilities are endless",
+        # First person only: a text may well describe a product "as a language model".
+        r"\bas an? (?:AI(?: (?:language model|assistant))?|(?:large )?language model), I\b",
+        r"\bhere(?:'s|’s| is) a comprehensive (?:breakdown|overview|summary) of\b",
+        OPENER + r"(?:that(?:'s|’s| is) a )?(?:great|excellent|fantastic) question(?: to ask)?[!.:,]",
+        OPENER + r"(?:certainly|absolutely)!",
+        OPENER + r"you(?:'re|’re| are) absolutely right\b",
     ],
+}
+
+# An offer of more help. A person writes this in a letter or a post too, so it only warns.
+SIGN_OFF = {
+    "de": r"\b(?:lass|lasst) (?:es )?mich (?:gerne? )?wissen, (?:wenn|falls) (?:du|ihr) (?:noch )?(?:weitere )?fragen\b",
+    "en": r"\blet me know if you (?:have|need) (?:any )?(?:(?:more|further|other) )?(?:questions|help|details)\b",
+}
+
+# A condition or a reason takes the same shape as a reveal ("if it is not there, it is created").
+SUBORDINATE = {
+    "de": r"\b(?:wenn|falls|weil|obwohl|solange|sofern|da|ob)\b",
+    "en": r"\b(?:if|when|whenever|unless|because|while|whether|since|once|although|though)\b",
+}
+
+# The reveal split over two sentences. Plain explanations take this shape too, so it only warns.
+SPLIT_REVEAL = {
+    "de": r"\b(?:ist|sind) (?:nicht|kein\w*) [^.!?;:\n]{1,40}\. (?:es|das) ist (?:der|die|das|ein\w*)\b",
+    "en": r"(?:\b(?:is|are) not|\b(?:is|are)n['’]t|(?:'s|’s) not) [^.!?;:\n]{1,40}\. (?:it|that)(?:'s|’s| is) (?:the|an?)\b",
 }
 
 # Single words that are fine once and a tell in a cluster.
@@ -90,7 +121,7 @@ MARKER_WORDS = {
 # "It is not X, it is Y" and its relatives. Errors: the reveal; warnings: the softer forms.
 REVEAL = {
     "de": r"\b(?:ist|sind|war) (?:nicht|kein\w*) [^.!?;:]{1,40}, (?:es|das|dies|sie|er) (?:ist|sind|war)\b",
-    "en": r"(?:'s|’s|\bis|\bare|\bwas) not (?:just |only |about )?[^.!?;:]{1,40}[,;:] (?:it|this|that|they)(?:'s|’s| is| are| was)\b",
+    "en": r"(?:(?:'s|’s|\bis|\bare|\bwas) not|\b(?:is|are|was)n['’]t) (?:just |only |merely |about )?[^.!?;:]{1,40}[,;:] (?:it|this|that|they)(?:'s|’s| is| are| was)\b",
 }
 CONTRAST = {
     "de": r"\bnicht nur\b[^.!?]{1,80}\bsondern auch\b|\bweniger\b[^.!?]{1,40}\bals vielmehr\b",
@@ -261,7 +292,10 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
     lang = lang or detect_lang(path, raw)
     prose = prose_only(raw, path.suffix.lower())
     # Phrases named in quotes are mentioned, not used: "avoid 'delve'" is not slop.
-    unquoted = re.sub(r"\"[^\"]{0,120}\"|„[^“”„]{0,120}[“”]|“[^”“]{0,120}”", blank, prose)
+    # Phrase checks skip block quotations too: that is someone else's wording. They go first, so a stray quote
+    # mark inside one cannot pair with a mark in the author's text and hide what lies between.
+    own = re.sub(r"^[ \t]*>.*$", blank, prose, flags=re.M)
+    unquoted = re.sub(r"\"[^\"]{0,120}\"|„[^“”„]{0,120}[“”]|“[^”“]{0,120}”", blank, own)
     found: list[Finding] = []
 
     def add(pos: int, level: str, code: str, message: str, end: int | None = None) -> None:
@@ -289,8 +323,20 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
     for pattern in STOCK[lang]:
         for m in re.finditer(pattern, unquoted, flags=re.I):
             add(m.start(), "error", "stock-phrase", "stock phrase; say the concrete thing or cut it", m.end())
-    for m in re.finditer(REVEAL[lang], unquoted, flags=re.I):
+    def stated(pattern: str) -> list[re.Match[str]]:
+        """Matches of a reveal pattern whose sentence does not open a condition or a reason first."""
+        return [
+            m
+            for m in re.finditer(pattern, unquoted, flags=re.I)
+            if not re.search(SUBORDINATE[lang], re.split(r"[.!?]\s|\n\s*\n", unquoted[: m.start()])[-1] + " ", flags=re.I)
+        ]
+
+    for m in stated(REVEAL[lang]):
         add(m.start(), "error", "contrast-reveal", "\"it is not X, it is Y\"; state Y with its reason", m.end())
+    for m in stated(SPLIT_REVEAL[lang]):
+        add(m.start(), "warn", "split-reveal", "denial and reveal in two sentences; if nobody claimed the first, state the second", m.end())
+    for m in re.finditer(SIGN_OFF[lang], unquoted, flags=re.I):
+        add(m.start(), "warn", "sign-off", "offer of more help; keep it only where a reader can take it up", m.end())
     contrasts = list(re.finditer(CONTRAST[lang], unquoted, flags=re.I))
     if len(contrasts) >= 2:
         add(contrasts[0].start(), "warn", "contrast-cluster", f"{len(contrasts)} \"not only ... but\" constructions", contrasts[0].end())

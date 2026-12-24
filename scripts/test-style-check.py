@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Checks which habits style_check.py reports, and which prose it leaves alone."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "shared/scripts/style_check.py"
+
+# (language, text, findings it must report as (level, code)). An empty set means no finding at all.
+STOCK = {("error", "stock-phrase")}
+REVEAL = {("error", "contrast-reveal")}
+SPLIT = {("warn", "split-reveal")}
+SIGN_OFF = {("warn", "sign-off")}
+CASES = [
+    ("en", "Great question! Here is how it works.", STOCK),
+    ("en", "- **Great question!** Here is how it works.", STOCK),
+    ("en", "Certainly! The cache is rebuilt.", STOCK),
+    ("en", "You're absolutely right about the key.", STOCK),
+    ("en", "As an AI language model, I cannot verify this.", STOCK),
+    ("en", "As an AI, I cannot verify this.", STOCK),
+    ("en", "Here's a comprehensive breakdown of the flags.", STOCK),
+    ("en", "This isn't merely a rename, it's a new contract.", REVEAL),
+    ("en", "The cache is not the problem. It's the lock.", SPLIT),
+    ("en", "Let me know if you have further questions.", SIGN_OFF),
+    ("de", "Tolle Frage! So funktioniert es.", STOCK),
+    ("de", "Als KI kann ich das nicht prüfen.", STOCK),
+    ("de", "Lass mich wissen, wenn du Fragen hast.", SIGN_OFF),
+    ("de", "Der Cache ist nicht das Problem. Es ist die Sperre.", SPLIT),
+    ("en", "She called it a great question, then moved on.", set()),
+    ("en", "That is a\ngreat question, and nobody asked it.", set()),
+    ("en", "Certainly, the cache is rebuilt on start.", set()),
+    ("en", "We trained it as a language model on support tickets.", set()),
+    ("de", "Wir setzen es als KI-Modell im Support ein.", set()),
+    ("en", "Here is a quick overview of the three plans.", set()),
+    ("en", "If the file isn't there, it is created on first run.", set()),
+    ("en", "When the cache is not warm, it is rebuilt from disk.", set()),
+    ("de", "Wenn die Datei nicht da ist. Das ist der Normalfall.", set()),
+    ("en", "You can't skip this step. It's the law.", set()),
+    ("en", "> As an AI, I cannot say. I hope this helps!", set()),
+    ("en", '> She said "stop.\n\nIn conclusion, it works.\n\nThe "end" is near.', STOCK),
+    ("en", 'Avoid "I hope this helps" in a post.', set()),
+]
+
+
+def codes(folder: Path, lang: str, text: str) -> set[tuple[str, str]]:
+    path = folder / "case.md"
+    path.write_text(text + "\n", encoding="utf-8")
+    run = subprocess.run(
+        [sys.executable, str(SCRIPT), "--lang", lang, "--format", "json", "--languagetool", "", str(path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return {(finding["level"], finding["code"]) for finding in json.loads(run.stdout)[0]["findings"]}
+
+
+def main() -> int:
+    failed = 0
+    with tempfile.TemporaryDirectory() as folder:
+        for lang, text, expected in CASES:
+            got = codes(Path(folder), lang, text)
+            if got != expected:
+                failed += 1
+                print(f"{lang} {text!r}: expected {sorted(expected)}, got {sorted(got)}")
+    print(f"{len(CASES) - failed} of {len(CASES)} style check cases pass")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
