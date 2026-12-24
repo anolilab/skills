@@ -68,6 +68,10 @@ CASES = [
     ("en", "If needed, retry; separately, the cache is not a database, it is a queue.", REVEAL),
     ("en", "If the cache is not warm, it is rebuilt.", set()),
     ("en", "- The key is not\n- the value, it is the index.", set()),
+    ("en", "#\tGreat question! Here is how it works.", STOCK),
+    ("en", "- As an AI\n  language model, I cannot verify this.", STOCK),
+    ("en", "- Let me know if you have\n  further questions.", SIGN_OFF),
+    ("en", "If the name contains &amp; and it is not valid, it is rejected.", set()),
 ]
 
 

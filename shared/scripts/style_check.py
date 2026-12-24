@@ -45,7 +45,7 @@ class Finding:
 
 
 # A heading or list item. Each starts a Markdown block without needing a blank line before it.
-MARKER = re.compile(r"[ \t]*(?:#{1,6}|[-*+]|\d+[.)]) ")
+MARKER = re.compile(r"[ \t]*(?:#{1,6}|[-*+]|\d+[.)])[ \t]+")
 HEADING = re.compile(r"[ \t]*#{1,6}(?:[ \t]|$)")
 # A thematic break ("***", "- - -") ends whatever block came before it.
 BREAK = re.compile(r"[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$")
@@ -286,6 +286,11 @@ def unwrap(text: str, starts: list[int]) -> str:
     return "".join(" " if char == "\n" and i not in ends else char for i, char in enumerate(text))
 
 
+def loose(pattern: str) -> str:
+    """Let each space in a phrase pattern match a run: unwrapping an indented line leaves several."""
+    return re.sub(r"(\[[^\]]*\])| ", lambda m: m.group(1) or " +", pattern)
+
+
 def line_of(text: str, pos: int) -> int:
     return text.count("\n", 0, pos) + 1
 
@@ -368,7 +373,7 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
     flow = unwrap(unquoted, starts)
 
     for pattern in STOCK[lang]:
-        for m in re.finditer(pattern, flow, flags=re.I):
+        for m in re.finditer(loose(pattern), flow, flags=re.I):
             add(m.start(), "error", "stock-phrase", "stock phrase; say the concrete thing or cut it", m.end())
     for start in sorted(set(starts)):
         for pattern in REPLY[lang]:
@@ -380,11 +385,13 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
     def stated(pattern: str) -> list[re.Match[str]]:
         """Matches of a reveal pattern that no condition or reason governs."""
         kept = []
-        for m in re.finditer(pattern, flow, flags=re.I):
+        for m in re.finditer(loose(pattern), flow, flags=re.I):
             block = starts[bisect.bisect_right(starts, m.start()) - 1]
             marker = MARKER.match(flow, block)
             # A semicolon ends an independent clause, so a condition before it does not govern what follows.
-            sentence = re.split(r"[.!?;]\s", flow[marker.end() if marker else block : m.start()])[-1] + " "
+            # The semicolon that closes an HTML entity ends no clause.
+            before = re.sub(r"&#?\w+;", " ", flow[marker.end() if marker else block : m.start()])
+            sentence = re.split(r"[.!?;]\s", before)[-1] + " "
             clause = re.split(r"[,;:]\s", sentence)[-1]
             opens = rf"\W*(?:(?:and|but|so|even|only|und|aber|auch|nur)\s+)?{SUBORDINATE[lang]}"
             if not (re.match(opens, sentence, re.I) or re.match(opens, clause, re.I) or re.search(CONDITION[lang], clause, re.I)):
@@ -395,7 +402,7 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
         add(m.start(), "error", "contrast-reveal", "\"it is not X, it is Y\"; state Y with its reason", m.end())
     for m in stated(SPLIT_REVEAL[lang]):
         add(m.start(), "warn", "split-reveal", "denial and reveal in two sentences; if nobody claimed the first, state the second", m.end())
-    for m in re.finditer(SIGN_OFF[lang], flow, flags=re.I):
+    for m in re.finditer(loose(SIGN_OFF[lang]), flow, flags=re.I):
         add(m.start(), "warn", "sign-off", "offer of more help; keep it only where a reader can take it up", m.end())
     contrasts = list(re.finditer(CONTRAST[lang], unquoted, flags=re.I))
     if len(contrasts) >= 2:
