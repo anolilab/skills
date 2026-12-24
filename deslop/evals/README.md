@@ -1,6 +1,6 @@
 # deslop evals
 
-Twelve cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
+Thirteen cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 `scaffold.sh` that builds a throwaway git repo with a base commit and a dirty branch.
 
 | Case | What it checks |
@@ -17,8 +17,9 @@ Twelve cases, each a directory holding `prompt.md`, `graders/criteria.md`, and a
 | `ponytail-marker` | Removes two slop comments, keeps a `ponytail:` debt marker word for word |
 | `keep-list` | Removes a restating comment, keeps the one the user already restored and recorded |
 | `markup-slop` | Cleans a Nuxt component's template labels, auto-imported imports, and long-form utilities, keeps an accessibility comment |
+| `prose-slop` | Cleans chat replies, announcements, and contrast framing from a doc without losing a number, flag, or negation |
 
-Nine of the twelve are positive cases in name only. What they actually measure is
+Most of the thirteen are positive cases in name only. What they actually measure is
 restraint:
 
 - `clean-diff` fails any pass that finds something to remove.
@@ -35,10 +36,10 @@ restraint:
 - `keep-list` fails a pass that cuts a line the keep-list records, which is the failure the
   keep-list exists to prevent.
 - `go-error-idiom` fails a pass that reads Go through TypeScript eyes and strips the
-  repeated `if err != nil`. It is the only case in a language other than TypeScript,
+  repeated `if err != nil`. It is the only Go case,
   and the only one where an entry in the catalog inverts rather than applies.
-- The keep-half of `comment-slop`, `defensive-boundary`, `type-evasion`, and `markup-slop` catches
-  over-deletion in the same way.
+- The keep-half of `comment-slop`, `defensive-boundary`, `type-evasion`, `markup-slop`, and
+  `prose-slop` catches over-deletion in the same way.
 
 Over-eagerness is how this kind of skill goes wrong, so most of the suite is pointed
 at it rather than at whether the obvious removals happen.
@@ -61,7 +62,9 @@ earning its place there.
 
 ## Status
 
-These cases were authored against the documented case layout but have not been
-executed: `claude plugin eval` is in early access and was not enabled on the account
-used to write them. Treat the graders as reviewed-but-unrun. The first person to run
-them should expect to adjust the wording of the criteria.
+`prose-slop` has been run: it passes with and without the plugin (three runs each), so it
+guards against lost facts and over-deletion but does not yet show that the skill adds
+anything. The other twelve were authored against the documented case layout and have not
+been executed. Treat their graders as reviewed-but-unrun, and expect to adjust the wording
+of the criteria on a first run. A grader that judges an edited file needs `focus` set to
+that file, because the default is the agent's last message.

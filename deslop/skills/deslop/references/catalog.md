@@ -30,7 +30,7 @@ to it. This holds for every entry, not just the ones where it is obvious.
 5. Abstraction slop: single-use helpers, wrappers, speculative generality, naming
 6. Duplication and dead code: both paths kept, shims for unshipped code, orphans, hand-rolled copies of existing helpers
 7. Test slop: over-mocking, assertions on the mock, tautologies, bloated fixtures
-8. Prose slop: marketing voice, emoji headers, unrequested README and changelog edits
+8. Prose slop: marketing voice, contrast framing, announcements, chat replies, emoji headers, unrequested README and changelog edits
 9. Structural slop: misplaced files, unneeded configs and dependencies
 10. Markup and styling slop: template comments, conflicting utilities, raw colours, framework imports
 11. Language notes: TypeScript/JavaScript, Python, Go, Rust, Shell, SQL
@@ -540,6 +540,15 @@ Applies to README, docs, comments-as-docs, PR descriptions, and commit messages 
 - AI vocabulary in comments and docs: *delve*, *leverage*, *showcase*, *underscore*,
   *pivotal*, *tapestry*. Rewrite the sentence in plain words the file already uses. A
   style call: it needs corroboration, and it never applies to data.
+- Contrast framing: a claim set up by denying one that nobody made. "We didn't add a
+  retry loop. We added resilience." "The problem is not the parser. It's the lock."
+  Say the claim directly, keeping whatever either half states as fact and any reason the
+  text gives. Add no reason of your own. A style call: it needs corroboration.
+- Announcing a point in place of making it: "In this guide, we'll explore", "Before we
+  dive in", "It's worth noting that", "Here's the catch:", "The result?". Cut the
+  announcement and keep the claim. A style call: it needs corroboration.
+- A sign-off that offers more help ("Let me know if you have more questions"). Some
+  maintainers write this themselves, so it is a style call: it needs corroboration.
 - Emoji section headers, ✅/❌ tables, and celebratory summaries in technical docs that
   use none.
 - A README rewritten when the ask was a code change.
@@ -550,9 +559,10 @@ Applies to README, docs, comments-as-docs, PR descriptions, and commit messages 
 - Restating the diff as documentation: "This PR adds a new function that..."
 - Summary sections at the bottom of a doc that repeat the doc.
 - Chatbot leftovers: "as an AI language model", "as of my last update", "knowledge
-  cutoff", an apology for being unable to browse. Also the markup debris a paste
-  drags along, such as `contentReference`, `oaicite`, `turn0search`, and
-  `utm_source=` parameters on links.
+  cutoff", an apology for being unable to browse. So is a reply to a chat pasted into
+  a file: "Great question!", "Certainly!", "You're absolutely right". Also the markup
+  debris a paste drags along, such as `contentReference`, `oaicite`, `turn0search`,
+  and `utm_source=` parameters on links.
 - Unfilled placeholders the generator left behind: `// Your code here`, `TODO: fill
   in`, `<!-- describe this -->`, lorem ipsum, a `[link text](url)` never pointed
   anywhere.
@@ -565,6 +575,8 @@ whether the text is genuinely data (see the note at the top of this file).
 
 - Docs the project's own conventions require for this kind of change.
 - A changelog entry when the repo has a changelog policy.
+- A contrast that corrects something the reader is likely to assume: "This is not a
+  lock: a second writer still gets in." Cutting the "not" half loses the warning.
 - Plain description of externally visible behaviour, defaults, and failure modes.
 
 ---

@@ -49,7 +49,8 @@ The corollaries that decide most calls:
   them can be this file's own habit. Look for corroboration before cutting: a function
   carrying a narrating comment *and* a guard for an impossible case *and* a cast that
   hides the type has three independent witnesses against it. This threshold governs
-  the style calls, catalog entries 1 through 7 and 10. It does not govern what the catalog
+  the style calls: catalog entries 1 through 7 and 10, and whatever entry 8 marks as one.
+  It does not govern what the catalog
   marks as a defect rather than a style call, where nobody chose the thing and one
   sighting is enough.
 - **A clean diff comes back unchanged.** Finding nothing is a normal outcome on a
@@ -118,7 +119,7 @@ classify every added line against the catalog in
 | Abstraction slop | Single-use helpers, wrappers, config objects, premature interfaces |
 | Duplication and dead code | Both the old and new path kept, unused exports, orphan files |
 | Test slop | Mocked-out seams, assertions on the mock, tautological tests |
-| Prose slop | Marketing-voice docs, emoji headers, unrequested README and changelog edits |
+| Prose slop | Marketing voice, contrast framing, announcements, chat replies, unrequested doc edits |
 | Structural slop | Files, configs, or dependencies added outside the project's layout |
 | Markup and styling slop | Template section labels, conflicting utilities, raw colours over tokens |
 
@@ -173,6 +174,13 @@ requirement. A guard that was redundant *and* the only handling of a real edge c
 A three-item list that looked padded but whose three items were distinct. The catalog
 cannot see these, because they look exactly like the patterns it rejects. Losing one
 is a defect rather than a cleanup, so put it back and keep the rest of the removal.
+
+**Did a rewrite change a fact?** For each sentence of documentation or comment that you
+reworded or cut, check that its numbers and units, code spans, URLs, flag and identifier
+names, and limiting words such as "not", "never", "only" and "without" survived. A claim
+you removed whole is a removal to justify like any other, and a rewrite states nothing the
+original did not. No test catches "does not
+retry" becoming "retries".
 
 **Did I introduce my own uniformity?** Walk the finished diff against the output bans
 in step 3, and add the one they cannot state in advance: comment rate. Four comments
