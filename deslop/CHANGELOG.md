@@ -1,3 +1,13 @@
+## deslop [0.5.0](https://github.com/anolilab/skills/compare/deslop%400.4.1...deslop%400.5.0) (2026-12-24)
+
+### Features
+
+* **deslop:** catch chat-style prose and keep facts through rewrites ([2aac842](https://github.com/anolilab/skills/commit/2aac84243f0055cd25b42ce13b7eb2b4c340e00b))
+
+### Bug Fixes
+
+* **deslop:** keep facts through contrast rewrites and grade the edited doc ([15ccd3c](https://github.com/anolilab/skills/commit/15ccd3c05d288ebd8d144f2054b2a90c48b5ec0e))
+
 ## deslop [0.4.1](https://github.com/anolilab/skills/compare/deslop@0.4.0...deslop@0.4.1) (2026-12-21)
 
 ### Performance Improvements
