@@ -30,7 +30,7 @@ to it. This holds for every entry, not just the ones where it is obvious.
 5. Abstraction slop: single-use helpers, wrappers, speculative generality, naming
 6. Duplication and dead code: both paths kept, shims for unshipped code, orphans, hand-rolled copies of existing helpers
 7. Test slop: over-mocking, assertions on the mock, tautologies, bloated fixtures
-8. Prose slop: marketing voice, contrast framing, announcements, emoji headers, unrequested README and changelog edits
+8. Prose slop: marketing voice, contrast framing, announcements, chat replies, emoji headers, unrequested README and changelog edits
 9. Structural slop: misplaced files, unneeded configs and dependencies
 10. Markup and styling slop: template comments, conflicting utilities, raw colours, framework imports
 11. Language notes: TypeScript/JavaScript, Python, Go, Rust, Shell, SQL
@@ -542,7 +542,8 @@ Applies to README, docs, comments-as-docs, PR descriptions, and commit messages 
   style call: it needs corroboration, and it never applies to data.
 - Contrast framing: a claim set up by denying one that nobody made. "We didn't add a
   retry loop. We added resilience." "The problem is not the parser. It's the lock."
-  State the second half and give its reason. A style call: it needs corroboration.
+  Say the claim directly, keeping whatever either half states as fact and any reason the
+  text gives. Add no reason of your own. A style call: it needs corroboration.
 - Announcing a point in place of making it: "In this guide, we'll explore", "Before we
   dive in", "It's worth noting that", "Here's the catch:", "The result?". Cut the
   announcement and keep the claim. A style call: it needs corroboration.
@@ -575,8 +576,7 @@ whether the text is genuinely data (see the note at the top of this file).
 - Docs the project's own conventions require for this kind of change.
 - A changelog entry when the repo has a changelog policy.
 - A contrast that corrects something the reader is likely to assume: "This is not a
-  write-through cache: the database sees a write only on eviction." Cutting the "not"
-  half loses the warning.
+  lock: a second writer still gets in." Cutting the "not" half loses the warning.
 - Plain description of externally visible behaviour, defaults, and failure modes.
 
 ---

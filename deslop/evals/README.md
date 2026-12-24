@@ -62,7 +62,9 @@ earning its place there.
 
 ## Status
 
-These cases were authored against the documented case layout but have not been
-executed: `claude plugin eval` is in early access and was not enabled on the account
-used to write them. Treat the graders as reviewed-but-unrun. The first person to run
-them should expect to adjust the wording of the criteria.
+`prose-slop` has been run: it passes with and without the plugin (three runs each), so it
+guards against lost facts and over-deletion but does not yet show that the skill adds
+anything. The other twelve were authored against the documented case layout and have not
+been executed. Treat their graders as reviewed-but-unrun, and expect to adjust the wording
+of the criteria on a first run. A grader that judges an edited file needs `focus` set to
+that file, because the default is the agent's last message.
