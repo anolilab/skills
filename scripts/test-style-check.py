@@ -44,6 +44,19 @@ CASES = [
     ("en", "> As an AI, I cannot say. I hope this helps!", set()),
     ("en", '> She said "stop.\n\nIn conclusion, it works.\n\nThe "end" is near.', STOCK),
     ("en", 'Avoid "I hope this helps" in a post.', set()),
+    # Block boundaries: headings and list items need no blank line, wrapped prose is one block.
+    ("en", "- An ordinary item.\n- Great question! Here is how it works.", STOCK),
+    ("en", "Intro line\n## A heading\nGreat question! Here is how it works.", STOCK),
+    ("en", "1. Certainly! The cache is rebuilt.", STOCK),
+    ("en", "That is a \ngreat question, and nobody asked it.", set()),
+    ("en", "The cache is not the problem.\nIt's the lock.", SPLIT),
+    ("de", "Der Cache ist nicht das Problem.\nEs ist die Sperre.", SPLIT),
+    ("en", "> A quoted reply begins here\nAs an AI, I cannot verify this.", set()),
+    ("en", "> A quoted reply.\n>\nAs an AI, I cannot verify this.", STOCK),
+    ("en", "- If a file exists, read it\n- The cache is not a database, it is a queue.", REVEAL),
+    ("en", "The system we built when traffic grew is not a cache, it is a queue.", REVEAL),
+    ("en", "The request fails if the token is not valid, it is then refreshed.", set()),
+    ("en", "If, as expected, the file isn't there, it is created.", set()),
 ]
 
 
