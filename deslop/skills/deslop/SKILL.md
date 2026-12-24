@@ -118,7 +118,7 @@ classify every added line against the catalog in
 | Abstraction slop | Single-use helpers, wrappers, config objects, premature interfaces |
 | Duplication and dead code | Both the old and new path kept, unused exports, orphan files |
 | Test slop | Mocked-out seams, assertions on the mock, tautological tests |
-| Prose slop | Marketing-voice docs, emoji headers, unrequested README and changelog edits |
+| Prose slop | Marketing voice, contrast framing, announcements, chat replies, unrequested doc edits |
 | Structural slop | Files, configs, or dependencies added outside the project's layout |
 | Markup and styling slop | Template section labels, conflicting utilities, raw colours over tokens |
 
@@ -173,6 +173,12 @@ requirement. A guard that was redundant *and* the only handling of a real edge c
 A three-item list that looked padded but whose three items were distinct. The catalog
 cannot see these, because they look exactly like the patterns it rejects. Losing one
 is a defect rather than a cleanup, so put it back and keep the rest of the removal.
+
+**Did a rewrite change a fact?** For each sentence of documentation or comment that you
+reworded or cut, check that its numbers and units, code spans, URLs, flag and identifier
+names, and limiting words such as "not", "never", "only" and "without" survived. A claim
+you removed whole is a removal to justify like any other. No test catches "does not
+retry" becoming "retries".
 
 **Did I introduce my own uniformity?** Walk the finished diff against the output bans
 in step 3, and add the one they cannot state in advance: comment rate. Four comments
