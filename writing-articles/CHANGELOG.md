@@ -1,3 +1,12 @@
+## writing-articles [1.5.3](https://github.com/anolilab/skills/compare/writing-articles%401.5.2...writing-articles%401.5.3) (2026-12-24)
+
+### Bug Fixes
+
+* flag chat replies and contracted reveals in the prose style check ([6c4fa23](https://github.com/anolilab/skills/commit/6c4fa23cd553007753c194ab701f666060fc79e8))
+* join wrapped lines before phrase checks in the prose style check ([b78a50d](https://github.com/anolilab/skills/commit/b78a50d580ac551a94ae86bdc149f86ebbfbc4f7))
+* match prose style phrases across indented wraps ([3e19244](https://github.com/anolilab/skills/commit/3e192448c68686433c48b77b5396c5b1ffd775b8))
+* read Markdown block boundaries in the prose style check ([5be1002](https://github.com/anolilab/skills/commit/5be1002f12c6ed5e6f5f2739e07e43fdf580a2b4))
+
 ## writing-articles [1.5.2](https://github.com/anolilab/skills/compare/writing-articles@1.5.1...writing-articles@1.5.2) (2026-12-22)
 
 ### Bug Fixes
