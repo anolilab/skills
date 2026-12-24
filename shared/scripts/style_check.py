@@ -46,6 +46,9 @@ class Finding:
 
 # A heading or list item. Each starts a Markdown block without needing a blank line before it.
 MARKER = re.compile(r"[ \t]*(?:#{1,6}|[-*+]|\d+[.)]) ")
+HEADING = re.compile(r"[ \t]*#{1,6}(?:[ \t]|$)")
+# A thematic break ("***", "- - -") ends whatever block came before it.
+BREAK = re.compile(r"[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 
 # Phrases that are almost never wanted in an article. Matched case-insensitively.
 STOCK = {
@@ -117,8 +120,8 @@ CONDITION = {"de": r"\b(?:wenn|falls)\b", "en": r"\b(?:if|unless)\b"}
 
 # The reveal split over two sentences. Plain explanations take this shape too, so it only warns.
 SPLIT_REVEAL = {
-    "de": r"\b(?:ist|sind) (?:nicht|kein\w*) [^.!?;:\n]{1,40}\.(?:[ \t]*\n[ \t]*|[ \t]+)(?:es|das) ist (?:der|die|das|ein\w*)\b",
-    "en": r"(?:\b(?:is|are) not|\b(?:is|are)n['’]t|(?:'s|’s) not) [^.!?;:\n]{1,40}\.(?:[ \t]*\n[ \t]*|[ \t]+)(?:it|that)(?:'s|’s| is) (?:the|an?)\b",
+    "de": r"\b(?:ist|sind) (?:nicht|kein\w*) [^.!?;:\n]{1,40}\.[ \t]+(?:es|das) ist (?:der|die|das|ein\w*)\b",
+    "en": r"(?:\b(?:is|are) not|\b(?:is|are)n['’]t|(?:'s|’s) not) [^.!?;:\n]{1,40}\.[ \t]+(?:it|that)(?:'s|’s| is) (?:the|an?)\b",
 }
 
 # Single words that are fine once and a tell in a cluster.
@@ -129,8 +132,8 @@ MARKER_WORDS = {
 
 # "It is not X, it is Y" and its relatives. Errors: the reveal; warnings: the softer forms.
 REVEAL = {
-    "de": r"\b(?:ist|sind|war) (?:nicht|kein\w*) [^.!?;:]{1,40}, (?:es|das|dies|sie|er) (?:ist|sind|war)\b",
-    "en": r"(?:(?:'s|’s|\bis|\bare|\bwas) not|\b(?:is|are|was)n['’]t) (?:just |only |merely |about )?[^.!?;:]{1,40}[,;:] (?:it|this|that|they)(?:'s|’s| is| are| was)\b",
+    "de": r"\b(?:ist|sind|war) (?:nicht|kein\w*) [^.!?;:\n]{1,40}, (?:es|das|dies|sie|er) (?:ist|sind|war)\b",
+    "en": r"(?:(?:'s|’s|\bis|\bare|\bwas) not|\b(?:is|are|was)n['’]t) (?:just |only |merely |about )?[^.!?;:\n]{1,40}[,;:] (?:it|this|that|they)(?:'s|’s| is| are| was)\b",
 }
 CONTRAST = {
     "de": r"\bnicht nur\b[^.!?]{1,80}\bsondern auch\b|\bweniger\b[^.!?]{1,40}\bals vielmehr\b",
@@ -256,7 +259,7 @@ def drop_quotations(prose: str) -> str:
     out, quoting = [], False
     for line in prose.splitlines(keepends=True):
         marked = re.match(r"[ \t]*>", line) is not None
-        inside = marked or (quoting and bool(line.strip()) and not MARKER.match(line))
+        inside = marked or (quoting and bool(line.strip()) and not MARKER.match(line) and not BREAK.match(line.rstrip()))
         # A bare ">" closes the quoted paragraph, so the next unmarked line is the author's again.
         quoting = inside and bool(line.strip(" \t>\r\n"))
         out.append(re.sub(r"[^\r\n]", " ", line) if inside else line)
@@ -270,11 +273,17 @@ def block_starts(prose: str) -> list[int]:
         if line.strip():
             if fresh or MARKER.match(line):
                 starts.append(pos)
-            fresh = line.lstrip().startswith("#")
+            fresh = bool(HEADING.match(line) or BREAK.match(line.rstrip()))
         else:
             fresh = True
         pos += len(line)
     return starts
+
+
+def unwrap(text: str, starts: list[int]) -> str:
+    """Join soft-wrapped lines, keeping a newline only where a block ends, so offsets stay the same."""
+    ends = {start - 1 for start in starts}
+    return "".join(" " if char == "\n" and i not in ends else char for i, char in enumerate(text))
 
 
 def line_of(text: str, pos: int) -> int:
@@ -355,22 +364,27 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
         elif lang == "de" and len(dashes) > 1:
             add(dashes[0], "warn", "dash-cluster", f"{len(dashes)} Gedankenstriche in one paragraph")
 
-    for pattern in STOCK[lang]:
-        for m in re.finditer(pattern, unquoted, flags=re.I):
-            add(m.start(), "error", "stock-phrase", "stock phrase; say the concrete thing or cut it", m.end())
     starts = block_starts(own)
+    flow = unwrap(unquoted, starts)
+
+    for pattern in STOCK[lang]:
+        for m in re.finditer(pattern, flow, flags=re.I):
+            add(m.start(), "error", "stock-phrase", "stock phrase; say the concrete thing or cut it", m.end())
     for start in sorted(set(starts)):
         for pattern in REPLY[lang]:
-            opener = re.compile(rf"\s*(?:{MARKER.pattern})?(?:\*\*)?(?P<reply>{pattern})", flags=re.I)
+            opener = re.compile(rf"[ \t]*(?:{MARKER.pattern})?(?:\*\*)?(?P<reply>{pattern})", flags=re.I)
+            # Matched before unwrapping: a reply is short, and wrapped prose that only resembles one stays prose.
             if m := opener.match(unquoted, start):
                 add(m.start("reply"), "error", "stock-phrase", "reply to a chat; cut it and start with the point", m.end())
 
     def stated(pattern: str) -> list[re.Match[str]]:
         """Matches of a reveal pattern that no condition or reason governs."""
         kept = []
-        for m in re.finditer(pattern, unquoted, flags=re.I):
+        for m in re.finditer(pattern, flow, flags=re.I):
             block = starts[bisect.bisect_right(starts, m.start()) - 1]
-            sentence = re.split(r"[.!?]\s", unquoted[block : m.start()])[-1] + " "
+            marker = MARKER.match(flow, block)
+            # A semicolon ends an independent clause, so a condition before it does not govern what follows.
+            sentence = re.split(r"[.!?;]\s", flow[marker.end() if marker else block : m.start()])[-1] + " "
             clause = re.split(r"[,;:]\s", sentence)[-1]
             opens = rf"\W*(?:(?:and|but|so|even|only|und|aber|auch|nur)\s+)?{SUBORDINATE[lang]}"
             if not (re.match(opens, sentence, re.I) or re.match(opens, clause, re.I) or re.search(CONDITION[lang], clause, re.I)):
@@ -381,7 +395,7 @@ def check(path: Path, lang: str | None, lt_url: str | None = None) -> tuple[str,
         add(m.start(), "error", "contrast-reveal", "\"it is not X, it is Y\"; state Y with its reason", m.end())
     for m in stated(SPLIT_REVEAL[lang]):
         add(m.start(), "warn", "split-reveal", "denial and reveal in two sentences; if nobody claimed the first, state the second", m.end())
-    for m in re.finditer(SIGN_OFF[lang], unquoted, flags=re.I):
+    for m in re.finditer(SIGN_OFF[lang], flow, flags=re.I):
         add(m.start(), "warn", "sign-off", "offer of more help; keep it only where a reader can take it up", m.end())
     contrasts = list(re.finditer(CONTRAST[lang], unquoted, flags=re.I))
     if len(contrasts) >= 2:

@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent.parent / "shared/scripts/style_check.py"
@@ -57,10 +58,20 @@ CASES = [
     ("en", "The system we built when traffic grew is not a cache, it is a queue.", REVEAL),
     ("en", "The request fails if the token is not valid, it is then refreshed.", set()),
     ("en", "If, as expected, the file isn't there, it is created.", set()),
+    ("en", "The parser is not the\nproblem. It is the cache.", SPLIT),
+    ("de", "Der Parser ist nicht das\nProblem. Es ist die Sperre.", SPLIT),
+    ("en", "> A quotation.\n***\nIn conclusion, the cache works.", STOCK),
+    ("en", "#Caching raises a\ngreat question, but the answer is simple.", set()),
+    ("en", "# Caching\nGreat question! Here is how it works.", STOCK),
+    ("en", "\nGreat question! Here is how it works.", STOCK),
+    ("en", "1) When the cache is not warm, it is rebuilt from disk.", set()),
+    ("en", "If needed, retry; separately, the cache is not a database, it is a queue.", REVEAL),
+    ("en", "If the cache is not warm, it is rebuilt.", set()),
+    ("en", "- The key is not\n- the value, it is the index.", set()),
 ]
 
 
-def codes(folder: Path, lang: str, text: str) -> set[tuple[str, str]]:
+def codes(folder: Path, lang: str, text: str) -> Counter[tuple[str, str]]:
     path = folder / "case.md"
     path.write_text(text + "\n", encoding="utf-8")
     run = subprocess.run(
@@ -69,7 +80,7 @@ def codes(folder: Path, lang: str, text: str) -> set[tuple[str, str]]:
         text=True,
         check=False,
     )
-    return {(finding["level"], finding["code"]) for finding in json.loads(run.stdout)[0]["findings"]}
+    return Counter((finding["level"], finding["code"]) for finding in json.loads(run.stdout)[0]["findings"])
 
 
 def main() -> int:
@@ -77,9 +88,9 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         for lang, text, expected in CASES:
             got = codes(Path(folder), lang, text)
-            if got != expected:
+            if got != Counter(expected):
                 failed += 1
-                print(f"{lang} {text!r}: expected {sorted(expected)}, got {sorted(got)}")
+                print(f"{lang} {text!r}: expected {sorted(expected)}, got {sorted(got.elements())}")
     print(f"{len(CASES) - failed} of {len(CASES)} style check cases pass")
     return 1 if failed else 0
 
