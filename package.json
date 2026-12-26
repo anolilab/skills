@@ -12,7 +12,7 @@
     "release": "multi-semantic-release"
   },
   "devDependencies": {
-    "@anolilab/multi-semantic-release": "4.6.7",
+    "@anolilab/multi-semantic-release": "4.6.8",
     "@semantic-release/changelog": "8.0.0",
     "@semantic-release/commit-analyzer": "14.0.0",
     "@semantic-release/exec": "8.0.1",
